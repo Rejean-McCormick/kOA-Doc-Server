@@ -1,0 +1,650 @@
+{
+  "format": "koa.docs-ai.repository-roots.v1",
+  "sources": [
+    {
+      "key": "Akor",
+      "path": "C:\\mycode\\Ekole\\Akor",
+      "snapshot": "Akor_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "Arketype",
+      "path": "C:\\mycode\\Kristal\\Arketype",
+      "snapshot": "Arketype_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "ars-magna-defluens",
+      "path": "C:\\mycode\\Grammatical-Framework\\ars-magna-defluens",
+      "snapshot": "ars-magna-defluens_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "Atelier-Images",
+      "path": "C:\\mycode\\Ekole\\Atelier-Images",
+      "snapshot": "Atelier-Images_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "BoKristal",
+      "path": "C:\\mycode\\BoKristal\\BoKristal",
+      "snapshot": "BoKristal_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "Daat",
+      "path": "C:\\mycode\\Interaction-Kernel\\Daat",
+      "snapshot": "Daat_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "diK",
+      "path": "C:\\mycode\\diK\\diK",
+      "snapshot": "diK_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "ecole-pastorale",
+      "path": "C:\\mycode\\Ekole\\ecole-pastorale",
+      "snapshot": "ecole-pastorale_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "editorial-figure-engine",
+      "path": "C:\\mycode\\Editorial-figure-engine\\editorial-figure-engine",
+      "snapshot": "editorial-figure-engine_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "ekole-calendrier",
+      "path": "C:\\mycode\\Ekole\\ekole-calendrier",
+      "snapshot": "ekole-calendrier_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "ekole-quebec",
+      "path": "C:\\mycode\\Ekole\\ekole-quebec",
+      "snapshot": "ekole-quebec_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "ekole",
+      "path": "C:\\mycode\\Ekole\\ekole",
+      "snapshot": "ekole_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "EncyK-Publication-Orchestrator",
+      "path": "C:\\mycode\\EncyKlopedia\\EncyK-Publication-Orchestrator",
+      "snapshot": "EncyK-Publication-Orchestrator_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "EncyKlopedia",
+      "path": "C:\\mycode\\EncyKlopedia\\EncyKlopedia",
+      "snapshot": "EncyKlopedia_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "GF_Observatory",
+      "path": "C:\\mycode\\Grammatical-Framework\\GF_Observatory",
+      "snapshot": "GF_Observatory_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "GF_RGL_AI_Compendium",
+      "path": "C:\\mycode\\Grammatical-Framework\\GF_RGL_AI_Compendium",
+      "snapshot": "GF_RGL_AI_Compendium_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "GF_Wordbench",
+      "path": "C:\\mycode\\Grammatical-Framework\\GF_Wordbench",
+      "snapshot": "GF_Wordbench_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "Grammatical_Framework-Albanian",
+      "path": "C:\\mycode\\Grammatical-Framework\\Grammatical_Framework-Albanian",
+      "snapshot": "Grammatical_Framework-Albanian_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "Inkuisite",
+      "path": "C:\\mycode\\Ekole\\Inkuisite",
+      "snapshot": "Inkuisite_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "interaction_kernel",
+      "path": "C:\\mycode\\Interaction-Kernel\\interaction_kernel",
+      "snapshot": "interaction_kernel_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "Kamel",
+      "path": "C:\\mycode\\Kamel\\Kamel",
+      "snapshot": "Kamel_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "Karacter",
+      "path": "C:\\mycode\\Ekole\\Karacter",
+      "snapshot": "Karacter_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "KeyFlow(formulaires)",
+      "path": "C:\\mycode\\UCKK\\KeyFlow(formulaires)",
+      "snapshot": "KeyFlow(formulaires)_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "KinCityV36",
+      "path": "C:\\mycode\\Kin_City\\KinCityV36",
+      "snapshot": "KinCityV36_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "kOA-D-E-GitHub-Audit",
+      "path": "C:\\mycode\\kOA-Digital-Ecosystem-GitHub-Audit\\kOA-D-E-GitHub-Audit",
+      "snapshot": "kOA-D-E-GitHub-Audit_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "koa-linux",
+      "path": "C:\\mycode\\kOA-Linux\\koa-linux",
+      "snapshot": "koa-linux_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "kOADiag",
+      "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag",
+      "snapshot": "kOADiag_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_01",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "Koali-Control-Panel",
+      "path": "C:\\mycode\\kOA-Linux\\Koali-Control-Panel",
+      "snapshot": "Koali-Control-Panel_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "koali-spaces",
+      "path": "C:\\mycode\\kOA-Linux\\koali-spaces",
+      "snapshot": "koali-spaces_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "Koali_Scenario_Mosaic",
+      "path": "C:\\mycode\\kOA-Linux\\Koali_Scenario_Mosaic",
+      "snapshot": "Koali_Scenario_Mosaic_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "kOA_Digital_Ecosystem",
+      "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOA_Digital_Ecosystem",
+      "snapshot": "kOA_Digital_Ecosystem_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_01",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "Kolor",
+      "path": "C:\\mycode\\Ekole\\Kolor",
+      "snapshot": "Kolor_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "Kompiler",
+      "path": "C:\\mycode\\Kristal\\Kompiler",
+      "snapshot": "Kompiler_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_01",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "Kompose",
+      "path": "C:\\mycode\\Ekole\\Kompose",
+      "snapshot": "Kompose_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "Konductor",
+      "path": "C:\\mycode\\Konductor\\Konductor",
+      "snapshot": "Konductor_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "konfid",
+      "path": "C:\\mycode\\Konfid\\konfid",
+      "snapshot": "konfid_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "Konnaxion-Universe-Worlds-Manager",
+      "path": "C:\\mycode\\Konnaxion\\Konnaxion-Universe-Worlds-Manager",
+      "snapshot": "Konnaxion-Universe-Worlds-Manager_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "KonnaxionDiag",
+      "path": "C:\\mycode\\Konnaxion\\KonnaxionDiag",
+      "snapshot": "KonnaxionDiag_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "Konnaxion_Capsule_Manager",
+      "path": "C:\\mycode\\Konnaxion\\Konnaxion_Capsule_Manager",
+      "snapshot": "Konnaxion_Capsule_Manager_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "Konnaxion",
+      "path": "C:\\mycode\\Konnaxion\\Konnaxion",
+      "snapshot": "Konnaxion_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "Konnaxion_Worlds",
+      "path": "C:\\mycode\\Konnaxion\\Konnaxion_Worlds",
+      "snapshot": "Konnaxion_Worlds_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "Konstellation-Light",
+      "path": "C:\\mycode\\Konstellation\\Konstellation-Light",
+      "snapshot": "Konstellation-Light_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "Konstellation-Publisher",
+      "path": "C:\\mycode\\Konstellation\\Konstellation-Publisher",
+      "snapshot": "Konstellation-Publisher_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "Konstellation",
+      "path": "C:\\mycode\\Konstellation\\Konstellation",
+      "snapshot": "Konstellation_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "Kontainer",
+      "path": "C:\\mycode\\Kristal\\Kontainer",
+      "snapshot": "Kontainer_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "Kontexte",
+      "path": "C:\\mycode\\Ekole\\Kontexte",
+      "snapshot": "Kontexte_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "KorDiag",
+      "path": "C:\\mycode\\Kor\\KorDiag",
+      "snapshot": "KorDiag_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "kor",
+      "path": "C:\\mycode\\Kor\\kor",
+      "snapshot": "kor_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "Kristal-Authoring-Kit",
+      "path": "C:\\mycode\\Kristal\\Kristal-Authoring-Kit",
+      "snapshot": "Kristal-Authoring-Kit_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "Kristal-Framework",
+      "path": "C:\\mycode\\Kristal\\Kristal-Framework",
+      "snapshot": "Kristal-Framework_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_01",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "Kristal-GitHub-Bootstrap",
+      "path": "C:\\mycode\\Kristal\\Kristal-GitHub-Bootstrap",
+      "snapshot": "Kristal-GitHub-Bootstrap_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "Kristal-Integration-Pack",
+      "path": "C:\\mycode\\Kristal\\Kristal-Integration-Pack",
+      "snapshot": "Kristal-Integration-Pack_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "Kristal-Manager",
+      "path": "C:\\mycode\\Kristal\\Kristal-Manager",
+      "snapshot": "Kristal-Manager_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_01",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "kristal-public",
+      "path": "C:\\mycode\\Kristal\\kristal-public",
+      "snapshot": "kristal-public_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "KristalDiag",
+      "path": "C:\\mycode\\Kristal\\KristalDiag",
+      "snapshot": "KristalDiag_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "Kristalizer",
+      "path": "C:\\mycode\\Kristal\\Kristalizer",
+      "snapshot": "Kristalizer_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "LevelUpDiag-Koali",
+      "path": "C:\\mycode\\kOA-Linux\\LevelUpDiag-Koali",
+      "snapshot": "LevelUpDiag-Koali_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "LevelUpDiag-Kristal-Navigation",
+      "path": "C:\\mycode\\Kristal\\LevelUpDiag-Kristal-Navigation",
+      "snapshot": "LevelUpDiag-Kristal-Navigation_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "LevelUpDiag-Orgo",
+      "path": "C:\\mycode\\Orgo\\LevelUpDiag-Orgo",
+      "snapshot": "LevelUpDiag-Orgo_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "LevelUpDiag_EncyK",
+      "path": "C:\\mycode\\EncyKlopedia\\LevelUpDiag_EncyK",
+      "snapshot": "LevelUpDiag_EncyK_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "LevelUpDiag",
+      "path": "C:\\mycode\\LevelUpDiag\\LevelUpDiag",
+      "snapshot": "LevelUpDiag_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "LevelUpDiag_SemantiK_Architect",
+      "path": "C:\\mycode\\SemantiK_Architect\\LevelUpDiag_SemantiK_Architect",
+      "snapshot": "LevelUpDiag_SemantiK_Architect_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "LevelUpDiag_Skope",
+      "path": "C:\\mycode\\Skope\\LevelUpDiag_Skope",
+      "snapshot": "LevelUpDiag_Skope_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "mediatheque-blank",
+      "path": "C:\\mycode\\kOA_Mediatheque\\mediatheque-blank",
+      "snapshot": "mediatheque-blank_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "mediatheque-references",
+      "path": "C:\\mycode\\EncyKlopedia\\mediatheque-references",
+      "snapshot": "mediatheque-references_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "mediatheque",
+      "path": "C:\\mycode\\kOA_Mediatheque\\mediatheque",
+      "snapshot": "mediatheque_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "MediKristal",
+      "path": "C:\\mycode\\Kristal\\MediKristal",
+      "snapshot": "MediKristal_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "Orgo",
+      "path": "C:\\mycode\\Orgo\\Orgo",
+      "snapshot": "Orgo_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "Orgo_Worlds",
+      "path": "C:\\mycode\\Orgo\\Orgo_Worlds",
+      "snapshot": "Orgo_Worlds_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "RepoSurveyor",
+      "path": "C:\\mycode\\RepoSurveyor",
+      "snapshot": "RepoSurveyor_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_01",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "SemantiK_Architect",
+      "path": "C:\\mycode\\SemantiK_Architect\\SemantiK_Architect",
+      "snapshot": "SemantiK_Architect_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "SemantiK_Phrase_Ops_Console",
+      "path": "C:\\mycode\\Konstellation\\SemantiK_Phrase_Ops_Console",
+      "snapshot": "SemantiK_Phrase_Ops_Console_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "SemantiK_Runtime_Orchestrator",
+      "path": "C:\\mycode\\SemantiK_Architect\\SemantiK_Runtime_Orchestrator",
+      "snapshot": "SemantiK_Runtime_Orchestrator_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "SenTient",
+      "path": "C:\\mycode\\SenTient\\SenTient",
+      "snapshot": "SenTient_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "Skope",
+      "path": "C:\\mycode\\Skope\\Skope",
+      "snapshot": "Skope_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_02",
+      "source": "SmartDump_20261120_221507.zip"
+    },
+    {
+      "key": "Spek",
+      "path": "C:\\mycode\\Spek_Semantic-publishing\\Spek",
+      "snapshot": "Spek_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "uckk-moodle",
+      "path": "C:\\mycode\\UCKK\\uckk-moodle",
+      "snapshot": "uckk-moodle_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "UCKK_Assets",
+      "path": "C:\\mycode\\UCKK\\UCKK_Assets",
+      "snapshot": "UCKK_Assets_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "UCKK_ops_console",
+      "path": "C:\\mycode\\UCKK\\UCKK_ops_console",
+      "snapshot": "UCKK_ops_console_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "UCKK_Publisher",
+      "path": "C:\\mycode\\UCKK\\UCKK_Publisher",
+      "snapshot": "UCKK_Publisher_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "UCKK_SecurityDiag",
+      "path": "C:\\mycode\\UCKK\\UCKK_SecurityDiag",
+      "snapshot": "UCKK_SecurityDiag_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "Univers-Cite-Catho",
+      "path": "C:\\mycode\\UCKK\\Univers-Cite-Catho",
+      "snapshot": "Univers-Cite-Catho_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_03"
+    },
+    {
+      "key": "Kristal-kOA-Ecosystem",
+      "path": "C:\\mycode\\Kristal\\locals\\Kristal-kOA-Ecosystem",
+      "snapshot": "Kristal-kOA-Ecosystem_v0.7.1_DocServer_READY.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_01",
+      "source": "archive complémentaire"
+    },
+    {
+      "key": "initkoa-docs",
+      "path": "C:\\mycode\\HomePage\\docs-initkoa-org",
+      "snapshot": "docs-initkoa-org_Code_snapshot.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REDIGE_LOT_01",
+      "source": "archive complémentaire"
+    },
+    {
+      "key": "kOA-Doc-Server",
+      "path": "C:\\mycode\\DocServer\\kOA-Doc-Server-1.3.0",
+      "snapshot": "kOA_Doc_Server_1.3.0_Windows.zip",
+      "snapshot_at": "2026-11-20",
+      "status": "REVISE_LOT_04",
+      "source": "archive complémentaire"
+    }
+  ]
+}

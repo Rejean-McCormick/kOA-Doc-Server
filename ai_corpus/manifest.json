@@ -1,0 +1,2230 @@
+{
+  "format": "koa.docs-ai.cumulative-overlay.v1",
+  "overlay_version": "0.4.0",
+  "lot": "04",
+  "generated_at": "2026-11-21",
+  "source": "SmartDump_20261120_221507.zip + archives complémentaires",
+  "smartdump_project_count": 82,
+  "out_of_portfolio_docs": 3,
+  "repo_count_documented": 85,
+  "manifest_count_files": 246,
+  "profiles_generated_from_live_code": 0,
+  "proof_promotion": false,
+  "framework_v11_required": false,
+  "files": [
+    {
+      "key": "RepoSurveyor",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "2d44e9c18e822b2f41f2f3bbcbcfc98bd5592b4574fda230ab7a491d186aec46",
+      "bytes": 2384,
+      "source_snapshot": "RepoSurveyor_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales listées dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "RepoSurveyor",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "85374f4d50ff839efc5acbd7193c5f2d50cb9e03c72cf156cf5aad7524ae4a7c",
+      "bytes": 2866,
+      "source_snapshot": "RepoSurveyor_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales listées dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "RepoSurveyor",
+      "relative_path": "AGENTS.md",
+      "sha256": "8237516b9827748c28331f9e3a1f6fd4c90802c3762eebd24d1f22f96db27777",
+      "bytes": 1124,
+      "source_snapshot": "RepoSurveyor_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales listées dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "kOA_Digital_Ecosystem",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "583ebdf92fdaf6f4d062942bbf032f680cfd55fb81d65280d33287384839b4e3",
+      "bytes": 2499,
+      "source_snapshot": "kOA_Digital_Ecosystem_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales listées dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "kOA_Digital_Ecosystem",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "396f5245268cdace9966851fb22596eb0242371e71f809aa1d64544b6d7c1181",
+      "bytes": 3122,
+      "source_snapshot": "kOA_Digital_Ecosystem_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales listées dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kristal-Framework",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "a3ec31569ab3cbc87b59caa83f19bab424dc4bcd703a492877547713edac9138",
+      "bytes": 2346,
+      "source_snapshot": "Kristal-Framework_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales listées dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kristal-Framework",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "a42c9f666cf88d65ebecf3829d0fe707b1eda5e5569425086783c24ddb1c2f4d",
+      "bytes": 2673,
+      "source_snapshot": "Kristal-Framework_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales listées dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kristal-Framework",
+      "relative_path": "AGENTS.md",
+      "sha256": "9abdcfc098f4cddca6ffd9c4bff65af4607d57c7973e392856982a49a2227536",
+      "bytes": 1124,
+      "source_snapshot": "Kristal-Framework_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales listées dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kompiler",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "c9487e42f099eb6c67a889ddba85e19e5db5b7201a4fd349e252c46b330b2612",
+      "bytes": 2330,
+      "source_snapshot": "Kompiler_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales listées dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kompiler",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "57d4e82550761826b4a6effc152ec878141feb9b443d47f166e32cb01c2d6eb1",
+      "bytes": 2648,
+      "source_snapshot": "Kompiler_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales listées dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kompiler",
+      "relative_path": "AGENTS.md",
+      "sha256": "a6c1d7d7803c2da805a339e7a87cc6648d2a0e9a299c1e4aa452eb86c906848e",
+      "bytes": 1154,
+      "source_snapshot": "Kompiler_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales listées dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "kOADiag",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "34b7d26252953a956298b82cd063a3d62aaf2da0c3f1588736da2e9b7f325af7",
+      "bytes": 2410,
+      "source_snapshot": "kOADiag_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales listées dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "kOADiag",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "65c40fafb74ac60c47d123ccf2318d7ee5316dc61a4a19a1f6db4b49e884f01b",
+      "bytes": 2944,
+      "source_snapshot": "kOADiag_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales listées dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "kOADiag",
+      "relative_path": "AGENTS.md",
+      "sha256": "883b52d6f2479b26bd5e64a763fb2edb839ca78ae98cf071c3ef0e2718654477",
+      "bytes": 1163,
+      "source_snapshot": "kOADiag_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales listées dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kristal-Manager",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "6b8072d11034b9f52cee6fbcd6bedc707c934ed8cb3ba496bcf6c48b09c23c4a",
+      "bytes": 2086,
+      "source_snapshot": "Kristal-Manager_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales listées dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kristal-Manager",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "5e9c64007f24194f6d827197779561c30f987d4eec7233f0175514596458d33e",
+      "bytes": 2434,
+      "source_snapshot": "Kristal-Manager_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales listées dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kristal-Manager",
+      "relative_path": "AGENTS.md",
+      "sha256": "94a8b3f3fb1bf92b17a865fe410b97f4b7558ab98a1ebaa115549d8b31834ead",
+      "bytes": 1161,
+      "source_snapshot": "Kristal-Manager_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales listées dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kristal-kOA-Ecosystem",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "29ee62eabe12b42a6c57dd003674f5a9b104211e46ea3fc0c60c02699bec1267",
+      "bytes": 2395,
+      "source_snapshot": "Kristal-kOA-Ecosystem_v0.7.1_DocServer_READY.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales listées dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kristal-kOA-Ecosystem",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "fa576c3844333f10c87642253193c0b65399728dbef4104c2cf1a1c6dd948bb7",
+      "bytes": 2638,
+      "source_snapshot": "Kristal-kOA-Ecosystem_v0.7.1_DocServer_READY.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales listées dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "initkoa-docs",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "2f1caf72b41a5f384851b184af509d2057a1dad7790578f694475a206a1dde25",
+      "bytes": 2074,
+      "source_snapshot": "docs-initkoa-org_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales listées dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "initkoa-docs",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "c76a2a9d089b43bc4054e9783a69bfefe76847c240bfaea6d604a63428142b93",
+      "bytes": 2463,
+      "source_snapshot": "docs-initkoa-org_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales listées dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "initkoa-docs",
+      "relative_path": "AGENTS.md",
+      "sha256": "38c591d8e217554f7496fe82414b3c66a133aa5cfe41a8b376a083da58088efc",
+      "bytes": 1257,
+      "source_snapshot": "docs-initkoa-org_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales listées dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "kOA-Doc-Server",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "5873c3477348dc119dbcf8284357f5be353c37c0bde778aadf6f3292b0e7d8ea",
+      "bytes": 2386,
+      "source_snapshot": "kOA_Doc_Server_1.2.0_Windows.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales listées dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "kOA-Doc-Server",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "1f165c3fde7e53ac3ad59c05d91cf461a6f07aca97d6961702d402bbeb978a8c",
+      "bytes": 2830,
+      "source_snapshot": "kOA_Doc_Server_1.2.0_Windows.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales listées dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "kOA-Doc-Server",
+      "relative_path": "AGENTS.md",
+      "sha256": "76bc93814ac51fb7b6fc7eadb79ab556e26220d276298effc46e09cd9caef6b2",
+      "bytes": 1106,
+      "source_snapshot": "kOA_Doc_Server_1.2.0_Windows.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales listées dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kristal-Authoring-Kit",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "6d099e08ab1eb1ea943944822d055384cf34bfcb8213feb0dc4e8cefb730f3d5",
+      "bytes": 2839,
+      "source_snapshot": "Kristal-Authoring-Kit_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kristal-Authoring-Kit",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "dfdb8b4b8aaca4a982561cbf435d74dcc921fcb01d4cb944d536024e7a2cc238",
+      "bytes": 3582,
+      "source_snapshot": "Kristal-Authoring-Kit_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kristalizer",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "991bca114aafe6f0da6723e911bbb88ed43e73b7c159b7490a50a1a857b85282",
+      "bytes": 2459,
+      "source_snapshot": "Kristalizer_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kristalizer",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "0ce6a5bc9db16dd134ecf0ac9e0ee1fbf16ab21e05e127905a6cfe0fe41d004b",
+      "bytes": 3048,
+      "source_snapshot": "Kristalizer_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kristalizer",
+      "relative_path": "AGENTS.md",
+      "sha256": "fe7ac1761a249d19f886589b1d228b1920b45be443ab378c9d15eaf6b9d2118b",
+      "bytes": 1001,
+      "source_snapshot": "Kristalizer_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kristal-Integration-Pack",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "c1bb62b6c44587df05813fa4a4c0e26960c662436badb2de8b62c8eebe6efcd9",
+      "bytes": 2713,
+      "source_snapshot": "Kristal-Integration-Pack_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kristal-Integration-Pack",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "26278f672609761570394e5a376ad4ef34a576373bd2a4b408600a4ca7eef3b0",
+      "bytes": 3450,
+      "source_snapshot": "Kristal-Integration-Pack_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "KristalDiag",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "17af104179660cba87496834a9416e775bb8549816aa4858f197db82dc9c7246",
+      "bytes": 2807,
+      "source_snapshot": "KristalDiag_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "KristalDiag",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "48a6d760d079386405595da57af3236ab7962691f880eeaf1b204150efa47181",
+      "bytes": 3416,
+      "source_snapshot": "KristalDiag_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "KristalDiag",
+      "relative_path": "AGENTS.md",
+      "sha256": "3be2fe6ff0a11b5b8677a26b4616a64edd62453e42cc7b698e9d7ed6cd52d7a6",
+      "bytes": 990,
+      "source_snapshot": "KristalDiag_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kristal-GitHub-Bootstrap",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "ca3d73de4c21a41a4768d0baf12b28b238f2fd434e6d81660b783ff213a9feba",
+      "bytes": 2272,
+      "source_snapshot": "Kristal-GitHub-Bootstrap_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kristal-GitHub-Bootstrap",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "f661081c8f7113ff11d341d076d03d4a74c784d25dc8489b3a9c88d7df5a6be5",
+      "bytes": 3018,
+      "source_snapshot": "Kristal-GitHub-Bootstrap_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kristal-GitHub-Bootstrap",
+      "relative_path": "AGENTS.md",
+      "sha256": "2fa6d306ee3e05344c8fcb06a51bb04cdd6df13572bfa06e8cfdac74324f0c43",
+      "bytes": 1009,
+      "source_snapshot": "Kristal-GitHub-Bootstrap_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "kristal-public",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "b17663a43a942c00583cb1f1bf6af659f3442d647cfb6f758e978dd524727a3a",
+      "bytes": 2734,
+      "source_snapshot": "kristal-public_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "kristal-public",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "d8cc80dfb31e36f264d361a188dd7a763b751eeaac153b89e83960e0a54ff749",
+      "bytes": 3488,
+      "source_snapshot": "kristal-public_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "kristal-public",
+      "relative_path": "AGENTS.md",
+      "sha256": "618375309730f7ff21a0e3c515b2231ba2119e56e176f009135337a7e6cd093c",
+      "bytes": 1051,
+      "source_snapshot": "kristal-public_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kontainer",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "50778d0fc7513571fdb091b8c1137b2f3e6da7f0432a5420ca4907a3c670affd",
+      "bytes": 2646,
+      "source_snapshot": "Kontainer_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kontainer",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "81731e4eba5dd68c1f3f91d88723d093ac582d761715417cd23e23255c2bed71",
+      "bytes": 3405,
+      "source_snapshot": "Kontainer_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Arketype",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "5f43f33efe6bdfbae68ec952e52cd9774cbe200179470fc8cd4ba5f71fdab2b6",
+      "bytes": 2691,
+      "source_snapshot": "Arketype_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Arketype",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "21a5e959afdc4488d016c89e2fbe1f8f735cad8ded3615482d9731f7749802b1",
+      "bytes": 3434,
+      "source_snapshot": "Arketype_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "BoKristal",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "ade4e07d3959fe3d21c60c1e0ebe72af4103bc51de2aec1ff58a46664c9f6a3d",
+      "bytes": 2863,
+      "source_snapshot": "BoKristal_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "BoKristal",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "09ed60d60c47274bccf8ef3c5b58c59483db224af9e80e256bb32d1938cf8024",
+      "bytes": 3606,
+      "source_snapshot": "BoKristal_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "BoKristal",
+      "relative_path": "AGENTS.md",
+      "sha256": "4154d3d35e67891c7fc4e2ea559c09222a494bc2c521c937dc96453c73a787ad",
+      "bytes": 979,
+      "source_snapshot": "BoKristal_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "LevelUpDiag-Kristal-Navigation",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "3e53892ac3beb76472cc07abcdb40632cfcd124ffbbbaef35da9b02ba64deb0e",
+      "bytes": 2357,
+      "source_snapshot": "LevelUpDiag-Kristal-Navigation_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "LevelUpDiag-Kristal-Navigation",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "e2afa6c5b23af7d25a1b8127b76b0de406aa6712e87216cb04e18c776dbbc0c0",
+      "bytes": 3090,
+      "source_snapshot": "LevelUpDiag-Kristal-Navigation_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "LevelUpDiag-Kristal-Navigation",
+      "relative_path": "AGENTS.md",
+      "sha256": "33aa100713df6ba20b0a9b7c0b013e810b15abe87c58b5a52b436c692aba4627",
+      "bytes": 955,
+      "source_snapshot": "LevelUpDiag-Kristal-Navigation_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Konstellation",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "43964d557a86a5ac0c815f1f024817f2a03eca34387f038ef0aae67167bf06c7",
+      "bytes": 2872,
+      "source_snapshot": "Konstellation_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Konstellation",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "c36a72797694fb6e55a16dbefa59b0bc14153e416835564a29f577f3f76abe6e",
+      "bytes": 3443,
+      "source_snapshot": "Konstellation_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Konstellation",
+      "relative_path": "AGENTS.md",
+      "sha256": "ea8e0df299d446719ea301e1ac92c902907c0a50969774bcb7f6ae32db3538fb",
+      "bytes": 982,
+      "source_snapshot": "Konstellation_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Konstellation-Light",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "6ae1b7bfb27c9f8b3b88fcfae84b8c8102ae55d78397c1966cec03d47002ad77",
+      "bytes": 2797,
+      "source_snapshot": "Konstellation-Light_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Konstellation-Light",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "6a1d296c18014f2e700bae2f17cbdba1d6e77ca60086d1c23707ca0b6b12ba4b",
+      "bytes": 3541,
+      "source_snapshot": "Konstellation-Light_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Konstellation-Light",
+      "relative_path": "AGENTS.md",
+      "sha256": "b6758596335a1cde22716f6f481ec6b5fddbb2d535624715f2367fe84d38f68a",
+      "bytes": 1022,
+      "source_snapshot": "Konstellation-Light_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Konstellation-Publisher",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "ac6bd78bed5e4546b632a8e0eb58b8cf682f1010215c8d0bbc311c577b395280",
+      "bytes": 2600,
+      "source_snapshot": "Konstellation-Publisher_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Konstellation-Publisher",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "f0fa1544def7ec1071d02d4ea9b0403091c3a6422f09156b3daed20f6f0317d6",
+      "bytes": 3318,
+      "source_snapshot": "Konstellation-Publisher_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Konstellation-Publisher",
+      "relative_path": "AGENTS.md",
+      "sha256": "fc27fa18a0cf60a0688a9240de3c0288f2cd51f9ae773efc7eba48b0c407bbc6",
+      "bytes": 960,
+      "source_snapshot": "Konstellation-Publisher_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "EncyKlopedia",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "cd49b7fced9543f722dab21d2a780f865ac31d38be22a47de1c73e97a27a41a8",
+      "bytes": 2776,
+      "source_snapshot": "EncyKlopedia_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "EncyKlopedia",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "d7799de708d0f93577f6e1e08f14d62f4694f3a047860b2b0bfdbaa36c513918",
+      "bytes": 3541,
+      "source_snapshot": "EncyKlopedia_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "EncyK-Publication-Orchestrator",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "cae00d46a0b7fbc409b826df156a886bf15fb8bcc7e0b613e8262d81cd9fff74",
+      "bytes": 2671,
+      "source_snapshot": "EncyK-Publication-Orchestrator_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "EncyK-Publication-Orchestrator",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "a7d358838555d24859a135dc1d8fa52673055f401d7cd60e88cc021b6cf20b32",
+      "bytes": 3404,
+      "source_snapshot": "EncyK-Publication-Orchestrator_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Daat",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "c37fecb316365f7b214d262614bff93e3d82c29e9e60253ae1b92df53baaa359",
+      "bytes": 2823,
+      "source_snapshot": "Daat_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Daat",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "08c9efa3af1c6d58d8eb928f4b2b9f112047d88a4d2e7f06be42dd20b051ba0b",
+      "bytes": 3586,
+      "source_snapshot": "Daat_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "diK",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "f90af4100e7eee9b1d950bed35c5d78173ed8ec44971938f124c63220c45aebb",
+      "bytes": 2651,
+      "source_snapshot": "diK_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "diK",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "991e918fe001b65d1c7b144e7348edd22d7287e7a348a343d18e23394322bf37",
+      "bytes": 3386,
+      "source_snapshot": "diK_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Skope",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "3139a61adb3329d46b2dca84517801435a7b2e4add08d23e3bf18b5fa483a4db",
+      "bytes": 2685,
+      "source_snapshot": "Skope_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Skope",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "13c8d86dcfe4692788955cc35327d89099b2f32f0d9ce04c74b8aa929f3332c0",
+      "bytes": 3430,
+      "source_snapshot": "Skope_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "SenTient",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "5c8825ddaa8168f98ddaf321acf4c5cd8fb62f71b8303bab159e6c882ddbdfa9",
+      "bytes": 2709,
+      "source_snapshot": "SenTient_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "SenTient",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "623bf7db5ae6d3805524a18871369a8785ff2710d4738f0937400f906408352e",
+      "bytes": 3439,
+      "source_snapshot": "SenTient_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "SenTient",
+      "relative_path": "AGENTS.md",
+      "sha256": "8282289906ff4d7e01b99cadf1462feca360a2ee38612b43c5596d597929cd1b",
+      "bytes": 994,
+      "source_snapshot": "SenTient_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "mediatheque",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "72b7f17921dc70f4e7af629ed477e3e892e5b5c0dbb7c6a7149c414425dff2dc",
+      "bytes": 2763,
+      "source_snapshot": "mediatheque_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "mediatheque",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "88e9c3119e05c18332c51adefed143ee5b25847fef99556c37e797f505a64d62",
+      "bytes": 3511,
+      "source_snapshot": "mediatheque_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "mediatheque",
+      "relative_path": "AGENTS.md",
+      "sha256": "4ceebe1157440e1d48214bf3a162bf3b02bbb47cbfdbd367e7e22fbd5134495d",
+      "bytes": 984,
+      "source_snapshot": "mediatheque_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "mediatheque-blank",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "2e928289a551ca3ac6a5eea4ba8957612a6ec1edf44ffcba42ee25e19a73ccf1",
+      "bytes": 2070,
+      "source_snapshot": "mediatheque-blank_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "mediatheque-blank",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "5228ffee21d96570007af9d18b0646722da3ad2823e7c79dd7febe01913dc6d8",
+      "bytes": 2799,
+      "source_snapshot": "mediatheque-blank_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "mediatheque-blank",
+      "relative_path": "AGENTS.md",
+      "sha256": "e6ddc1e063f58eb57024e6ba87ecf63d5eeb4f7d6279f75333102404588338fa",
+      "bytes": 944,
+      "source_snapshot": "mediatheque-blank_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "mediatheque-references",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "ce35bd0b2be36b6d5fdcc75f066a53d31331fb636cf527019e148dae4ce6f3bb",
+      "bytes": 2007,
+      "source_snapshot": "mediatheque-references_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "mediatheque-references",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "4fc862ba8d78b4c254ec755f87d1ba68c9dad0f48db18f7c8600c0543f6130ab",
+      "bytes": 2766,
+      "source_snapshot": "mediatheque-references_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "mediatheque-references",
+      "relative_path": "AGENTS.md",
+      "sha256": "ea2588d9725d06b2c45c2dbb342e2fa93a915110ce62d10b1a529d8fbdbc5ce7",
+      "bytes": 996,
+      "source_snapshot": "mediatheque-references_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "LevelUpDiag_EncyK",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "e0c33a0e4e220eb65480d7474046bb9287456d8334a08499b5cf1f79d6e1a9f1",
+      "bytes": 2135,
+      "source_snapshot": "LevelUpDiag_EncyK_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "LevelUpDiag_EncyK",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "841e3d28f6a6019df4bb13a2628111889ebe3a985cfab1af9d64a90e4e3a900b",
+      "bytes": 2874,
+      "source_snapshot": "LevelUpDiag_EncyK_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "LevelUpDiag_EncyK",
+      "relative_path": "AGENTS.md",
+      "sha256": "55135ef7beda8a1d5e8db87d5333be9b5e4644b6c922ff3723688458a4d83099",
+      "bytes": 960,
+      "source_snapshot": "LevelUpDiag_EncyK_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "LevelUpDiag_Skope",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "1c4b028f425e40be92993b94fa4b52c6091c46e7b7c7b5a59bdc8aac502f0b6e",
+      "bytes": 2070,
+      "source_snapshot": "LevelUpDiag_Skope_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "LevelUpDiag_Skope",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "1a4a8e68ff76e237571ecfa33ee48ac58f68f7e9c23f322e6134324ec45b8e58",
+      "bytes": 2792,
+      "source_snapshot": "LevelUpDiag_Skope_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "LevelUpDiag_Skope",
+      "relative_path": "AGENTS.md",
+      "sha256": "79518d9d58cfa6592c7d9c577092a1d2b3e7a8c21da11fa753de01ced0fa42cc",
+      "bytes": 922,
+      "source_snapshot": "LevelUpDiag_Skope_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Atelier-Images",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "928df00b326cd72c0b38ef4af86d3a9f898c3468db0e3adb07da48e1867bb82f",
+      "bytes": 2238,
+      "source_snapshot": "Atelier-Images_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Atelier-Images",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "a3d5742330f81f91596ec97ddd5fa9e2e9db908b271d791dceb27a7459640e80",
+      "bytes": 2989,
+      "source_snapshot": "Atelier-Images_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Atelier-Images",
+      "relative_path": "AGENTS.md",
+      "sha256": "5c26e54bb06205fa22a8e7a43d73a65a145651090235ddca1c93eea72f0d11c4",
+      "bytes": 1041,
+      "source_snapshot": "Atelier-Images_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "ekole",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "0eff8eee664ae8caac0a05189916e8a460ad5322d3b8ada161d2a0bf8cc2aa87",
+      "bytes": 2960,
+      "source_snapshot": "ekole_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "ekole",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "626da5cddc79a62a0767c5502f02ea8b4d2ee345f9c373285db11f0cb20d07cd",
+      "bytes": 3687,
+      "source_snapshot": "ekole_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "ekole",
+      "relative_path": "AGENTS.md",
+      "sha256": "0ffc4327b9f0e0071c7849f818cbd5b3461a4a0813459a8dce66b5e9344cb342",
+      "bytes": 955,
+      "source_snapshot": "ekole_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "ekole-quebec",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "176b6f3d852cd3e0c56116c64475950b0ee210ce478b115dc776a73c856fdaab",
+      "bytes": 2664,
+      "source_snapshot": "ekole-quebec_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "ekole-quebec",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "c2a718a822c638be31f1329636aa9acbdba3ed1ded080eeb51da4c3836801d32",
+      "bytes": 3403,
+      "source_snapshot": "ekole-quebec_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "ekole-quebec",
+      "relative_path": "AGENTS.md",
+      "sha256": "f437528cc2a32ed6d459c0beeba6de97ae10c5ad7c9c6b5402c05b63ce3be5b4",
+      "bytes": 954,
+      "source_snapshot": "ekole-quebec_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "ecole-pastorale",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "f4ab99f3bfbe3eab3aa67d71244c4a591ab849174903aacb5366a001e67ffc9d",
+      "bytes": 2728,
+      "source_snapshot": "ecole-pastorale_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "ecole-pastorale",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "7cde28b57aa5e490d15c775b6d0f0b1977a108d78bd3c7400caa0e344dec2da7",
+      "bytes": 3492,
+      "source_snapshot": "ecole-pastorale_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Akor",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "ca9515e8a0b4af40a4686c433398889fabc63bcaa582af823af40cdd95c3d7a3",
+      "bytes": 2793,
+      "source_snapshot": "Akor_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Akor",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "565c6ea49c8338c4fe0b2c54e098c39dab921fd542d2fdd72c0035482704084b",
+      "bytes": 3528,
+      "source_snapshot": "Akor_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Akor",
+      "relative_path": "AGENTS.md",
+      "sha256": "e01b50a2972250e42eb7e73df5fb527c7f0627b3950724acb6261d6d37062553",
+      "bytes": 938,
+      "source_snapshot": "Akor_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kompose",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "0044f4891fd23dffa232717bc34b1a8661d686ce3a81ddd9e964faa17c293be2",
+      "bytes": 2673,
+      "source_snapshot": "Kompose_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kompose",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "86742fc6f6bfa591531df07543106b8aab8960c35ae147af74d8606164381f01",
+      "bytes": 3409,
+      "source_snapshot": "Kompose_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kontexte",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "7678173cc95e6ee3b5bda762fd0aaab690cd2b1523ca2773bcf44e811dd030fe",
+      "bytes": 2765,
+      "source_snapshot": "Kontexte_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kontexte",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "8032dbf59f813d2466232203882ce6510fab2201d22c2134c51bae48be4afb89",
+      "bytes": 3495,
+      "source_snapshot": "Kontexte_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kontexte",
+      "relative_path": "AGENTS.md",
+      "sha256": "216f26efb3209570ddcf447d3a5d99ec81113d085d12393ce92510249c1719d3",
+      "bytes": 972,
+      "source_snapshot": "Kontexte_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Karacter",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "9dea27613b99a3e38e77fa0f24f0f938237c46bedf5841ca075ddcf27ee80ea7",
+      "bytes": 2675,
+      "source_snapshot": "Karacter_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Karacter",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "723e3ab8317342446ca674c2bfc7df0eabd9879aef5a0de37aac7e8f2dcfa18c",
+      "bytes": 3440,
+      "source_snapshot": "Karacter_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Karacter",
+      "relative_path": "AGENTS.md",
+      "sha256": "8c0eb1992fc371a97260e9bdf2ad08b4c058e7deeb010869325f50b86df24e4d",
+      "bytes": 983,
+      "source_snapshot": "Karacter_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kolor",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "77531e074c23d6798b58e9e07ff7618db6bb65a9df38fc98863e696ff6dff4e8",
+      "bytes": 2098,
+      "source_snapshot": "Kolor_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kolor",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "75377d014f1dc804beb73d691c457c277a357bb2d0f22fb43727fe9cff5e96c2",
+      "bytes": 2839,
+      "source_snapshot": "Kolor_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kolor",
+      "relative_path": "AGENTS.md",
+      "sha256": "1219d1a1722af8cf39ddfa2b3f39af0438c2feb6395f7ec0d46ee93f3f4853a9",
+      "bytes": 954,
+      "source_snapshot": "Kolor_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Inkuisite",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "9bf819ebe3a048373227b1395c5783a7f4ced9f72161e7535eab4a706eed4f98",
+      "bytes": 2590,
+      "source_snapshot": "Inkuisite_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Inkuisite",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "2df353a17d50e5821b8e798a7574082d9d98f45227f9ab64ed16d4f1ea55c416",
+      "bytes": 3346,
+      "source_snapshot": "Inkuisite_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "ekole-calendrier",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "174902689b9b423e4cde5504c89b6caf2874d8a32063bafadf79cdd6590690a1",
+      "bytes": 2057,
+      "source_snapshot": "ekole-calendrier_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "ekole-calendrier",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "68580d5aaf73abda59b9abd41228047ebce0b3fa6db5754b7267faf0db9bfef5",
+      "bytes": 2771,
+      "source_snapshot": "ekole-calendrier_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "ekole-calendrier",
+      "relative_path": "AGENTS.md",
+      "sha256": "7b51ef7a5a4439da46d2b2c38f8eec9d87f3db4fe9a0d9ab3696cf59a4d3cfa1",
+      "bytes": 947,
+      "source_snapshot": "ekole-calendrier_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "kOA-D-E-GitHub-Audit",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "9ff627bd48144b6c107564f69edf4d327212a7d3b2b7cae95d5803bb50f80d09",
+      "bytes": 2937,
+      "source_snapshot": "kOA-D-E-GitHub-Audit_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "kOA-D-E-GitHub-Audit",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "5fd01c8931730cf39282a7e6d976525d70500f9ce1abab5a3ec3f2979fef281d",
+      "bytes": 3548,
+      "source_snapshot": "kOA-D-E-GitHub-Audit_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "interaction_kernel",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "4f7c3a820dc8936e0c9151e49418bddfcd8ac1b80e1d6d8108e024f0368a65e9",
+      "bytes": 2726,
+      "source_snapshot": "interaction_kernel_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "interaction_kernel",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "01735a7c32ced4118bcf904c378cb6a80a3381c4aa88713af0bbb55c6151a81d",
+      "bytes": 3473,
+      "source_snapshot": "interaction_kernel_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "interaction_kernel",
+      "relative_path": "AGENTS.md",
+      "sha256": "270bc165baa1df8c118c77e8fbfb535630bee089dd7185f591f1fd40414bea78",
+      "bytes": 982,
+      "source_snapshot": "interaction_kernel_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Konnaxion",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "728ba8c550292f1e43fd3154db40bbf813d6572c4a55ebd6e7634be7f6f0eedb",
+      "bytes": 3138,
+      "source_snapshot": "Konnaxion_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Konnaxion",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "9a833f685cdddd03c1fd57d524831c62db99a82691b839ced8d81a3ab2f6cae7",
+      "bytes": 3882,
+      "source_snapshot": "Konnaxion_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Orgo",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "3275fdffb18499d3d1074c685745f87b0f5191e4fb33d98e1f2ba537e3362fd7",
+      "bytes": 3160,
+      "source_snapshot": "Orgo_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Orgo",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "8eb1a49331022efd60c249f36e336cb8ba50537d118c2a0ab3d8539d69248b2c",
+      "bytes": 3904,
+      "source_snapshot": "Orgo_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "GF_Observatory",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "f9295a0c279798cd5f24615015f53c3fadc68ba58f5d1db7ce69c8e23ebbfc52",
+      "bytes": 2710,
+      "source_snapshot": "GF_Observatory_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "GF_Observatory",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "0ecc69dddff8c9c7d7ce2fdedca368b4747c8f2335b48c6cc063c6ed57fed8cc",
+      "bytes": 3455,
+      "source_snapshot": "GF_Observatory_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "SemantiK_Architect",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "b677d9507e734f86962618b578c6183e3adaaef562e13a5f54057d2ad2f3b581",
+      "bytes": 2818,
+      "source_snapshot": "SemantiK_Architect_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "SemantiK_Architect",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "bdaf8a1be9ff4e96a6c8afc2ead1deb9467598e226365f474180dbb8aec83952",
+      "bytes": 3563,
+      "source_snapshot": "SemantiK_Architect_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "SemantiK_Architect",
+      "relative_path": "AGENTS.md",
+      "sha256": "06598a17e01e39bd3a4cf759f9c97e488e3a2f054e809c33702fcae32ae18f35",
+      "bytes": 988,
+      "source_snapshot": "SemantiK_Architect_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "SmartDump_20261120_221507.zip; fichiers attestés dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "ars-magna-defluens",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "f395018bb83e9ccb7a26dcd6cf6c85b1a2aafc2c5d26a5c0f83feffed274d8b9",
+      "bytes": 3079,
+      "source_snapshot": "ars-magna-defluens_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "ars-magna-defluens",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "51d6acdbe4224f419aaf8071658877a7a4a2e6fc23d545040aa57bace301b56a",
+      "bytes": 3528,
+      "source_snapshot": "ars-magna-defluens_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "ars-magna-defluens",
+      "relative_path": "AGENTS.md",
+      "sha256": "253d8e7280897f658483da44959867a23c1db91c640ac12f84896095d9be2cad",
+      "bytes": 1380,
+      "source_snapshot": "ars-magna-defluens_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "editorial-figure-engine",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "1a536d5a9bb3f5b4485adc96600e105ca8ff621a3cc247adb2bbd68b26758b2b",
+      "bytes": 2906,
+      "source_snapshot": "editorial-figure-engine_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "editorial-figure-engine",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "13052dc970ef4400704fc85cc9497533450a0cfe27268cab531e116404d76ea4",
+      "bytes": 3355,
+      "source_snapshot": "editorial-figure-engine_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "editorial-figure-engine",
+      "relative_path": "AGENTS.md",
+      "sha256": "c9d5c85d26383a311e6a99c135255c50d3389b3a36fceeb71c7ece7aa05ca610",
+      "bytes": 1329,
+      "source_snapshot": "editorial-figure-engine_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "GF_RGL_AI_Compendium",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "7a8aad5a5911ad42bfb1925a2a63f5d1d46ed247a9941b06da50481db8ffa05e",
+      "bytes": 3082,
+      "source_snapshot": "GF_RGL_AI_Compendium_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "GF_RGL_AI_Compendium",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "274e2598798b7271bf62fa7aec70b335f842a4d54c67bc39e2dc15b80674ca30",
+      "bytes": 3531,
+      "source_snapshot": "GF_RGL_AI_Compendium_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "GF_RGL_AI_Compendium",
+      "relative_path": "AGENTS.md",
+      "sha256": "4d1ee7204832ed3b0e15745c71f04ddb92ff0ab6d6f1017181dd20a382bae573",
+      "bytes": 1345,
+      "source_snapshot": "GF_RGL_AI_Compendium_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "GF_Wordbench",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "76e540bdf6ae244ced195c0384cc055d60c942e2252c86ce16394c81ffc7e1f5",
+      "bytes": 3051,
+      "source_snapshot": "GF_Wordbench_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "GF_Wordbench",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "2f90d814d1d8efb223067dfe15a4d416e0340af211a985d8774b049a071506b2",
+      "bytes": 3500,
+      "source_snapshot": "GF_Wordbench_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "GF_Wordbench",
+      "relative_path": "AGENTS.md",
+      "sha256": "81bddd0b4f2cb58e56b1ccf386c9bf33ea7a4d85b9b63fbb23132fd28ccc8da3",
+      "bytes": 1358,
+      "source_snapshot": "GF_Wordbench_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Grammatical_Framework-Albanian",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "a24ed8e89de23da732ef6d4bff5beddc435ee35ff7b371e0c5c708ba34269ae0",
+      "bytes": 3065,
+      "source_snapshot": "Grammatical_Framework-Albanian_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Grammatical_Framework-Albanian",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "1d9fa24de49eedbbf9aef3e93aa39d43b1f0cdeddce4ecd25eaf7d475f6025be",
+      "bytes": 3514,
+      "source_snapshot": "Grammatical_Framework-Albanian_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Grammatical_Framework-Albanian",
+      "relative_path": "AGENTS.md",
+      "sha256": "8e61e1258d4c89f6a0ffefa87017bff2132c18fff28277addcf88501755e7e82",
+      "bytes": 1387,
+      "source_snapshot": "Grammatical_Framework-Albanian_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kamel",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "81691e97654aa0f6a415ed25cd6d1387211a1f1b2a3c1e172ffe972d9e383b8d",
+      "bytes": 2874,
+      "source_snapshot": "Kamel_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kamel",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "e79e6b6b8c8691438c253721f4e2b780df3923a5bd140a3f0b0e382b0781bb78",
+      "bytes": 3372,
+      "source_snapshot": "Kamel_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Kamel",
+      "relative_path": "AGENTS.md",
+      "sha256": "44704b4efeedbae6ce41a514e5ec9dd130417ddf9161974bccd4ef45adb79d12",
+      "bytes": 1357,
+      "source_snapshot": "Kamel_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "KeyFlow(formulaires)",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "3a17ddfe746b1ed7d355588106de41bf7e2fc37135b963e88f82b0340f8c303d",
+      "bytes": 3004,
+      "source_snapshot": "KeyFlow(formulaires)_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "KeyFlow(formulaires)",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "5ea4df14f97a2aacc6279f4474fe2932e384e8b90c4bcad49b5d7a91ccc14295",
+      "bytes": 3502,
+      "source_snapshot": "KeyFlow(formulaires)_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "KeyFlow(formulaires)",
+      "relative_path": "AGENTS.md",
+      "sha256": "05c42f3b6b11292c2739071bd52f3aeacc04c2b804f846fcab54f1590e538741",
+      "bytes": 1346,
+      "source_snapshot": "KeyFlow(formulaires)_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "KinCityV36",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "82350cc1b0fa88214a4ce14707a9146b44b5939348433972c4f679122382af9e",
+      "bytes": 2984,
+      "source_snapshot": "KinCityV36_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "KinCityV36",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "b33a8a2c8386a84c07d2d95d70e57eafbf2f9d05482d131778676cc10eb4b160",
+      "bytes": 3433,
+      "source_snapshot": "KinCityV36_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "koa-linux",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "4eb8d5dbba6f6fa2bc3e1d9ae214cc25a3a514a365ac12bfe8d750214d3fbc24",
+      "bytes": 2918,
+      "source_snapshot": "koa-linux_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "koa-linux",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "ebaa847ad07725d1d73371bb2843f394dc7fc5c6cb2acd7c6e5247843ca1dd19",
+      "bytes": 3367,
+      "source_snapshot": "koa-linux_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "koa-linux",
+      "relative_path": "AGENTS.md",
+      "sha256": "aa57de369d05226452ac70f5127634d2b384ecdb9f775d1245a5a4d1b56650c6",
+      "bytes": 1341,
+      "source_snapshot": "koa-linux_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Koali-Control-Panel",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "511c3e1bfefd59150329dda1c928f255ff226cf94934f5615b6843798d7b7ab4",
+      "bytes": 2973,
+      "source_snapshot": "Koali-Control-Panel_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Koali-Control-Panel",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "b3733acb1742ec352625b402c13dd5a74a01638bea64ed5c31b2bd8ae09134b8",
+      "bytes": 3422,
+      "source_snapshot": "Koali-Control-Panel_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Koali-Control-Panel",
+      "relative_path": "AGENTS.md",
+      "sha256": "ff22ca3eaab77d0192b09980ae37d919215a892afd517d2da81c9bd41d503228",
+      "bytes": 1306,
+      "source_snapshot": "Koali-Control-Panel_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "koali-spaces",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "a831316b43b5a0ee3a2e7b67965763c757ba223ed8a8b66e3750c8f60e087fc4",
+      "bytes": 3104,
+      "source_snapshot": "koali-spaces_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "koali-spaces",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "b27bb7fe18f32a5c5e9a87d404d6194c3d9a6329c61750ca807a5069b044e4fa",
+      "bytes": 3553,
+      "source_snapshot": "koali-spaces_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "koali-spaces",
+      "relative_path": "AGENTS.md",
+      "sha256": "c8f63cd103eec54c8f70154754eec69f69c72b3f2deafad3bd84d60365cd184b",
+      "bytes": 1345,
+      "source_snapshot": "koali-spaces_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Koali_Scenario_Mosaic",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "174346b36e6ed350cc27dcdcf4014d14b1e8334280c5ef47ec33a1276590909b",
+      "bytes": 2960,
+      "source_snapshot": "Koali_Scenario_Mosaic_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Koali_Scenario_Mosaic",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "6ac9a51e210a66329c0949afc8908e71b916a7bbc88372010b801acf7cbb52f6",
+      "bytes": 3409,
+      "source_snapshot": "Koali_Scenario_Mosaic_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Koali_Scenario_Mosaic",
+      "relative_path": "AGENTS.md",
+      "sha256": "29e34ce37d7d1d3886ddd67339ceb0197e2a63302a2b8c70347f10995710678b",
+      "bytes": 1338,
+      "source_snapshot": "Koali_Scenario_Mosaic_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Konductor",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "8cb79f6355e2fc8dadb630b5f7c8532a13fb1a1902d051335ec8d94a964f6f14",
+      "bytes": 2831,
+      "source_snapshot": "Konductor_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Konductor",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "9869eaf37174ebf62fcff0aec86fed603e8ba74e08890ce7b60c9c739ce7aa78",
+      "bytes": 3378,
+      "source_snapshot": "Konductor_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Konductor",
+      "relative_path": "AGENTS.md",
+      "sha256": "d9d8f0a3aeee327be0ca3f1317141ea4bd97344d5ed9fafb730e91d773a3984e",
+      "bytes": 1333,
+      "source_snapshot": "Konductor_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "konfid",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "01f08683d36a599e0bb4d3393e8903a2759eef28d20add4bb95033e734e0cd6f",
+      "bytes": 2957,
+      "source_snapshot": "konfid_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "konfid",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "32441551d14048b77828011ec590b57dd7e2e2c3ba4a60c9c407f04230106e83",
+      "bytes": 3406,
+      "source_snapshot": "konfid_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "konfid",
+      "relative_path": "AGENTS.md",
+      "sha256": "4e7465f4955c0f1a4ae99cd17fd66ff5fabee1db4be47606946ac87fc981012a",
+      "bytes": 1369,
+      "source_snapshot": "konfid_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Konnaxion-Universe-Worlds-Manager",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "b869a4c354b9e987d346465e13e62be75380dab3d8d1c4941a21618db0b704f4",
+      "bytes": 2906,
+      "source_snapshot": "Konnaxion-Universe-Worlds-Manager_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Konnaxion-Universe-Worlds-Manager",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "cf7b71d5ac7e58437b395d433ea4ccdbe0f3958388a938ffbeaf2a63ab421f3c",
+      "bytes": 3404,
+      "source_snapshot": "Konnaxion-Universe-Worlds-Manager_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Konnaxion-Universe-Worlds-Manager",
+      "relative_path": "AGENTS.md",
+      "sha256": "ef29df181f31c4cae6be789745a0a7a4a8d322fba037cbe75383d6cabc54aec4",
+      "bytes": 1327,
+      "source_snapshot": "Konnaxion-Universe-Worlds-Manager_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "KonnaxionDiag",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "e14de21361a2223f3daa085fcb024a81465803719d5a37a6621284a361da1ea0",
+      "bytes": 2998,
+      "source_snapshot": "KonnaxionDiag_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "KonnaxionDiag",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "c7abadb4a51450ac1f05853957b37f31e85aee67feb53906b38e82ab2959aed5",
+      "bytes": 3447,
+      "source_snapshot": "KonnaxionDiag_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "KonnaxionDiag",
+      "relative_path": "AGENTS.md",
+      "sha256": "6c6c711f70de7b2f6d1b949348daffca4b3599047664190ea213d523bf17ca3e",
+      "bytes": 1329,
+      "source_snapshot": "KonnaxionDiag_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Konnaxion_Capsule_Manager",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "1b9a3c97921df09019f386911be423d634dd9fde4cd2ce4f5cdedb50eb2cb43c",
+      "bytes": 3027,
+      "source_snapshot": "Konnaxion_Capsule_Manager_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Konnaxion_Capsule_Manager",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "205322fa9cd9c4a62071f56e22887c04e4c099381baccf2232cd1b1f26e7d9e7",
+      "bytes": 3476,
+      "source_snapshot": "Konnaxion_Capsule_Manager_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Konnaxion_Capsule_Manager",
+      "relative_path": "AGENTS.md",
+      "sha256": "aba35f105eeda4f7c73c0765d2aeef935a9fc9dea32ebba92dc69c3763b2aed3",
+      "bytes": 1315,
+      "source_snapshot": "Konnaxion_Capsule_Manager_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Konnaxion_Worlds",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "1ade0cc6b619556f1a88efcd4028438a4654d80b116e0478d68536dab370bbd6",
+      "bytes": 2892,
+      "source_snapshot": "Konnaxion_Worlds_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Konnaxion_Worlds",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "6fe382b85a57418c1195c2b19c05a6319d32b99176338cfd915ee5cdaec61a6b",
+      "bytes": 3390,
+      "source_snapshot": "Konnaxion_Worlds_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Konnaxion_Worlds",
+      "relative_path": "AGENTS.md",
+      "sha256": "d07c012aa10c220362851cc72725263abd91fd9096f858e816f8374d3bfdb633",
+      "bytes": 1303,
+      "source_snapshot": "Konnaxion_Worlds_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "KorDiag",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "7a010e3608b30474e8ab2d28460902c0670110a919334d685a25d0ce36c53b42",
+      "bytes": 2780,
+      "source_snapshot": "KorDiag_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "KorDiag",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "207417192ba5286f6a02f535634646be8d97bd5affa58af039e4b2a284c0349e",
+      "bytes": 3278,
+      "source_snapshot": "KorDiag_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "KorDiag",
+      "relative_path": "AGENTS.md",
+      "sha256": "524950ce780f3e5158d58e9570d8be59d6fd8ec77277c3d4582238c21ba76d74",
+      "bytes": 1297,
+      "source_snapshot": "KorDiag_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "kor",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "068f866b38aa9b8c946a3946e4cf845e210cf773311ade70922764e970449f86",
+      "bytes": 2966,
+      "source_snapshot": "kor_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "kor",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "f3beb21d0d3090bb3238a2f8145756489cca209d5bdb875370b74c6da1805259",
+      "bytes": 3415,
+      "source_snapshot": "kor_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "LevelUpDiag-Koali",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "67e43a437b30b2978d13099322afc0641e8c405b402a3141d2e4149f88e1726a",
+      "bytes": 2889,
+      "source_snapshot": "LevelUpDiag-Koali_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "LevelUpDiag-Koali",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "b7e1154e8fc7daebfe9b08e97c6afab16f5ac392ce88ab19905ec2aa9ca36bd0",
+      "bytes": 3338,
+      "source_snapshot": "LevelUpDiag-Koali_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "LevelUpDiag-Koali",
+      "relative_path": "AGENTS.md",
+      "sha256": "f7b4a4e5994806466e13697896600f9086dd2f71aa4a5474d385ffd8973e2307",
+      "bytes": 1285,
+      "source_snapshot": "LevelUpDiag-Koali_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "LevelUpDiag-Orgo",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "278025dc2934a086a9f3d7ff6e74e04ab0847039735160585aea1283ef4f5558",
+      "bytes": 2781,
+      "source_snapshot": "LevelUpDiag-Orgo_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "LevelUpDiag-Orgo",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "89f667bc4ea4e39a42e2f5d83d3a4e8a08768f1b4707dc54584dfbc6f10e46ee",
+      "bytes": 3279,
+      "source_snapshot": "LevelUpDiag-Orgo_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "LevelUpDiag-Orgo",
+      "relative_path": "AGENTS.md",
+      "sha256": "99ccffc72a7181d3ea56ded25e38ca0e99f44efaaf410ddb30195ac506232972",
+      "bytes": 1282,
+      "source_snapshot": "LevelUpDiag-Orgo_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "LevelUpDiag",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "71e41869d2742d70792f49c19e3f8e6de27a75b82812e82aa97b8f4b9a713ebf",
+      "bytes": 2783,
+      "source_snapshot": "LevelUpDiag_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "LevelUpDiag",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "d512c515eb239e4b9f9cbca413840cab2ce16a873502308f672e2d844dd62c82",
+      "bytes": 3281,
+      "source_snapshot": "LevelUpDiag_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "LevelUpDiag",
+      "relative_path": "AGENTS.md",
+      "sha256": "c7ae0d7a40387ad1f80b201924068d9a1c3364c4847a9bc3028d0c841453bca8",
+      "bytes": 1281,
+      "source_snapshot": "LevelUpDiag_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "LevelUpDiag_SemantiK_Architect",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "3a7618f96725c8a5cba3af681c076bba8025fa3a210c46aa8a2499b44dab89ce",
+      "bytes": 2838,
+      "source_snapshot": "LevelUpDiag_SemantiK_Architect_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "LevelUpDiag_SemantiK_Architect",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "1f4a97afc69c28d5eba8eb911330ef7ddfc7ad32f71348ade14cbbd44221ead0",
+      "bytes": 3336,
+      "source_snapshot": "LevelUpDiag_SemantiK_Architect_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "LevelUpDiag_SemantiK_Architect",
+      "relative_path": "AGENTS.md",
+      "sha256": "563b0563cde07a856f688058c57c941ca5a4662bb1c888463e8ba73fdc542f58",
+      "bytes": 1292,
+      "source_snapshot": "LevelUpDiag_SemantiK_Architect_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "MediKristal",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "5c025dd04e0b1508f42fde802df972513e6d8324f5cbfad807d280fd276c53d1",
+      "bytes": 2889,
+      "source_snapshot": "MediKristal_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "MediKristal",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "dff784c59134d03b9ca99c81dfa256499b52d59b83432665d05cec1ebfb54fcc",
+      "bytes": 3338,
+      "source_snapshot": "MediKristal_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Orgo_Worlds",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "900540716d32bc5cc20c6b77efd52bffc3f5159e43f03b6f025e9cbc31828189",
+      "bytes": 2853,
+      "source_snapshot": "Orgo_Worlds_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Orgo_Worlds",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "013743eebab5d115670b993ff2859a5de724e2ad0af8f1afe2bc80a8f9f879db",
+      "bytes": 3351,
+      "source_snapshot": "Orgo_Worlds_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Orgo_Worlds",
+      "relative_path": "AGENTS.md",
+      "sha256": "3f27cc78685f22c37518ecd5ce9e7c3e15a17c7580ac921a99a42bef936723b0",
+      "bytes": 1269,
+      "source_snapshot": "Orgo_Worlds_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "SemantiK_Phrase_Ops_Console",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "35251171ce2d64de0c2f36d9927874f224f4831b55b22f45e1d4b8f910a3f9ba",
+      "bytes": 2933,
+      "source_snapshot": "SemantiK_Phrase_Ops_Console_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "SemantiK_Phrase_Ops_Console",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "4126fea1d0bfd0e8af059e653256fa8e6a946e81e70fd150fba6ced1c7462225",
+      "bytes": 3431,
+      "source_snapshot": "SemantiK_Phrase_Ops_Console_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "SemantiK_Phrase_Ops_Console",
+      "relative_path": "AGENTS.md",
+      "sha256": "50826c6ca03cfe5d38a0db5c56fff3b8796b117551913d935d5359193587ce5f",
+      "bytes": 1373,
+      "source_snapshot": "SemantiK_Phrase_Ops_Console_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "SemantiK_Runtime_Orchestrator",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "16ba522bb96b65e88cf15c341174f77f3c7ff7d8a92a0ee1c5d2063364e1e875",
+      "bytes": 2841,
+      "source_snapshot": "SemantiK_Runtime_Orchestrator_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "SemantiK_Runtime_Orchestrator",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "c8dd93da3212fe76e0fc846ff2e86c7d43b7aba18f5147e1bbfd701e5b34abce",
+      "bytes": 3339,
+      "source_snapshot": "SemantiK_Runtime_Orchestrator_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "SemantiK_Runtime_Orchestrator",
+      "relative_path": "AGENTS.md",
+      "sha256": "ea8ce509b5a0b23edeaa65f07b103d56a45a0bfd92251ada26e5b2eacc32ce8e",
+      "bytes": 1324,
+      "source_snapshot": "SemantiK_Runtime_Orchestrator_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Spek",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "010c81221d1bca85e07e0535a6f6d6aed98e474f3d08e5517fa3d2a4ab05de4e",
+      "bytes": 2925,
+      "source_snapshot": "Spek_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Spek",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "4ebf21ddca6fc57b65b71a5b38b2733fe9e01d276047f953a33793b7f2f61d3e",
+      "bytes": 3374,
+      "source_snapshot": "Spek_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "uckk-moodle",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "f418d4139b1880d6de9db63bbbed38b1dd1ea655b5247a58a2ce595909f60fe6",
+      "bytes": 2941,
+      "source_snapshot": "uckk-moodle_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "uckk-moodle",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "87c29a56eacd2035e8bd583e522877fcd8240a10809a9bd83db64fe37b60761a",
+      "bytes": 3439,
+      "source_snapshot": "uckk-moodle_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "uckk-moodle",
+      "relative_path": "AGENTS.md",
+      "sha256": "542c880461c5ed8069745b28854ba7b2bf671c56aa04e69635f1e9d5f14e3c01",
+      "bytes": 1333,
+      "source_snapshot": "uckk-moodle_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "UCKK_Assets",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "17d56e92758c6815e6af64dad0e832b93d34edf51e9c305b39e0bfb2135a6ecb",
+      "bytes": 2861,
+      "source_snapshot": "UCKK_Assets_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "UCKK_Assets",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "907f13f7caaacc5cd52de81b870c4950ed903b2bb04fc253b9a61371845cf3e6",
+      "bytes": 3408,
+      "source_snapshot": "UCKK_Assets_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "UCKK_Assets",
+      "relative_path": "AGENTS.md",
+      "sha256": "ed20cf4120e4b317e7c290ef2f98fc7fd3a1a7f11f87dd6c0bedbdc36332f338",
+      "bytes": 1335,
+      "source_snapshot": "UCKK_Assets_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "UCKK_ops_console",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "d3fd527109734f6f208e681ecb658e52702bec64cdb0256a119132c8fe6e37e8",
+      "bytes": 2835,
+      "source_snapshot": "UCKK_ops_console_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "UCKK_ops_console",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "54d1b77de0c16666aa92b1e8281125ef200721567fa607c5d51470a07be5c914",
+      "bytes": 3333,
+      "source_snapshot": "UCKK_ops_console_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "UCKK_ops_console",
+      "relative_path": "AGENTS.md",
+      "sha256": "e3fb1e9e0de82de2d9aef786c8ac87845c1a458df76dd4203b969f0e875e3760",
+      "bytes": 1330,
+      "source_snapshot": "UCKK_ops_console_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "UCKK_Publisher",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "5f08c285e93a2f7d0ea52efca9ae09cfc8103bd1655344b37bf17feee2c55793",
+      "bytes": 2777,
+      "source_snapshot": "UCKK_Publisher_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "UCKK_Publisher",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "e8a9228d3b63140dba2023aa7788e1398a2c75bb2cb11af32ba49fd1c35c0cfc",
+      "bytes": 3275,
+      "source_snapshot": "UCKK_Publisher_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "UCKK_Publisher",
+      "relative_path": "AGENTS.md",
+      "sha256": "d1b81ae3db3e5b2be9c3cc10550253150dbc8e39afe61e6643162b9159566014",
+      "bytes": 1307,
+      "source_snapshot": "UCKK_Publisher_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "UCKK_SecurityDiag",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "697789f6210532fb9882d567b1ff3b1c7d456ddd42544e70b9612190b7043616",
+      "bytes": 2811,
+      "source_snapshot": "UCKK_SecurityDiag_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "UCKK_SecurityDiag",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "ed15d90a6d324b66d401c874fac1ae0b5560e0055e5606803a0fbe1f4e85caf2",
+      "bytes": 3309,
+      "source_snapshot": "UCKK_SecurityDiag_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "UCKK_SecurityDiag",
+      "relative_path": "AGENTS.md",
+      "sha256": "5b112eb60e90fc888fc206e12f9fe7e1337c562384ed8a528de452e3a50a457c",
+      "bytes": 1295,
+      "source_snapshot": "UCKK_SecurityDiag_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Univers-Cite-Catho",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "b072cce1f7e0eba6783ae37814766f887683b8515f497964d275eab84f955916",
+      "bytes": 2600,
+      "source_snapshot": "Univers-Cite-Catho_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Univers-Cite-Catho",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "36080d3de8e0282065abcf2ed0d5b0db252a125c03d78e0473477a5629fe8d75",
+      "bytes": 3247,
+      "source_snapshot": "Univers-Cite-Catho_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "Univers-Cite-Catho",
+      "relative_path": "AGENTS.md",
+      "sha256": "d10fea64f25ed25b55eda24e3d3cba20741f2ef6ed2cf0eaad54609e01420428",
+      "bytes": 1345,
+      "source_snapshot": "Univers-Cite-Catho_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
+    },
+    {
+      "key": "RepoSurveyor",
+      "relative_path": "docs/ai/OPERATIONS.md",
+      "source_snapshot": "RepoSurveyor_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales citées dans INDEX et OPERATIONS",
+      "sha256": "7de489c9eee84fd6e4c2def11223ca4ba8658017985eca0f2719c18759f0dcf7",
+      "bytes": 1821
+    },
+    {
+      "key": "kOA_Digital_Ecosystem",
+      "relative_path": "docs/ai/OPERATIONS.md",
+      "source_snapshot": "kOA_Digital_Ecosystem_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales citées dans INDEX et OPERATIONS",
+      "sha256": "95d2c324dcc2aceab353d8eb71d2ee79e5a03ea85bed4797d60af999264d0060",
+      "bytes": 1813
+    },
+    {
+      "key": "Kristal-Framework",
+      "relative_path": "docs/ai/OPERATIONS.md",
+      "source_snapshot": "Kristal-Framework_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales citées dans INDEX et OPERATIONS",
+      "sha256": "c07847120ca8f2807e62ca5ba36b843fba57b3d75dbea6f36ff1e9b915c01a65",
+      "bytes": 1681
+    },
+    {
+      "key": "Kristal-Manager",
+      "relative_path": "docs/ai/OPERATIONS.md",
+      "source_snapshot": "Kristal-Manager_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales citées dans INDEX et OPERATIONS",
+      "sha256": "260ab5403b4ecf3ea4d18dcf82ee2eaf1746e9b8209a71b269b71a9ebfb92afa",
+      "bytes": 1705
+    },
+    {
+      "key": "Kompiler",
+      "relative_path": "docs/ai/OPERATIONS.md",
+      "source_snapshot": "Kompiler_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales citées dans INDEX et OPERATIONS",
+      "sha256": "7f8c395574a850c1ab8e999c80f8b71434f90179b8aacaac48807f4c5cc76a23",
+      "bytes": 1681
+    },
+    {
+      "key": "Kristal-kOA-Ecosystem",
+      "relative_path": "docs/ai/OPERATIONS.md",
+      "source_snapshot": "Kristal-kOA-Ecosystem_v0.7.1_DocServer_READY.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales citées dans INDEX et OPERATIONS",
+      "sha256": "98269cba1d80a6e4be8d1451e70ba401c2e746da072256272d423aac789325b5",
+      "bytes": 1638
+    },
+    {
+      "key": "initkoa-docs",
+      "relative_path": "docs/ai/OPERATIONS.md",
+      "source_snapshot": "docs-initkoa-org_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales citées dans INDEX et OPERATIONS",
+      "sha256": "c6ac71a607ae3be487603f9f9f0aa10b809fd5ae1ff05a78b6be579c8c0952a0",
+      "bytes": 1676
+    },
+    {
+      "key": "kOA-Doc-Server",
+      "relative_path": "docs/ai/OPERATIONS.md",
+      "source_snapshot": "kOA_Doc_Server_1.2.0_Windows.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales citées dans INDEX et OPERATIONS",
+      "sha256": "37af4f30f9d6def345866ada385effd4eff91c0f6b8b8937e7508d7f11d010ab",
+      "bytes": 1659
+    },
+    {
+      "key": "kOADiag",
+      "relative_path": "docs/ai/OPERATIONS.md",
+      "source_snapshot": "kOADiag_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales citées dans INDEX et OPERATIONS",
+      "sha256": "0a36abb25cea85fb7ba5c8ba962655abfbedb3c9f47aa606d2bd2306cbf641af",
+      "bytes": 1688
+    },
+    {
+      "key": "kOA-D-E-GitHub-Audit",
+      "relative_path": "docs/ai/OPERATIONS.md",
+      "source_snapshot": "kOA-D-E-GitHub-Audit_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales citées dans INDEX et OPERATIONS",
+      "sha256": "c71324e7295c92a1664f6c8a52b91656601e1c77961d7dd31e7c99801520a943",
+      "bytes": 1717
+    },
+    {
+      "key": "Kristalizer",
+      "relative_path": "docs/ai/OPERATIONS.md",
+      "source_snapshot": "Kristalizer_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales citées dans INDEX et OPERATIONS",
+      "sha256": "2425ab29d2475d8d120e252eeebb93d3f4e93749776954a5027198b21275f01b",
+      "bytes": 1652
+    },
+    {
+      "key": "KristalDiag",
+      "relative_path": "docs/ai/OPERATIONS.md",
+      "source_snapshot": "KristalDiag_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales citées dans INDEX et OPERATIONS",
+      "sha256": "5b0446edebed9aabbbd57889ed4aeaf5ba932e8834e389ba3e320467176bce52",
+      "bytes": 1568
+    },
+    {
+      "key": "Konstellation",
+      "relative_path": "docs/ai/OPERATIONS.md",
+      "source_snapshot": "Konstellation_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "sources locales citées dans INDEX et OPERATIONS",
+      "sha256": "9ca5afebbc940dc76c9e3a22a5ba5e34e638d6dd53ba646e348197c9eb2b361a",
+      "bytes": 1653
+    }
+  ]
+}

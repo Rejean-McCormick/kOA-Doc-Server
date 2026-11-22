@@ -1,0 +1,342 @@
+{
+  "format": "koa.docs-ai.identity-signatures.v1",
+  "sources": {
+    "Kristal-Authoring-Kit": [
+      "README.md",
+      "migration_cleanup_allowlist.json"
+    ],
+    "Kristalizer": [
+      "README.md",
+      "kristalizer.py"
+    ],
+    "Kristal-Integration-Pack": [
+      "README.md",
+      "GitSink.bat"
+    ],
+    "KristalDiag": [
+      "README.md",
+      "kristaldiag.config.json"
+    ],
+    "Kristal-GitHub-Bootstrap": [
+      "README.md",
+      "Kristal-GitHub-Setup.pyw"
+    ],
+    "kristal-public": [
+      "README.md",
+      "SOURCE_UPDATE_INVENTORY.json"
+    ],
+    "Kontainer": [
+      "README.md",
+      "CONSOLIDATION_SHA256.json"
+    ],
+    "Arketype": [
+      "README.md",
+      "arketype.py"
+    ],
+    "BoKristal": [
+      "README.md",
+      "PROJECT_STATUS.json"
+    ],
+    "LevelUpDiag-Kristal-Navigation": [
+      "README.md",
+      "levelupdiag.config.json"
+    ],
+    "Konstellation": [
+      "README.md",
+      ".prettierrc.json"
+    ],
+    "Konstellation-Light": [
+      "README.md",
+      "candidate-visual.mjs"
+    ],
+    "Konstellation-Publisher": [
+      "README.md",
+      "deploy_remote.py"
+    ],
+    "EncyKlopedia": [
+      "README.md",
+      "Audit_Qualite_Lexicale_UI.pyw"
+    ],
+    "EncyK-Publication-Orchestrator": [
+      "README.md",
+      "INSTALLER_LOCAL.cmd"
+    ],
+    "Daat": [
+      "README.md",
+      "LANCER_DAAT_CHATGPT_LOOP.pyw"
+    ],
+    "diK": [
+      "README.md",
+      "DIK-LEX-1-OVERLAY-MANIFEST.json"
+    ],
+    "Skope": [
+      "README.md",
+      "pyproject.toml"
+    ],
+    "SenTient": [
+      "README.md",
+      "bench_pro.py"
+    ],
+    "mediatheque": [
+      "README.md",
+      "instance.example.toml"
+    ],
+    "mediatheque-blank": [
+      "README.md",
+      "LANCER_WIKIPEDIA_DUMPS.cmd"
+    ],
+    "mediatheque-references": [
+      "README.md",
+      "LANCER_WIKIPEDIA_DUMPS.cmd"
+    ],
+    "LevelUpDiag_EncyK": [
+      "README.md",
+      "levelupdiag.config.json"
+    ],
+    "LevelUpDiag_Skope": [
+      "README.md",
+      "levelupdiag.config.skope.json"
+    ],
+    "Atelier-Images": [
+      "atelier.py",
+      "cadrages-pedagogiques-quebec.json"
+    ],
+    "ekole": [
+      "README.md",
+      "activite_locale.py"
+    ],
+    "ekole-quebec": [
+      "README.md",
+      "content.json"
+    ],
+    "ecole-pastorale": [
+      "README.md",
+      "demarrer_pastorale.py"
+    ],
+    "Akor": [
+      "README.md",
+      "AKOR_BUILD.json"
+    ],
+    "Kompose": [
+      "README.md",
+      "GitSink.bat"
+    ],
+    "Kontexte": [
+      "README.md",
+      "CHECK_ORGO_FIXTURE.bat"
+    ],
+    "Karacter": [
+      "README.md",
+      "GitSink.bat"
+    ],
+    "Kolor": [
+      "README.md",
+      "EXPORTER_PROMPTS.bat"
+    ],
+    "Inkuisite": [
+      "README.md",
+      "GitSink.bat"
+    ],
+    "ekole-calendrier": [
+      "README.md",
+      "package.json"
+    ],
+    "kOA-D-E-GitHub-Audit": [
+      "README.md",
+      "Archiver-Emission-4.cmd"
+    ],
+    "interaction_kernel": [
+      "README.md",
+      "INSTALL_IK_TOUR_P1.cmd"
+    ],
+    "Konnaxion": [
+      "README.md",
+      "cinematic.project.json"
+    ],
+    "Orgo": [
+      "README.md",
+      "CHECK_FAKEPLANT_SCOPED_ACCESS.cmd"
+    ],
+    "GF_Observatory": [
+      "README.md",
+      "BUILD_MANIFEST_SHA256.json"
+    ],
+    "SemantiK_Architect": [
+      "README.md",
+      "INTEGRATION_MANIFEST_SHA256.json"
+    ],
+    "ars-magna-defluens": [
+      "README.md",
+      "docs/INDEX.md",
+      "docs/ARCHITECTURE.md"
+    ],
+    "editorial-figure-engine": [
+      "README.md",
+      "AI_GUIDE.md",
+      "ARROW_RULES.md"
+    ],
+    "GF_RGL_AI_Compendium": [
+      "README.md",
+      "000_EXECUTIVE_OVERVIEW.md",
+      "engineering_patterns/README.md"
+    ],
+    "GF_Wordbench": [
+      "README.md",
+      "docs/00_START_HERE.md",
+      "docs/architecture/ARCHITECTURE_OVERVIEW.md"
+    ],
+    "Grammatical_Framework-Albanian": [
+      "README.md",
+      "docs/README.md",
+      "validation/README.md"
+    ],
+    "Kamel": [
+      "README.md",
+      "package.json",
+      "docs/00-contrat-et-index-kamel.md"
+    ],
+    "KeyFlow(formulaires)": [
+      "README.md",
+      "docs/01-architecture/00-architecture-overview.md",
+      "docs/02-domain/02-form-blueprints.md"
+    ],
+    "KinCityV36": [
+      "docs/README.md",
+      "docs/10-ai-coordination/README.md",
+      "catalog/README.md"
+    ],
+    "koa-linux": [
+      "README.md",
+      "assembly/README.md",
+      "ci/README.md"
+    ],
+    "Koali-Control-Panel": [
+      "README.md",
+      "docs/README.md",
+      "docs/BRANCH08_FINAL_READINESS.md"
+    ],
+    "koali-spaces": [
+      "README.md",
+      "docs/00-governance/00-document-authority.md",
+      "docs/06-surface-layer/AI_READ_ORDER.md"
+    ],
+    "Koali_Scenario_Mosaic": [
+      "README.md",
+      "docs/00_START_HERE.md",
+      "docs/README.md"
+    ],
+    "Konductor": [
+      "README.md",
+      "docs/Konductor_Initial_Technical_Design.md",
+      "docs/References/Nexussy_AI_Architecture_Report.md"
+    ],
+    "konfid": [
+      "README.md",
+      "docs/ARCHITECTURE.md",
+      "docs/INTEGRATIONS.md"
+    ],
+    "Konnaxion-Universe-Worlds-Manager": [
+      "README.md",
+      "README_NESTED_MANAGER_V3.md",
+      "docs/STANDARD_OVERVIEW.md"
+    ],
+    "KonnaxionDiag": [
+      "README.md",
+      "docs/ARCHITECTURE.md",
+      "docs/BRANCH08_STRICT_RELEASE_VERIFICATION.md"
+    ],
+    "Konnaxion_Capsule_Manager": [
+      "README.md",
+      "docs/DOC-02_Konnaxion_Capsule_Architecture.md",
+      "docs/DOC-07_Konnaxion_Security_Gate.md"
+    ],
+    "Konnaxion_Worlds": [
+      "README.md",
+      "backend/seed-data/worlds/README.md",
+      "docs/status/2026-10-19-tandem-worlds-outer-acl.md"
+    ],
+    "KorDiag": [
+      "README.md",
+      "docs/ARCHITECTURE.md",
+      "docs/SECURITY_MODEL.md"
+    ],
+    "kor": [
+      "README.md",
+      "docs/03_ARCHITECTURE.md",
+      "docs/18_SECURITY_THREAT_MODEL.md"
+    ],
+    "LevelUpDiag-Koali": [
+      "README.md",
+      "docs/ARCHITECTURE.md",
+      "docs/BRANCH08_OBSERVED_READINESS.md"
+    ],
+    "LevelUpDiag-Orgo": [
+      "README.md",
+      "docs/ARCHITECTURE.md",
+      "docs/LEVEL_CONTRACT.md"
+    ],
+    "LevelUpDiag": [
+      "README.md",
+      "docs/ARCHITECTURE.md",
+      "docs/LEVEL_CONTRACT.md"
+    ],
+    "LevelUpDiag_SemantiK_Architect": [
+      "README.md",
+      "docs/ARCHITECTURE.md",
+      "docs/AI_ADAPTATION_CONTRACT.json"
+    ],
+    "MediKristal": [
+      "README.md",
+      "docs/README.md",
+      "contracts/README.md"
+    ],
+    "Orgo_Worlds": [
+      "docs/TANDEM_EDU_P6_P12_BRIDGE_CONTRACT.md",
+      "docs/Technical-Reference/Worlds/03_ARCHITECTURE.md",
+      "fakeplant/README.md"
+    ],
+    "SemantiK_Phrase_Ops_Console": [
+      "README.md",
+      "docs_ALIGNMENT.md",
+      "bundle/multilingual_core_lab/README.md"
+    ],
+    "SemantiK_Runtime_Orchestrator": [
+      "README.md",
+      "docs/ARCHITECTURE.md",
+      "docs/CONTRACTS.md"
+    ],
+    "Spek": [
+      "README.md",
+      "docs/README.md",
+      "docs/ARCHITECTURE.md"
+    ],
+    "uckk-moodle": [
+      "README.md",
+      "docs/02_distribution_architecture.md",
+      "docs/05_roles_permissions_and_security.md"
+    ],
+    "UCKK_Assets": [
+      "README.md",
+      "Integrations/creative-assets/README.md",
+      "UCKK_Canon_v4/02_architecture-generale-kOA-UCKK-digital-ecosystem.md"
+    ],
+    "UCKK_ops_console": [
+      "README.md",
+      "legacy/README.md",
+      "recovery/README.md"
+    ],
+    "UCKK_Publisher": [
+      "README.md",
+      "DROP_IN_README.txt",
+      "server/README.md"
+    ],
+    "UCKK_SecurityDiag": [
+      "README.md",
+      "docs/SECURITY_MODEL.md",
+      "pyproject.toml"
+    ],
+    "Univers-Cite-Catho": [
+      "Univers-Cite_Catholique_Branding_v0.1.docx"
+    ]
+  }
+}
