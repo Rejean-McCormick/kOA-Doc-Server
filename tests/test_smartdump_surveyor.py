@@ -25,9 +25,9 @@ class SmartDumpTests(unittest.TestCase):
 
     def test_all_82_declarations_and_categories(self):
         self.assertEqual(self.s.snapshot_meta['projects'],82)
-        self.assertEqual(len(self.s.catalog.categories),9)
-        self.assertEqual(len(self.s.catalog.repo_by_id),92)
-        self.assertEqual(len(self.s.catalog.categories[-1]['repositories']),30)
+        self.assertEqual(len(self.s.catalog.categories),11)
+        self.assertEqual(len(self.s.catalog.repo_by_id),87)
+        self.assertEqual(len(self.s.catalog.categories[-1]['repositories']),24)
         seen={r['snapshot_key'] for r in self.s.snapshot_index.values()}
         self.assertIn('RepoSurveyor',seen)
         self.assertIn('Atelier-Images',seen)
@@ -82,7 +82,7 @@ class SmartDumpTests(unittest.TestCase):
         out.write_text(json.dumps(result),encoding='utf8')
         changed=Sources(self.root,self.data)
         self.assertEqual(len(changed.snapshot_index),83)
-        self.assertEqual(len(changed.catalog.categories[-1]['repositories']),31)
+        self.assertEqual(len(changed.catalog.categories[-1]['repositories']),25)
 
     def test_import_rejects_traversal_root(self):
         for root in (r'C:\mycode\..\private',r'D:\other\project'):
@@ -95,6 +95,34 @@ class SmartDumpTests(unittest.TestCase):
         self.assertFalse(surveyor_status(self.s)['available'])
         r=next(iter(self.s.catalog.repo_by_id))
         with self.assertRaises(FileNotFoundError):SurveyRunner(self.s,self.data).start(r)
+
+    def test_surveyor_detects_versioned_zip_installation(self):
+        # SmartDump points to the vestibule, not necessarily the code root.
+        vestibule=self.root/'RepoSurveyor'
+        engine=vestibule/'RepoSurveyor_v1.0'
+        entry=engine/'reposurveyor'/'survey.py'
+        entry.parent.mkdir(parents=True)
+        entry.write_text('# owner engine fixture\n',encoding='utf-8')
+        self.assertEqual(self.s.registry.resolve('LocalSnapshot/RepoSurveyor'),vestibule)
+        observed=surveyor_status(self.s)
+        self.assertTrue(observed['available'])
+        self.assertEqual(Path(observed['path']),engine.resolve())
+        self.assertFalse(observed['writes_to_owner_repo'])
+        self.assertTrue(observed['not_a_maturity_score'])
+
+    def test_surveyor_rejects_only_a_vestibule_without_engine(self):
+        vestibule=self.root/'RepoSurveyor'
+        (vestibule/'RepoSurveyor_v1.0'/'docs'/'ai').mkdir(parents=True)
+        (vestibule/'RepoSurveyor_v1.0'/'docs'/'ai'/'INDEX.md').write_text('Documentation only')
+        self.assertFalse(surveyor_status(self.s)['available'])
+
+    def test_surveyor_prefers_direct_engine_over_nested_engine(self):
+        base=self.root/'RepoSurveyor'
+        for engine in (base,base/'RepoSurveyor_v1.0'):
+            entry=engine/'reposurveyor'/'survey.py'
+            entry.parent.mkdir(parents=True,exist_ok=True)
+            entry.write_text('# owner engine fixture\n')
+        self.assertEqual(Path(surveyor_status(self.s)['path']),base.resolve())
 
     def test_native_surveyor_engine_on_small_project(self):
         # This test uses the uploaded RepoSurveyor v1.0 code, without copying it into Doc Server.

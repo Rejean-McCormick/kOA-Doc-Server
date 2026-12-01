@@ -151,7 +151,7 @@ class AIDocsLibrary:
             for filename,hashvalue in data.get('files',{}).items():
                 if filename not in PROFILE_REQUIRED or not re.fullmatch(r'[0-9a-f]{64}',hashvalue):
                     return {'available':False}
-                if sha(safe_text_file(folder/filename,folder,10_000_000 if filename=='survey.json' else 1_000_000))!=hashvalue:
+                if sha(safe_text_file(folder/filename,folder,64_000_000 if filename=='survey.json' else 1_000_000))!=hashvalue:
                     return {'available':False}
             return {'available':True,'created_at':data.get('created_at'),
                     'qualification':'NOT_ESTABLISHED','promoted':False}

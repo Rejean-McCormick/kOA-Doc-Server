@@ -1,0 +1,74 @@
+import contextlib, io, json, sqlite3, tempfile, threading, unittest
+from pathlib import Path
+from zipfile import ZipFile
+import reprise as r
+from koa_docserver.c0_scope import C0
+
+class TestProfile(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.base=Path(self.temp.name)
+        self.root=self.base/'source'; self.root.mkdir()
+        self.out=self.base/'out'; self.out.mkdir()
+        self.c={'max_code_file_bytes':128,'max_metadata_file_bytes':128,'max_metadata_root_bytes':256,'max_report_file_bytes':128}
+        self.w=r.ProfileWorker(self.out,threading.Event(),self.c,r.HERE/'profil.smartignore')
+        self.w.output_dir=self.out/'run'; self.w.output_dir.mkdir()
+    def file(self,name,content=b'x'):
+        p=self.root/name; p.parent.mkdir(parents=True,exist_ok=True); p.write_bytes(content); return p
+    def scan(self,mode): return {p.relative_to(self.root).as_posix() for p in self.w.scan(self.root,mode)}
+    def test_snapshot_filters(self):
+        for n in ['src/a.py','docs/guide.md','source.db.gz','x.sqlite3','x.parquet','private.pem','big.txt','source.toml']:
+            self.file(n,b'x'*129 if n=='big.txt' else b'x')
+        self.assertEqual(self.scan('code'),{'src/a.py','docs/guide.md','source.toml'})
+    def test_local_filters(self):
+        self.file('.smartignore',b'/private/\n'); self.file('private/a.py'); self.file('nested/.smartignore',b'ignore.txt\n');self.file('nested/ignore.txt');self.file('ignore.txt');self.file('nested/ok.py')
+        files=self.scan('code'); self.assertNotIn('private/a.py',files);self.assertNotIn('nested/ignore.txt',files);self.assertIn('ignore.txt',files);self.assertIn('nested/ok.py',files)
+    def test_inventory_ignores_no_extensions(self):
+        for n in ['db.sqlite3','file.gz','source.zip','some.bin','data/x.parquet','hidden/a.log']:
+            self.file(n)
+        self.file('.smartignore',b'data/\n'); self.file('.git/objects/thing')
+        self.assertEqual(self.scan('inventory'),{'db.sqlite3','file.gz','source.zip','some.bin','data/x.parquet','hidden/a.log','.smartignore'})
+    def test_native_writers(self):
+        self.file('src/a.py');self.file('x.db')
+        a=self.w.capture(self.root,'code',self.w.scan(self.root,'code'))
+        with ZipFile(self.w.output_dir/a['zip']) as z:
+            self.assertIsNone(z.testzip());self.assertEqual(set(z.namelist()),{'src/a.py','SMARTDUMP_INDEX.txt'})
+        b=self.w.capture(self.root,'invent',self.w.scan(self.root,'inventory'),True)
+        self.assertIsNone(b['zip']);self.assertIn('x.db\t1 bytes',(self.w.output_dir/b['index']).read_text())
+    def test_metadata_limits(self):
+        self.file('manifest.json',b'x'*129); self.file('catalog.json');self.file('secret-manifest.json');self.file('file.db');self.file('collection.json')
+        selected,skipped=r.metadata_files(self.w.scan(self.root,'inventory'),self.c)
+        self.assertEqual({p.name for p in selected},{'catalog.json','collection.json'});self.assertEqual(skipped,1)
+    def test_report_allowlist(self):
+        for n in ['DIK_CYGNET_AUDIT.json','DIK_V600_ALPHA7_X_RAPPORT.zip','INVENTAIRE_REPOS.json','private.zip','DIK_V600_ALPHA5_RAPPORT.zip']:
+            self.file(n)
+        self.assertEqual({p.name for p in r.report_files(self.root,self.c)},{'DIK_CYGNET_AUDIT.json','DIK_V600_ALPHA7_X_RAPPORT.zip','INVENTAIRE_REPOS.json'})
+    def test_resolve(self):
+        child=self.root/'x';child.mkdir()
+        found,missing=r.resolve_roots([{'id':'a','paths':[str(self.base/'missing'),str(self.root)]},{'id':'b','paths':[str(child)]},{'id':'c','paths':[str(self.base/'notthere')]}])
+        self.assertEqual(found,[('a',self.root)]);self.assertEqual(len(missing),1)
+    def test_alpha7_status(self):
+        db=self.root/'job'/'language-catalog.sqlite3';db.parent.mkdir()
+        with contextlib.closing(sqlite3.connect(db)) as con, con:
+            con.executescript('CREATE TABLE meta(key TEXT PRIMARY KEY,value TEXT);CREATE TABLE streams(k TEXT);')
+            con.execute('INSERT INTO meta VALUES (?,?)',('progress',json.dumps({'entities':20000})));con.execute('INSERT INTO streams VALUES (?)',('fr',))
+        x=r.alpha7_status(self.root);self.assertEqual(x['meta']['progress']['entities'],20000);self.assertEqual(x['streams'],1)
+    def test_end_to_end(self):
+        self.file('file.py');self.file('x.db');self.file('manifest.json',b'{}')
+        data=self.base/'data';data.mkdir();(data/'source.db').write_bytes(b'db');(data/'manifest.json').write_text('{}')
+        c0=self.base/C0;c0.mkdir(parents=True);(c0/'repositories.json').write_text(json.dumps([{'github_repo':'owner/code','local_root':r'C:\mycode\source'}]))
+        c=dict(self.c,version=1,output=str(self.out),code_source='C0-live',inventory=[{'id':'data','paths':[str(data)]}],report_dirs=[])
+        cfg=self.base/'profile.json';cfg.write_text(json.dumps(c))
+        output=io.StringIO()
+        with contextlib.redirect_stdout(output): rc=r.main(['--profil',str(cfg),'--portfolio-root',str(self.base),'--zip-global'])
+        events=[json.loads(line.split(' ',1)[1]) for line in output.getvalue().splitlines() if line.startswith('SMARTDUMP_PROGRESS ')]
+        self.assertEqual([e['done'] for e in events if e['step']=='Processed'],[1,2])
+        self.assertTrue(all(e['total']==2 for e in events))
+        self.assertTrue(any(e.get('files_done')==e.get('files_total') and e.get('files_total',0)>0 for e in events if e.get('files_total') is not None))
+        self.assertEqual(rc,0); bundle=next(self.out.glob('*.zip'))
+        with ZipFile(bundle) as z:
+            self.assertIsNone(z.testzip());self.assertIn('REPRISE_MANIFEST.json',z.namelist());self.assertIn('data_Index_Code_snapshot.txt',z.namelist());self.assertNotIn('data_Code_snapshot.zip',z.namelist());self.assertIn('data_METADONNEES_Code_snapshot.zip',z.namelist())
+            self.assertIn('source.db',z.read('data_Index_Code_snapshot.txt').decode())
+
+if __name__=='__main__':unittest.main()

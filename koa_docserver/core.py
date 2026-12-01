@@ -7,10 +7,16 @@ import re
 import time
 from pathlib import Path, PureWindowsPath
 from typing import Any
+from .export_policy import directory_reason, file_reason, record
 
 PROJECT = Path(__file__).resolve().parent.parent
 DATA = PROJECT / "data"
 FORMATS = {"koa.doc-server.catalog.v1"}
+# Display/selection exclusion only. Preserve immutable SmartDump and C0 records.
+HIDDEN_PROJECTS = frozenset()  # Kamel is integrated again; provenance retained
+
+def hidden_project(full_name: str) -> bool:
+    return isinstance(full_name, str) and full_name.casefold() in HIDDEN_PROJECTS
 EXCLUDE_DIRS = {
     ".git", ".github", ".kristal", ".venv", "venv", "__pycache__", "node_modules", ".next", ".nuxt", "dist", "build", "target", "vendor", ".cache", ".tox", ".pytest_cache", ".idea", ".vscode",
     "backup", "backups", "sauvegarde", "sauvegardes", "sauvegardes-publication", "koa_upgrade_runs", "koa_upgrade", "reports", "report", "evidence", "preuves", "private", "prive", "secrets", "secret", "donnees", "data", "snapshots", "archives", "archive", "runs", "logs", "coverage", ".levelupdiag", ".konnaxiondiag", "_diagnostics", "_gf_audit", "tests", "test", "fixtures", "examples",
@@ -104,8 +110,12 @@ class Catalog:
             if not isinstance(content, dict) or content.get("format") not in FORMATS or not isinstance(content.get("categories"), list):
                 raise ValueError("Catalogue Doc Server introuvable ou invalide")
         self.raw = content
-        self.categories = list(content["categories"])
+        self.categories = [dict(category) for category in content["categories"]]
+        self.local_domains_digest = None
+        self._add_local_domains()
         self._add_snapshot_only()
+        self.documentary_policy, self.documentary_policy_source = load_documentary_policy(self.root)
+        self._reconcile_documentary_sources()
         self.repo_by_id: dict[str, dict] = {}
         for cat in self.categories:
             for entry in cat.get("repositories", []):
@@ -113,6 +123,42 @@ class Catalog:
                 if isinstance(rid, str) and rid:
                     self.repo_by_id.setdefault(rid, entry)
         self.digest = hashlib.sha256(self.path.read_bytes()).hexdigest()
+
+    def _add_local_domains(self) -> None:
+        """Add Doc Server working contexts without writing to the native catalog.
+
+        Reuse native identities by exact full name; bundled declarations retain
+        stable snapshot IDs and provenance for projects absent from Kristal.
+        """
+        path = DATA / "catalog.language-domains.v1.json"
+        raw = path.read_bytes()
+        content = json.loads(raw.decode("utf-8-sig"))
+        if content.get("format") != "koa.doc-server.local-domains.v1":
+            raise ValueError("Invalid Doc Server local domains format")
+        self.local_domains_digest = hashlib.sha256(raw).hexdigest()
+        known = {}
+        ids = {}
+        category_ids = {c.get("id") for c in self.categories}
+        for cat in self.categories:
+            for entry in cat.get("repositories", []):
+                if entry.get("full_name") and entry.get("id"):
+                    known.setdefault(entry["full_name"].casefold(), entry)
+                    ids.setdefault(entry["id"], entry["full_name"].casefold())
+        for cat in content["categories"]:
+            if cat["id"] in category_ids:
+                # A future native declaration of this domain takes precedence.
+                continue
+            repositories = []
+            for row in cat["repositories"]:
+                key = row["full_name"].casefold()
+                entry = known.get(key, row)
+                if entry["id"] in ids and ids[entry["id"]] != key:
+                    raise ValueError("Conflicting repository identity in local domains")
+                known.setdefault(key, entry)
+                ids[entry["id"]] = key
+                repositories.append(entry)
+            self.categories.append({**cat, "repositories": repositories})
+            category_ids.add(cat["id"])
 
     def _add_snapshot_only(self) -> None:
         """Preserve all native Kristal categories. Add unclassified local snapshots separately."""
@@ -132,54 +178,174 @@ class Catalog:
                 "repositories":extra, "diagnostic_components":[],
                 "note":"Projects observed in local snapshots; GitHub identity and C0 role not inferred."})
 
+    def _reconcile_documentary_sources(self) -> None:
+        """Apply C0 lifecycle decisions to native, fallback and snapshot entries.
+
+        Reuse declared identities, preserve category membership and never invent
+        Git identities or scan a functional workspace parent.
+        """
+        known = {}
+        for category in self.categories:
+            for entry in category.get('repositories', []):
+                known.setdefault(entry['full_name'].casefold(), entry)
+        for category in self.categories:
+            entries = {}
+            for entry in category.get('repositories', []):
+                rule = self.documentary_policy.get(entry['full_name'].casefold(), {})
+                if rule.get('status') in INACTIVE_DOCUMENTARY_STATUSES:
+                    for target in rule.get('documentary_targets', []):
+                        current = known.get(target.casefold())
+                        if current is not None and self.documentary_policy.get(target.casefold(), {}).get('status') not in INACTIVE_DOCUMENTARY_STATUSES:
+                            entries.setdefault(current['id'], current)
+                else:
+                    entries.setdefault(entry['id'], entry)
+            category['repositories'] = list(entries.values())
+
     def selection(self, requested: list[str]) -> list[dict]:
         if not isinstance(requested, list) or len(requested) > 200:
             raise ValueError("Invalid selection")
-        if any(not isinstance(i, str) or i not in self.repo_by_id for i in requested):
+        if any(not isinstance(i, str) or i not in self.repo_by_id or hidden_project(self.repo_by_id[i]["full_name"]) for i in requested):
             raise ValueError("Unknown repository in selection")
         return sorted((self.repo_by_id[x] for x in set(requested)), key=lambda row: row["full_name"].casefold())
 
     def public(self) -> dict:
+        # Hide retired local projects in the UI, but preserve their archived
+        # declarations and snapshot counts for provenance.
+        visible_categories=[]
+        for category in self.categories:
+            copy=dict(category)
+            copy['repositories']=[r for r in category.get('repositories', [])
+                                  if not hidden_project(r.get('full_name', ''))]
+            visible_categories.append(copy)
         return {
             "format": self.raw["format"], "kristal_version": self.raw.get("kristal_version"),
-            "categories": self.categories, "origin": "Kristal local" if self.path == self.native else "Bundled catalog (fallback)",
-            "sha256": self.digest, "observations": self.raw.get("observations", []),
+            "categories": visible_categories, "origin": "Kristal local" if self.path == self.native else "Bundled catalog (fallback)",
+            "sha256": self.digest, "local_domains_sha256": self.local_domains_digest, "observations": self.raw.get("observations", []),
             "warnings": self.raw.get("warnings", []) + ([self.warning] if self.warning else []),
-            "unique_repositories": len(self.repo_by_id),
+            "unique_repositories": sum(not hidden_project(r['full_name']) for r in self.repo_by_id.values()),
+            "documentary_policy_source": self.documentary_policy_source,
             "smartdump_projects": len(self.snapshot_index),
-            "unclassified_projects": sum(len(c.get("repositories", [])) for c in self.categories if c.get("id") == "koa:docscope:smartdump-supplementary"),
+            "unclassified_projects": sum(len(c.get("repositories", [])) for c in visible_categories if c.get("id") == "koa:docscope:smartdump-supplementary"),
         }
+
+
+INACTIVE_DOCUMENTARY_STATUSES = frozenset({'archived', 'functional_view_consolidated', 'functional_domain_only'})
+DOCUMENTARY_STATUSES = INACTIVE_DOCUMENTARY_STATUSES | {'active', 'local_archive_observed'}
+
+
+def load_documentary_policy(root: Path) -> tuple[dict, str]:
+    """Use validated C0 lifecycle observations; bundled copy is offline fallback."""
+    live = root / 'kOA_Digital_Ecosystem/kOA_Digital_Ecosystem/docs/inventory/documentary-sources.v1.json'
+    fallback = DATA / 'documentary-sources.v1.json'
+    for path, source in ((live, 'C0-local'), (fallback, 'bundled')):
+        if source == 'C0-local' and not within(path, root):
+            continue
+        content = load_json(path)
+        if not isinstance(content, dict) or content.get('format') != 'koa.ecosystem.documentary-sources.v1':
+            continue
+        rows = content.get('observations')
+        if not isinstance(rows, list) or not rows or len(rows) > 500:
+            continue
+        rules = {}
+        valid = True
+        for row in rows:
+            if not isinstance(row, dict):
+                valid = False; break
+            key = row.get('catalog_identity')
+            status = row.get('status')
+            targets = row.get('documentary_targets', [])
+            def identity(value):
+                return isinstance(value, str) and bool(re.fullmatch(r'[A-Za-z0-9_.()-]+/[A-Za-z0-9_.()-]+', value))
+            if (not identity(key) or key.casefold() in rules or not isinstance(status, str) or status not in DOCUMENTARY_STATUSES
+                    or not isinstance(targets, list) or len(targets) > 30 or not all(identity(t) for t in targets)
+                    or any(t.casefold() == key.casefold() for t in targets)
+                    or (status in {'functional_view_consolidated', 'functional_domain_only'} and not targets)
+                    or (status in {'active', 'archived', 'local_archive_observed'} and targets)):
+                valid = False; break
+            rules[key.casefold()] = row
+        if valid:
+            return rules, source
+    raise ValueError('No valid documentary lifecycle policy')
+
+
+def _valid_inventory_row(row):
+    if not isinstance(row, dict) or not isinstance(row.get('github_repo'), str) or not isinstance(row.get('local_root'), str):
+        return False
+    if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', row['github_repo']):
+        return False
+    try:
+        path = PureWindowsPath(row['local_root']).relative_to(PureWindowsPath('C:/mycode'))
+    except ValueError:
+        return False
+    return bool(path.parts) and all(part not in ('.', '..') and not any(c in part for c in '\x00:') for part in path.parts)
+
+
+def gf_audit_archive(root: Path) -> bool:
+    return root.name.casefold() == 'gf-audit' and root.parent.name.casefold() == 'grammatical-framework'
+
+
+GF_AUDIT_REPORTS = frozenset({'summary.md', 'summary.json', 'ai_ready.md', 'top_errors.txt', '00_start_here.instructions.md', 'index.txt'})
+
+
+def gf_audit_candidates(root: Path):
+    """Only named top-level reports from dated campaigns; never raw logs or binaries."""
+    if not gf_audit_archive(root):
+        return
+    try:
+        for run in sorted(root.iterdir(), key=lambda p: p.name.casefold()):
+            if not re.fullmatch(r'run_\d{8}_\d{6}', run.name) or not run.is_dir() or run.is_symlink() or not within(run, root):
+                continue
+            for path in sorted(run.iterdir(), key=lambda p: p.name.casefold()):
+                if path.name.casefold() in GF_AUDIT_REPORTS and path.is_file() and not path.is_symlink() and within(path, root):
+                    yield path
+    except OSError:
+        return
 
 
 class Registry:
     EXTRAS = {
         "rejean-mccormick/koa-digital-ecosystem-github-audit": ["kOA-Digital-Ecosystem-GitHub-Audit/kOA-D-E-GitHub-Audit", "kOA-Digital-Ecosystem-GitHub-Audit"],
-        "rejean-mccormick/grammatical-framework-audit": ["Grammatical-Framework/Grammatical-Framework-audit"],
-        "rejean-mccormick/levelupdiag-kristal": ["Kristal/LevelUpDiag-Kristal"],
-        "rejean-mccormick/kristal-reference": ["Kristal/Kristal-Reference"],
-        "rejean-mccormick/uckk": ["UCKK/UCKK"],
+        "rejean-mccormick/grammatical-framework-audit": ["Grammatical-Framework/gf-audit"],
     }
 
     def __init__(self, root: Path, inventory: list | None = None, snapshot_index: dict | None = None):
         self.root = Path(root)
         self.snapshot_index = snapshot_index or {}
-        rows = inventory if inventory is not None else load_json(DATA / "inventory-roots.v1.json", [])
+        self.documentary_policy, _ = load_documentary_policy(self.root)
+        self.inventory_source = 'explicit' if inventory is not None else 'bundled'
+        rows = inventory
+        if rows is None:
+            canonical = self.root / 'kOA_Digital_Ecosystem' / 'kOA_Digital_Ecosystem' / 'docs' / 'inventory' / 'repositories.json'
+            live = load_json(canonical)
+            if isinstance(live, list) and live and all(_valid_inventory_row(r) for r in live) and len({r['github_repo'].casefold() for r in live}) == len(live) and within(canonical, self.root):
+                rows = live
+                self.inventory_source = 'C0-local'
+            else:
+                rows = load_json(DATA / "inventory-roots.v1.json", [])
         self.inventory = {r["github_repo"].casefold(): r for r in rows if isinstance(r, dict) and r.get("github_repo") and r.get("local_root")}
 
     def candidates(self, full_name: str) -> list[Path]:
         key = full_name.casefold()
+        if self.documentary_policy.get(key, {}).get("status") in INACTIVE_DOCUMENTARY_STATUSES:
+            return []
         out: list[Path] = []
+        # The verified inventory is more precise than historical SmartDump roots.
+        # Older snapshots may refer to an existing wrapper directory that contains
+        # the true Git checkout as a child (Akor, Arketype, MediKristal).
+        # Retain the snapshot as a fallback if the inventory checkout is absent.
+        if key in self.inventory:
+            out.append(windows_rebase(self.inventory[key]["local_root"], self.root))
+        if key == 'rejean-mccormick/grammatical-framework-audit':
+            return [self.root / 'Grammatical-Framework' / 'gf-audit']
         snapshot = self.snapshot_index.get(key)
         if snapshot:
             out.append(windows_rebase(snapshot["local_root"], self.root))
-        if key in self.inventory:
-            out.append(windows_rebase(self.inventory[key]["local_root"], self.root))
         out.extend(self.root / rel for rel in self.EXTRAS.get(key, []))
         return out
 
     def resolve(self, full_name: str) -> Path | None:
         for path in self.candidates(full_name):
-            if path.is_dir():
+            if path.is_dir() and within(path, self.root):
                 return path
         return None
 
@@ -205,6 +371,9 @@ def _allowed_document(path: Path, repo_root: Path, profile: str) -> bool:
     if not within(path, repo_root):
         return False
     rel = path.relative_to(repo_root)
+    if gf_audit_archive(repo_root) and len(rel.parts) > 1:
+        if len(rel.parts) != 2 or not re.fullmatch(r'run_\d{8}_\d{6}', rel.parts[0]) or path.name.casefold() not in GF_AUDIT_REPORTS:
+            return False
     if any(part.casefold() in EXCLUDE_DIRS or part.startswith(".") for part in rel.parts[:-1]):
         return False
     if not _allowed_name(path) or path.suffix.casefold() not in PROFILE_EXTS[profile]:
@@ -216,7 +385,7 @@ def _allowed_document(path: Path, repo_root: Path, profile: str) -> bool:
     return True
 
 
-def enumerate_documents(repo_root: Path, profile: str = "technical", max_docs: int = DOC_PER_REPO_CAP, with_issues: bool = False):
+def enumerate_documents(repo_root: Path, profile: str = "technical", max_docs: int = DOC_PER_REPO_CAP, with_issues: bool = False, *, include_history: bool = False, scope_exclusions: list | None = None):
     """Only root metadata and known documentary trees; do not traverse the whole repo.
 
     ``with_issues`` returns (admitted, omissions) so an export cannot silently
@@ -240,6 +409,11 @@ def enumerate_documents(repo_root: Path, profile: str = "technical", max_docs: i
             if not _allowed_name(path) or path.suffix.casefold() not in PROFILE_EXTS[profile]:
                 return
             key = rel.as_posix()
+            reason = file_reason(key) if not include_history else None
+            if reason:
+                if scope_exclusions is not None:
+                    scope_exclusions.append(record(key, reason, "file"))
+                return
             if len(chosen) >= max_docs:
                 if len(omitted) < 40:
                     omitted.append({"path": key, "reason": "SCANNER_LIMIT"})
@@ -262,12 +436,20 @@ def enumerate_documents(repo_root: Path, profile: str = "technical", max_docs: i
                 add(p)
     except OSError:
         pass
-    for dirname in REPO_DOC_DIRS:
+    for dirname in (() if gf_audit_archive(root) else REPO_DOC_DIRS):
         folder = root / dirname
         if not folder.is_dir() or folder.is_symlink():
             continue
         for current, dirs, files in os.walk(folder, followlinks=False):
             dirs[:] = [d for d in dirs if d.casefold() not in EXCLUDE_DIRS and not d.startswith(".") and not (Path(current) / d).is_symlink()]
+            if not include_history:
+                for d in dirs[:]:
+                    rel = (Path(current) / d).relative_to(root).as_posix()
+                    reason = directory_reason(rel)
+                    if reason:
+                        dirs.remove(d)
+                        if scope_exclusions is not None:
+                            scope_exclusions.append(record(rel, reason, "directory"))
             for fname in files:
                 add(Path(current) / fname)
             if len(chosen) >= max_docs:
@@ -277,6 +459,8 @@ def enumerate_documents(repo_root: Path, profile: str = "technical", max_docs: i
                 break
         if len(chosen) >= max_docs:
             break
+    for path in gf_audit_candidates(root):
+        add(path)
     docs = [chosen[k] for k in sorted(chosen, key=str.casefold)]
     return (docs, omitted) if with_issues else docs
 
@@ -323,7 +507,7 @@ def load_snapshot_index(data_dir: Path | None = None) -> tuple[dict, dict]:
             sub = win.relative_to(PureWindowsPath("C:/mycode"))
         except ValueError:
             continue
-        if not sub.parts or any("\x00" in x for x in win.parts):
+        if not sub.parts or any("\x00" in x for x in win.parts) or any(x.casefold()=="_references" for x in sub.parts):
             continue
         out[full.casefold()] = row
     return out, {"status":"LOADED","source":str(path),"projects":len(out),
@@ -340,7 +524,7 @@ class Sources:
 
     def docs(self, rid: str, profile: str = "technical") -> list[dict]:
         entry = self.catalog.repo_by_id.get(rid)
-        if not entry:
+        if not entry or hidden_project(entry["full_name"]):
             raise ValueError("Unknown repository")
         loc = self.registry.resolve(entry["full_name"])
         if not loc:
@@ -349,7 +533,7 @@ class Sources:
         saved = self._cache.get(key)
         if saved and time.monotonic() - saved[0] < 20:
             return saved[1]
-        docs, omitted = enumerate_documents(loc, profile, with_issues=True)
+        docs, omitted = enumerate_documents(loc, profile, with_issues=True, include_history=True)
         self._cache[key] = (time.monotonic(), docs, omitted)
         return docs
 
@@ -359,7 +543,7 @@ class Sources:
 
     def document(self, rid: str, rel: str, profile: str) -> dict:
         entry = self.catalog.repo_by_id.get(rid)
-        if not entry:
+        if not entry or hidden_project(entry["full_name"]):
             raise ValueError("Unknown repository")
         loc = self.registry.resolve(entry["full_name"])
         if not loc:

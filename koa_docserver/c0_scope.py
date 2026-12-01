@@ -1,0 +1,56 @@
+"""Live C0 owner declarations are the sole authority for SmartDump code roots."""
+from __future__ import annotations
+import hashlib, json, os, stat
+from pathlib import Path, PureWindowsPath
+from .core import _valid_inventory_row, windows_rebase, within, normalize_slug, load_documentary_policy, INACTIVE_DOCUMENTARY_STATUSES
+
+C0 = Path('kOA_Digital_Ecosystem/kOA_Digital_Ecosystem/docs/inventory')
+REGISTERS = (('repositories.json', None),
+             ('additional-repositories.v1.json', 'koa.additional-repository-inventory.v1'),
+             ('companion-tools.v1.json', 'koa.ecosystem.companion-tools.v1'))
+
+def _linklike(p):
+    s=p.lstat()
+    return stat.S_ISLNK(s.st_mode) or bool(getattr(s,'st_file_attributes',0)&0x400)
+
+def _safe_root(p, root):
+    if not p.is_dir() or not within(p,root): return False
+    return not any(_linklike(x) for x in (p,*p.parents) if x != root and root in x.parents)
+
+def official_code_scope(portfolio):
+    root=Path(portfolio).resolve(strict=True)
+    base=root/C0
+    rows=[]; hashes={}; seen=set(); paths=set(); ids=set(); found=[]; missing=[]
+    policy,_=load_documentary_policy(root)
+    for filename,fmt in REGISTERS:
+        p=base/filename
+        if fmt and not p.exists(): continue
+        if not p.is_file() or not within(p,root) or _linklike(p):
+            raise ValueError('C0 registry missing or unsafe: '+str(p))
+        raw=p.read_bytes(); obj=json.loads(raw.decode('utf-8-sig'))
+        if fmt:
+            if not isinstance(obj,dict) or obj.get('format')!=fmt: raise ValueError('Invalid C0 registry: '+filename)
+            obj=obj.get('repositories')
+        if not isinstance(obj,list) or (not fmt and not obj) or len(obj)>500 or not all(_valid_inventory_row(r) for r in obj):
+            raise ValueError('Invalid C0 registry rows: '+filename)
+        hashes[filename]=hashlib.sha256(raw).hexdigest()
+        for row in obj:
+            name=row['github_repo']; k=name.casefold()
+            if k in seen: raise ValueError('Duplicate C0 repository identity: '+name)
+            seen.add(k)
+            if policy.get(k,{}).get('status') in INACTIVE_DOCUMENTARY_STATUSES: continue
+            parts=PureWindowsPath(row['local_root']).relative_to(PureWindowsPath('C:/mycode')).parts
+            if any(x.casefold() in {'_references','.git'} for x in parts):
+                raise ValueError('External or Git metadata path in C0 registry: '+name)
+            p=windows_rebase(row['local_root'],root)
+            pk=str(p).casefold()
+            if pk in paths: raise ValueError('Duplicate C0 checkout path: '+str(p))
+            paths.add(pk)
+            id=normalize_slug(name.split('/')[-1])
+            if id.casefold() in ids: id=normalize_slug(name.replace('/','-'))
+            if id.casefold() in ids: raise ValueError('Duplicate C0 artifact ID: '+name)
+            ids.add(id.casefold())
+            item={'id':id,'repository':name,'register':filename}
+            if _safe_root(p,root): found.append({**item,'root':str(p.resolve())})
+            else: missing.append({**item,'paths':[str(p)]})
+    return {'authority':{'root':str(base),'sha256':hashes},'code':found,'missing':missing}

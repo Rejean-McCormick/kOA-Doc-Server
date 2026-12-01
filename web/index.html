@@ -9,10 +9,17 @@
 <title>kOA Doc Server — Local documentation workspace</title>
 <link href="/logo.svg" rel="icon" type="image/svg+xml"/>
 <link href="/app.css" rel="stylesheet"/>
+<link href="/surveyor-batch.css" rel="stylesheet"/>
+<link href="/wiki-library.css" rel="stylesheet"/>
+<link href="/structured-export.css" rel="stylesheet"/>
 <script defer="" src="/app.js"></script>
 <script defer="" src="/surveyor-ui.js"></script>
+<script defer="" src="/surveyor-batch-ui.js"></script>
 <script defer="" src="/wiki-ui.js"></script>
+<script defer="" src="/wiki-library-ui.js"></script>
+<script defer="" src="/structured-export-ui.js"></script>
 <script defer="" src="/ai-docs-ui.js"></script>
+<script defer="" src="/smartdump-delivery-ui.js"></script>
 </head>
 <body>
 <div class="app-shell">
@@ -40,7 +47,7 @@
 <div class="main-column">
 <header class="topbar">
 <div class="crumb"><span class="crumb-root">kOA / Ecosystem</span><span class="crumb-chevron">›</span><span id="crumb-current">Explorer</span></div>
-<div class="top-actions"><span class="connection-dot"></span><span>Local server</span><span class="header-separator"></span><span class="version-label">DOC SERVER <b>1.3.2</b></span><button aria-label="Documentation" class="top-help" data-tab="guide" title="Open documentation">?</button></div>
+<div class="top-actions"><span class="connection-dot"></span><span>Local server</span><span class="header-separator"></span><span class="version-label">DOC SERVER <b>1.3.6</b></span><button aria-label="Documentation" class="top-help" data-tab="guide" title="Open documentation">?</button></div>
 </header>
 <main class="workarea">
 <div class="page-heading"><div><div class="eyebrow" id="page-eyebrow">ECOSYSTEM LIBRARY</div><h1 id="page-title">Your documentation, organized.</h1><p id="page-subtitle">Select repositories and prepare focused, traceable documentation for AI workflows.</p></div><div class="heading-emblem"><img alt="" src="/logo.svg"/></div></div>
@@ -63,7 +70,46 @@
 </section>
 <section class="page-section hidden" id="page-exports">
 <div class="section-head"><div><div class="section-kicker">03 / EXPORTS</div><h2>Build an export</h2><p>Original files, SHA-256 checksums and a report of excluded items.</p></div></div>
-<div class="export-layout"><div class="panel padded"><div class="form-section-title">Export type</div><div class="choice-grid"><label class="choice-card selected"><input checked="" name="export-type" type="radio" value="docs"/><strong>Documentation archive</strong><span>ZIP with full documents and manifests</span></label><label class="choice-card"><input name="export-type" type="radio" value="context"/><strong>Document-based AI context</strong><span>ZIP + size-limited CONTEXT.md for LLMs</span></label></div><div class="export-fields"><label><span>Document profile</span><select id="export-profile"><option value="essential">Essential — Markdown</option><option selected="" value="technical">Technical — docs, contracts, schemas</option><option value="full">Extended — documentation XML and HTML</option></select></label><label><span>ZIP compression</span><select id="export-compression"><option selected="" value="fast">Fast (level 1)</option><option value="store">No compression</option></select></label><label><span>Total budget</span><select id="export-budget"><option value="20">20 MiB</option><option selected="" value="50">50 MiB</option><option value="100">100 MiB</option><option value="200">200 MiB</option></select></label></div><label class="wiki-export-opt"><input id="export-wikis" type="checkbox"/> <span>Also include pages from detected local wikis</span></label><div class="export-note"><span class="note-icon">ⓘ</span> Confidential files, backups, private diagnostics and external links are excluded. Partial exports are clearly flagged.</div><button class="btn btn-primary btn-wide" id="btn-export">Build ZIP <span>→</span></button><div class="result-panel hidden" id="export-result" role="status"></div></div><div class="panel export-right"><div class="form-section-title">Selection summary</div><div class="export-hero-num" id="export-repo-count">0</div><div class="tiny-muted">unique repositories</div><div class="divider"></div><div class="selected-repos-list" id="selected-repos-preview"></div><div class="divider"></div><div class="subtle-note"><strong>Two distinct formats</strong><p>Doc Server document context does not replace a Kompiler semantic Context Pack.</p></div></div></div>
+<div class="export-layout"><div class="panel padded"><div class="form-section-title">Export type</div><div class="choice-grid"><label class="choice-card selected"><input checked="" name="export-type" type="radio" value="docs"/><strong>Documentation archive</strong><span>ZIP with full documents and manifests</span></label><label class="choice-card"><input name="export-type" type="radio" value="context"/><strong>Document-based AI context</strong><span>ZIP + size-limited CONTEXT.md for LLMs</span></label></div><div class="export-fields"><label><span>Document profile</span><select id="export-profile"><option value="essential">Essential — Markdown</option><option selected="" value="technical">Technical — docs, contracts, schemas</option><option value="full">Extended — documentation XML and HTML</option></select></label><label><span>ZIP compression</span><select id="export-compression"><option selected="" value="fast">Fast (level 1)</option><option value="store">No compression</option></select></label><label><span>Total budget</span><select id="export-budget"><option value="20">20 MiB</option><option selected="" value="50">50 MiB</option><option value="100">100 MiB</option><option value="200">200 MiB</option></select></label></div><label class="wiki-export-opt"><input id="export-wikis" type="checkbox"/> <span>Also include pages from detected local wikis</span></label><label class="wiki-export-opt"><input id="export-history" type="checkbox"/> <span>Include historical generated publications and admissible diagnostic details</span></label><div class="export-note"><span class="note-icon">ⓘ</span> Confidential files, backups, private diagnostics and external links are excluded. Partial exports are clearly flagged.</div><button class="btn btn-primary btn-wide" id="btn-export">Build ZIP <span>→</span></button><div class="result-panel hidden" id="export-result" role="status"></div></div><div class="panel export-right"><div class="form-section-title">Selection summary</div><div class="export-hero-num" id="export-repo-count">0</div><div class="tiny-muted">unique repositories</div><div class="divider"></div><div class="selected-repos-list" id="selected-repos-preview"></div><div class="divider"></div><div class="subtle-note"><strong>Two distinct formats</strong><p>Doc Server document context does not replace a Kompiler semantic Context Pack.</p></div></div></div>
+<div class="panel padded structured-export-panel" id="structured-export-panel">
+<div class="section-kicker">EXPORT TOTAL POUR L’IA · FICHIERS INTEGRAUX</div>
+<h3>Export total structuré pour IA</h3>
+<p>Archive ZIP unique avec <code>START_HERE.md</code>, <code>INDEX_GLOBAL.json</code>, catégories, index par projet et par wiki, navigation segmentée, manifestes SHA-256 et exclusions. Sans plafond de 5 000 fichiers et sans contexte texte tronqué. Les sources inadmissibles restent exclues et déclarées.</p>
+<div class="structured-export-controls">
+<label>Portée <select id="structured-export-scope"><option value="all" selected>Tout le catalogue local</option><option value="selected">Projets sélectionnés dans Explorer</option></select></label>
+<label>Budget de fichiers admis <select id="structured-export-budget"><option value="256">256 MiB</option><option value="512">512 MiB</option><option value="1024">1 Gio</option><option value="2048" selected>2 Gio</option><option value="4096">4 Gio</option><option value="8192">8 Gio</option></select></label>
+<label class="structured-wiki-opt"><input type="checkbox" id="structured-export-history"/> Inclure les anciennes publications générées et les détails de diagnostic admissibles</label>
+<label class="structured-wiki-opt"><input type="checkbox" id="structured-export-wikis" checked/> Inclure tous les checkouts .wiki détectés (KinCity identifié séparément)</label>
+</div>
+<p class="tiny-muted">COMPLETE concerne le périmètre demandé. Les exclusions volontaires de l’historique sont séparées des fichiers rejetés et des sources manquantes. Aucun fichier source n'est modifié. L'export est exécuté en tâche locale, avec suivi de progression.</p>
+<button class="btn btn-primary" type="button" id="btn-export-structured">Construire l’archive structurée totale</button>
+<div id="structured-export-result" class="result-panel" role="status">Aucun export lancé.</div>
+</div>
+<div class="panel padded structured-export-panel" id="smartdump-delivery-panel">
+<div class="section-kicker">SMARTDUMP · REUSABLE PROFILES</div>
+<h3>Code, documentation &amp; data inventories</h3>
+<p>Use the embedded MULTiSmartDump engine with live C0 declared repository roots and profile filters. Third-party references are excluded. Optionally add a structured Doc Server archive. One local ZIP with hashes and explicit exclusions.</p>
+<div class="structured-export-controls">
+<label>SmartDump profile <select id="sd-profile"></select></label>
+<button class="btn btn-light" id="sd-refresh" type="button">Refresh profiles</button>
+<label>SmartDump contents <select id="sd-mode"><option value="tout">Code + data inventories + reports</option><option value="code">Code snapshots</option><option value="donnees">Data inventories + reports</option></select></label>
+<label>Structured documentation <select id="sd-docs"><option value="profile">Declared C0 projects only</option><option value="none">No additional documentation archive</option></select></label>
+<label><input id="sd-wikis" type="checkbox"/> Also include local wikis linked to declared C0 projects</label>
+<label>Document budget <select id="sd-budget"><option value="256">256 MiB</option><option value="512">512 MiB</option><option value="1024">1 GiB</option><option value="2048" selected>2 GiB</option><option value="4096">4 GiB</option><option value="8192">8 GiB</option></select></label>
+</div>
+<p class="tiny-muted">SmartDump and Doc Server use their own exclusion policies. Data inventories are not database copies. Review the archive before sharing. No external upload.</p>
+<button class="btn btn-light" id="sd-preview" type="button">Preview scope</button>
+<button class="btn btn-primary" id="sd-build" type="button" disabled>Build combined ZIP</button>
+<div id="sd-progress-panel" class="result-panel" hidden>
+<div id="sd-phase" role="status">Preparing…</div>
+<progress id="sd-progress" class="batch-progress" max="1" aria-label="Current export phase"></progress>
+<div id="sd-count" class="tiny-muted"></div>
+<div id="sd-detail" class="tiny-muted"></div>
+<progress id="sd-file-progress" class="batch-progress" max="1" aria-label="Current snapshot files" hidden></progress>
+</div>
+<div class="result-panel" id="sd-result" role="status">No delivery requested.</div>
+<pre class="integration-result" id="sd-plan">Load installed profiles first.</pre>
+</div>
 <div class="panel padded kompiler-panel"><div class="section-kicker">NATIVE CONNECTOR · OPTIONAL</div><h3>Kompiler — Semantic Context Pack</h3><p>Uses the installed Kompiler engine to produce `kompiler.context-pack/1.1`. Supply an explicit read-only request.</p><div class="integration-topline"><span class="small-pill" id="kompiler-badge">Detecting…</span><button class="btn btn-light" id="btn-kompiler-capabilities">Read capabilities</button></div><label class="stack-label"><span>Kompiler JSON request</span><textarea id="kompiler-query" placeholder='{"protocol":"kompiler.query","version":"1.1","request_id":"...","operations":[{"id":"read-1","target":"...","operation":"read","params":{}}]}' rows="7" spellcheck="false"></textarea></label><button class="btn btn-outline" id="btn-kompiler-run">Validate and run Kompiler read request</button><pre aria-live="polite" class="integration-result" id="kompiler-result">No command executed.</pre></div>
 </section>
 <section class="page-section hidden" id="page-diagnostics">
@@ -99,6 +145,42 @@
 <pre class="report-text" id="surveyor-report-text">Select a report.</pre>
 </div>
 </div>
+<!-- RepoSurveyor Batch UI v1: opt-in, no owner writes -->
+<div class="panel padded batch-panel" id="surveyor-batch-panel">
+  <div class="batch-heading">
+    <div>
+      <div class="section-kicker">CURRENT AI PROFILES · BATCH MODE</div>
+      <h3>Generate engineering profiles in batches</h3>
+      <p>Select 5, 10, 20, or all available projects in one sequential run. The native RepoSurveyor engine processes them sequentially; only one validated current profile is kept per project, outside the repositories. A failed project keeps its previous profile.</p>
+    </div>
+    <span id="batch-engine" class="small-pill">Detecting…</span>
+  </div>
+  <div class="batch-toolbar">
+    <label>Filter projects<input id="batch-filter" type="search" autocomplete="off" placeholder="Search the 85 AI documentation projects…"/></label>
+    <label>Maximum per batch<select id="batch-limit"><option value="5" selected>5 projects</option><option value="10">10 projects</option><option value="20">20 projects</option><option value="all">All available</option></select></label>
+    <div class="tiny-muted" id="batch-total" aria-live="polite">Loading projects…</div>
+  </div>
+  <div class="batch-actions">
+    <button type="button" class="btn btn-light" id="batch-select-visible">Select visible</button>
+    <button type="button" class="btn btn-primary" id="batch-select-all">Select all available</button>
+    <button type="button" class="btn btn-ghost" id="batch-clear">Clear selection</button>
+    <button type="button" class="btn btn-light" id="batch-refresh">Refresh</button>
+    <span class="tiny-muted" id="batch-count" aria-live="polite">0 selected</span>
+  </div>
+  <div class="batch-projects" id="batch-projects" role="group" aria-label="Select repositories for RepoSurveyor batch"></div>
+  <div class="batch-toolbar-footer">
+    <button type="button" class="btn btn-primary" id="batch-run" disabled>Generate selected profiles</button>
+    <button type="button" class="btn btn-outline" id="batch-retry" disabled>Retry failed only</button>
+  </div>
+  <progress id="batch-progress" class="batch-progress" max="1" value="0" aria-label="RepoSurveyor batch progress"></progress>
+  <p class="tiny-muted" id="batch-info" aria-live="polite">No batch started in this server session.</p>
+  <div class="batch-results" id="batch-results" aria-live="polite"></div>
+  <div class="batch-reader-wrap">
+    <header id="batch-reader-title">Current profile preview</header>
+    <pre id="batch-reader">Select a completed project to read its engineering profile or navigation brief.</pre>
+  </div>
+  <p class="tiny-muted">Observation only. Reports may contain source excerpts. The UI does not run Git commands, modify owner checkouts, install AGENTS.md, or promote qualification. Do not run the separate overlay CMD batch at the same time.</p>
+</div>
 <div class="panel padded"><h3>Import a newer SmartDump</h3><p>The new registry is built from <code>SMARTDUMP_INDEX.txt</code> inside the ZIP. No code snapshot is extracted or executed.</p><p>Run <code>IMPORTER_SMARTDUMP.cmd</code>, then restart Doc Server. The built-in 82-project registry remains available as a fallback.</p><div class="tiny-muted" id="smartdump-summary">—</div></div>
 </section>
 <section class="page-section hidden" id="page-wikis">
@@ -112,6 +194,19 @@
 </div>
 <div class="panel padded wiki-setup"><h3>Connect a missing wiki checkout</h3><p>The C0 convention is <code>../kOA-Digital-Ecosystem.wiki</code>. If the checkout is elsewhere, enter its exact path under <code>C:\mycode</code> ; registration writes only to Doc Server data.</p><div class="wiki-path-controls"><input id="wiki-path-input" placeholder="C:\mycode\...\Repository.wiki" spellcheck="false" type="text"/><button class="btn btn-outline" id="wiki-save-path">Register path</button></div><pre class="integration-result" id="wiki-path-result">No additional path registered.</pre></div>
 <div class="panel padded wiki-setup"><div class="section-kicker">OWNER SCRIPT · 47 EXPECTED PAGES</div><h3>Prepare the C0 mirror outside repositories</h3><p>Runs <code>scripts/render_target_wiki.py</code> from the central repository using <code>--validate</code>, <code>--write</code> and <code>--check</code>. Pages are created in <code>Downloads\kOA_DocServer\wikis\c0-generated</code> (or your <code>--data</code>) directory, never in the wiki checkout. No GitHub publication.</p><button class="btn btn-primary" id="wiki-prepare">Prepare C0 mirror</button><pre class="integration-result" id="wiki-prepare-result">No generation started.</pre></div>
+<div class="panel padded wiki-library-card" id="wiki-library-card">
+<div class="section-kicker">LOCAL DISCOVERY · BOUNDED AND READ ONLY</div>
+<h3>Bibliothèque des wikis locaux</h3>
+<p>Recherche les dossiers .wiki de C:\mycode, y compris les variantes de noms. Les références <strong>KinCity/Wikis_de_reference</strong> restent des documents de KinCity, jamais le wiki original du projet cité.</p>
+<div class="wiki-library-toolbar"><input type="search" id="wiki-library-search" placeholder="Filtrer les wikis locaux…" aria-label="Filtrer les wikis locaux"/><button type="button" class="btn btn-light" id="wiki-library-refresh">Rechercher les chemins</button><span id="wiki-library-count">Non chargé</span></div>
+<div id="wiki-library-status" class="tiny-muted">Choisir Wikis pour découvrir les checkouts locaux.</div>
+<div class="wiki-library-layout">
+<div><div class="wiki-library-toolbar"><button class="btn btn-outline" type="button" id="wiki-library-all">Tout sélectionner</button><button class="btn btn-outline" type="button" id="wiki-library-none">Désélectionner</button><span id="wiki-library-selected">0 sélectionné</span></div><div class="wiki-library-list" id="wiki-library-list"></div></div>
+<div><strong>Pages du wiki sélectionné</strong><div id="wiki-library-source" class="wiki-library-meta"></div><div id="wiki-library-pages" class="wiki-library-pages"></div><strong id="wiki-library-preview-name">Aperçu Markdown</strong><pre id="wiki-library-preview" class="wiki-library-preview">Choisir un wiki puis une page.</pre></div>
+</div>
+<div class="wiki-library-export-row"><label for="wiki-library-budget">Budget ZIP</label><select id="wiki-library-budget"><option value="5">5 MiB</option><option value="20">20 MiB</option><option value="50" selected>50 MiB</option><option value="100">100 MiB</option><option value="200">200 MiB</option></select><button type="button" class="btn btn-primary" id="wiki-library-export">Exporter Wikis only (ZIP)</button></div>
+<div id="wiki-library-export-result" role="status" class="tiny-muted"></div>
+</div>
 </section>
 <section class="page-section hidden" id="page-ai-docs">
 <div class="section-head"><div><div class="section-kicker">AI DOCUMENTATION · CUMULATIVE BATCH 04</div><h2>Proposed guidance and engineering profiles</h2><p>Browse AI guidance for 85 components before installing anything. Each source repository remains authoritative.</p></div><button class="btn btn-light" id="ai-refresh">Refresh ↻</button></div>
@@ -120,14 +215,14 @@
 <div class="doc-controls ai-controls"><label><span>Filter</span><input id="ai-search" placeholder="Search projects…" type="search"/></label><label><span>Project</span><select id="ai-repo"></select></label><label><span>Source</span><select id="ai-origin"><option value="proposal">Bundled proposal</option><option value="local">Installed local file</option></select></label></div>
 <div class="tiny-muted" id="ai-source-status">Loading the AI documentation inventory…</div>
 <div class="docs-workspace ai-workspace"><div class="docs-index"><div class="list-title">AI DOCUMENTS <span id="ai-doc-count">0</span></div><div class="docs-items" id="ai-doc-items"></div><div class="list-title ai-profile-header">CURRENT REPOSURVEYOR PROFILE</div><div id="ai-profile-buttons"></div></div><div class="docs-preview"><div class="preview-toolbar"><strong id="ai-preview-name">Choose a document</strong><span class="tiny-muted" id="ai-preview-meta"></span></div><pre id="ai-preview-text">Bundled proposals are available now. Measured profiles are generated only when RepoSurveyor is explicitly run.</pre></div></div>
-<div class="panel padded ai-help"><h3>Generate engineering profiles</h3><p>The launcher <code>GENERER_PROFILS_LOT.cmd</code> in the overlay processes up to five projects per run (configurable). It calls the native RepoSurveyor engine, keeps only the current profile outside repositories and never replaces an <code>AGENTS.md</code>. For a single repository, use the RepoSurveyor tab.</p><p><strong>No history or comparisons.</strong> The cumulative overlay is installed separately, only with your approval.</p></div>
+<div class="panel padded ai-help"><h3>Generate engineering profiles</h3><p>The launcher <code>GENERER_PROFILS_LOT.cmd</code> in the overlay processes up to five projects per run (configurable). It calls the native RepoSurveyor engine, keeps only the current profile outside repositories and never replaces an <code>AGENTS.md</code>. For selected projects, use the new batch interface on the RepoSurveyor tab (5, 10 or 20 per run), or run a single survey there.</p><p><strong>No history or comparisons.</strong> The cumulative overlay is installed separately, only with your approval.</p></div>
 </section>
 <section class="page-section hidden" id="page-guide">
 <div class="section-head"><div><div class="section-kicker">08 / MANUAL</div><h2>kOA Doc Server documentation</h2><p>Architecture, v11 standard, contracts, security and operations.</p></div></div>
-<div class="guide-layout"><div class="panel guide-toc"><button class="guide-link active" data-guide="overview">Overview</button><button class="guide-link" data-guide="architecture">Architecture</button><button class="guide-link" data-guide="framework">Standard Framework v11</button><button class="guide-link" data-guide="portal">Portal &amp; Context Packs</button><button class="guide-link" data-guide="api">API and exports</button><button class="guide-link" data-guide="diagnostics">Diagnostics &amp; evidence</button><button class="guide-link" data-guide="operations">Operations and security</button><button class="guide-link" data-guide="validation">Validation</button><button class="guide-link" data-guide="inventory">SmartDump / inventory</button><button class="guide-link" data-guide="surveyor">RepoSurveyor</button><button class="guide-link" data-guide="wikis">Wikis and mirrors</button><button class="guide-link" data-guide="ai_docs">Cumulative AI documentation</button></div><div class="panel guide-reader"><pre id="guide-text">Loading the manual…</pre></div></div>
+<div class="guide-layout"><div class="panel guide-toc"><button class="guide-link active" data-guide="overview">Overview</button><button class="guide-link" data-guide="architecture">Architecture</button><button class="guide-link" data-guide="framework">Standard Framework v11</button><button class="guide-link" data-guide="portal">Portal &amp; Context Packs</button><button class="guide-link" data-guide="api">API and exports</button><button class="guide-link" data-guide="diagnostics">Diagnostics &amp; evidence</button><button class="guide-link" data-guide="operations">Operations and security</button><button class="guide-link" data-guide="validation">Validation</button><button class="guide-link" data-guide="inventory">SmartDump / inventory</button><button class="guide-link" data-guide="surveyor">RepoSurveyor</button><button class="guide-link" data-guide="wikis">Wikis and mirrors</button><button class="guide-link" data-guide="ai_docs">Cumulative AI documentation</button><button class="guide-link" data-guide="smartdump_delivery">SmartDump delivery</button></div><div class="panel guide-reader"><pre id="guide-text">Loading the manual…</pre></div></div>
 </section>
 </main>
-<footer><span>kOA Doc Server · Local-first · V1.3.2</span><span>Source documents and evidence remain under their owners’ authority.</span></footer>
+<footer><span>kOA Doc Server · Local-first · V1.3.6</span><span>Source documents and evidence remain under their owners’ authority.</span></footer>
 </div>
 </div>
 <div aria-live="polite" class="toast" id="toast" role="status"></div>

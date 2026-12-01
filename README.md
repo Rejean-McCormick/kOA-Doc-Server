@@ -16,7 +16,7 @@ kOA Doc Server provides a single **browser-based workspace** for exploring the k
 
 | Area | Capabilities | Explicit limits |
 | --- | --- | --- |
-| **Explorer** | Browse eight Kristal 0.7.1 domains plus an additional SmartDump domain; select by domain or repository | Duplicate selections export only once; categories are not maturity levels |
+| **Explorer** | Browse eight Kristal 0.7.1 domains, two language working contexts, and an additional SmartDump domain; select by domain or repository | Duplicate selections export only once; categories are not maturity levels |
 | **Documents** | Search and preview allowed local Markdown, text, contracts and schemas | No arbitrary source-code browsing; sensitive paths excluded |
 | **Exports & AI packs** | Provenance-aware ZIPs, checksums, missing/skipped items and optional bounded `CONTEXT.md` | Documentary context is **not** a `kompiler.context-pack/1.1` |
 | **Diagnostics** | Read native kOADiag and GitHub Audit summaries; optionally run local kOADiag | Observations do not qualify or promote evidence |
@@ -59,10 +59,14 @@ The default workspace is `%USERPROFILE%\Downloads\kOA_DocServer` and ZIP exports
 **Use the accompanying English-language in-place updater, rather than reinstalling the cumulative AI overlay.** It is designed for the existing application directory:
 
 ```text
-C:\mycode\DocServer\kOA-Doc-Server-1.3.0
+C:\mycode\DocServer\kOA-Doc-Server
 ```
 
 The guarded update verifies original-file hashes and creates a backup in `C:\mycode\DocServer\backup`. Keep the Doc Server process stopped while updating. Your already-installed 244 owner-repository documents and two protected Konnaxion/Orgo index conflicts are **not touched**.
+
+## Language working contexts
+
+Explorer adds **Languages — Linguistic Engineering (GF)** (6 projects) and **Languages — Multilingual Production** (8 projects). Select either or both; the two shared projects (`GF_Wordbench` and `ars-magna-defluens`) are exported once, for a total of 12 distinct projects. These are Doc Server documentation groups, not C0 roles or maturity levels. Existing Kristal groups are preserved; six formerly unclassified snapshot projects are now classified under the language domains. The local extension is loaded independently of whether the native or fallback catalog is active. Native catalog files and source repositories are not modified. Restart Doc Server after updating.
 
 ## Normal workflow
 
@@ -120,3 +124,31 @@ Read these English guides in order:
 The **application UI, README and app-level technical guides are in English**. The embedded `ai_corpus` remains the exact dated source of the 246 proposals and may contain French text: translating those would change the evidence-like snapshot corpus and no longer match the documents already deployed across owner repositories. The language edition does **not** replace those owner-controlled documents, including the two preexisting Konnaxion and Orgo indexes.
 
 **License:** Use the terms supplied by the repository owner; this package does not infer or add a license not present in the source.
+
+## RepoSurveyor — batch profiles in the browser
+
+The RepoSurveyor tab has a **Batch engineering profiles** panel for explicitly selecting and surveying **5, 10, 20, or all available** local AI-documentation projects per run. It shows live progress per project and supports **Retry failed only**. Successful results are written only to the single current-profile folder used by the Docs IA overlay, and are immediately viewable in **AI documentation**. The separate `GENERER_PROFILS_LOT.cmd` remains available, but the UI does not execute the CMD script. No Git operations, owner-repository writes, history timeline, or maturity promotion are performed. See [batch scope and endpoints](docs/09-REPOSURVEYOR.md).
+
+**Full batch FIX4:** Select all available projects directly in RepoSurveyor, then confirm once. The same native local engine scans sequentially and continues past individual project failures. `survey.json` is accepted up to 64 MB with explicit diagnostic errors when too large. No repository writes, automatic certification, or batch history.
+
+## Local path reconciliation — 2026-11-26
+
+At startup, a valid local C0 `docs/inventory/repositories.json` takes precedence over the bundled canonical path list; the bundled list remains the offline fallback. This is a read-only path resolution, not a certification or a change to Git identities.
+
+`Grammatical-Framework-audit` is a historical documentary label pointing to `C:\mycode\Grammatical-Framework\gf-audit`, not a verified Git checkout. Only allowlisted top-level reports in dated `run_YYYYMMDD_HHMMSS` directories enter the archive scan; raw logs, detail trees and compiled artefacts are excluded.
+
+The C0 `docs/inventory/documentary-sources.v1.json` lifecycle policy (bundled copy offline) is applied after native/fallback catalogue and SmartDump declarations are combined. Archived `Kristal-Reference` (2026-10-03) is excluded; the two historical Konnaxion diagnostic views consolidate into KonnaxionDiag; `LevelUpDiag-Kristal` consolidates into the declared local Navigation diagnostic. Generic `UCKK` is a functional domain, not a checkout: its category includes the existing Assets, Moodle and Ops Console sources. Other declared UCKK projects remain available. Raw native and historical declarations are preserved; old IDs are no longer selectable. No Git rename or publication authority is inferred.
+
+The reference fixture contains 87 active documentary sources (from 92 before path reconciliation). Availability remains a local runtime observation. Restart Doc Server after policy changes.
+
+## Export scope: current documentation (November 26, 2026)
+
+Both ordinary ZIP/AI-context and structured total exports default to current documentation. They prune `docs/publications/releases/` before walking it and skip raw/detail diagnostic subtrees and `.err.txt`, `.out.txt`, `.scan.txt` inside dated `run_YYYYMMDD_HHMMSS` directories. `summary.md` and `AI_READY.md` remain eligible under the existing document roots. Check **Include historical generated publications and admissible diagnostic details** (or the equivalent French checkbox) to opt back into those previously eligible files. The option never expands document roots, extensions or security limits: `.gfo`, `.pgf`, `.log`, private paths, backups, etc. stay excluded as before. GF Audit uses the separate allowlisted local report archive described above. Historical mode does not expand that allowlist, and no Git checkout identity is inferred. Browsing Documents and independent wiki exports is unchanged. No source file is deleted or edited.
+
+Manifest `scope_policy` records intentional exclusions separately from errors; COMPLETE means complete within the requested scope, not all historical files. Pruned directories are counted as paths, not traversed to calculate descendant file counts.
+
+## SmartDump delivery (1.3.6)
+
+In Exports & AI packs, use the bundled MULTiSmartDump profile to deliver code, data inventories and reports alongside an optional structured documentation archive. See [SmartDump delivery](docs/13-SMARTDUMP-DELIVERY.md). Existing document exports remain unchanged. The engine and Reprise kOA profile are included under `MULTiSmartDump/`; no external installation or environment variable is needed.
+
+Code roots are read exclusively from live C0 `docs/inventory/repositories.json`, plus its declared additional repositories and companion tools. No third-party clone discovery or workspace-parent fallback. Profiles control filters, inventories and reports only.

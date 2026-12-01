@@ -4,28 +4,60 @@ import hashlib
 import json
 import re
 import subprocess
+from .process_windows import quiet_process_kwargs
 import sys
 import threading
 import uuid
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
-from .core import PROJECT, Sources, within
+from .core import PROJECT, Sources, within, hidden_project
 
 
 def surveyor_status(sources: Sources) -> dict:
-    root = sources.registry.resolve('LocalSnapshot/RepoSurveyor')
-    if not root:
-        root = sources.root / 'RepoSurveyor'
-    available = (root / 'reposurveyor' / 'survey.py').is_file()
+    """Locate the *installed* owner engine, not just its SmartDump vestibule.
+
+    SmartDump declares C:/mycode/RepoSurveyor, while the distributed
+    RepoSurveyor 1.0 ZIP installs code under RepoSurveyor_v1.0/. This is a
+    bounded search of two explicit layouts, never a recursive discovery.
+    """
+    root = sources.root.resolve()
+    declared = sources.registry.resolve('LocalSnapshot/RepoSurveyor')
+    candidates = []
+    for parent in (declared, sources.root / 'RepoSurveyor'):
+        if parent is None or parent.is_symlink():
+            continue
+        candidates.extend((parent, parent / 'RepoSurveyor_v1.0'))
+    engine = None
+    seen = set()
+    for candidate in candidates:
+        if candidate in seen:
+            continue
+        seen.add(candidate)
+        try:
+            if not candidate.is_dir() or candidate.is_symlink():
+                continue
+            location = candidate.resolve(strict=True)
+            if not location.is_relative_to(root):
+                continue
+            package = candidate / 'reposurveyor'
+            entry = package / 'survey.py'
+            if package.is_symlink() or entry.is_symlink():
+                continue
+            if entry.is_file() and within(entry, candidate):
+                engine = location
+                break
+        except (OSError, RuntimeError, ValueError):
+            continue
     return {
-        'available':available, 'path':str(root) if available else None,
+        'available':engine is not None,
+        'path':str(engine) if engine else None,
         'mode':'LECTURE_LOCALE_OPT_IN',
         'engine_owner':'RepoSurveyor',
         'features':['ENGINEERING_PROFILE.md','AI_NAVIGATION_BRIEF.md','survey.json'],
         'not_a_maturity_score':True, 'not_a_diagnostic':True,
         'writes_to_owner_repo':False, 'qualification':'NOT_ESTABLISHED',
-        'note':'Mesures d\'ingenierie et brief de navigation, pas d\'audit Git, de secrets, ni de certification.',
+        'note':'Engineering metrics and navigation brief, not a Git audit, secrets audit, or certification.',
     }
 
 
@@ -41,6 +73,8 @@ class SurveyRunner:
         if not isinstance(repo_id,str) or repo_id not in self.sources.catalog.repo_by_id:
             raise ValueError('Repository is not selectable')
         row=self.sources.catalog.repo_by_id[repo_id]
+        if hidden_project(row['full_name']):
+            raise ValueError('Repository is not selectable')
         root=self.sources.registry.resolve(row['full_name'])
         if not root or root.is_symlink() or not root.is_dir() or not root.resolve().is_relative_to(self.sources.root.resolve()):
             raise FileNotFoundError('Racine locale non disponible ou non admissible')
@@ -65,7 +99,7 @@ class SurveyRunner:
             folder.mkdir(parents=True,exist_ok=False)
             worker=PROJECT / 'koa_docserver' / 'reposurveyor_worker.py'
             cmd=[sys.executable, str(worker), '--engine', str(engine), '--project', str(root), '--out', str(folder)]
-            proc=subprocess.run(cmd,capture_output=True,text=True,encoding='utf8',errors='replace',
+            proc=subprocess.run(cmd, **quiet_process_kwargs(),capture_output=True,text=True,encoding='utf8',errors='replace',
                                 timeout=600, shell=False)
             if proc.returncode:
                 raise RuntimeError('RepoSurveyor code '+str(proc.returncode)+': '+proc.stderr[-450:])

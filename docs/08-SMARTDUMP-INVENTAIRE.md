@@ -5,7 +5,7 @@
 - Archive: `SmartDump_20261120_221507.zip` ; archive SHA-256: `41c314eb32866a807612bb93524345d03ec978ffa82b3461cf2678f0c06a3adc`.
 - 82 snapshots with `source_root` and `file_count` values in separate `*_Index_Code_snapshot.txt` index files.
 - 52 projects match a catalog name or an explicit alias; 30 are retained as **local snapshot identities**, not invented official GitHub repositories.
-- The official C0 portfolio remains **55 declared roles**. The first eight categories belong to Kristal; the ninth is documentary only, **not a new C0**.
+- The official C0 portfolio remains **55 declared roles**. The eight Kristal categories are preserved. Two local language contexts and the remaining SmartDump group are documentary only, **not new C0 roles**.
 - A mapping does not establish current folder availability, the Git commit or remote identity. Doc Server checks `is_dir()` at runtime and reports missing locations.
 - `HomePage\docs-initkoa-org` and some C0 records are **not in this SmartDump**. Documented historical mappings remain available, but their current availability must be checked on the actual PC.
 
@@ -13,7 +13,7 @@
 
 1. `data/smartdump-roots.v1.json` retains literal snapshot paths and provenance.
 2. `Registry` prefers SmartDump paths, then historical C0 mappings for known identities. No recursive scan of all `C:\mycode` is needed.
-3. `Catalog` retains eight Kristal categories and adds “Additional projects · SmartDump” for unmatched local projects.
+3. `Catalog` retains eight Kristal categories, adds two local language contexts, then adds “Additional projects · SmartDump” for still-unmatched local projects (24 in the bundled snapshot). The 30 original local identities are preserved; six are now classified in the language contexts.
 4. Backups, staging data, private sources and historical evidence remain excluded from documentary exports.
 5. To refresh, run `IMPORTER_SMARTDUMP.cmd`, preview, confirm, and **restart** Doc Server. Paths are stored in `%USERPROFILE%\Downloads\kOA_DocServer\smartdump-roots.v1.json`, never in source repositories.
 6. The newer ZIP is never extracted or executed: only its index files are read. Entries missing from a newer snapshot are retained from the existing registry.

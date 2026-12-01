@@ -1,0 +1,34 @@
+/* RepoSurveyor batch UI — brand #1e6864, accessible and responsive. */
+.batch-panel{margin-bottom:18px}
+.batch-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.batch-heading p{max-width:760px;font-size:12px;line-height:1.65;color:#70877b}
+.batch-toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:16px 0 12px}
+.batch-toolbar label{display:flex;flex-direction:column;gap:7px;color:#61786d;font-size:11px;font-weight:700}
+.batch-toolbar input,.batch-toolbar select{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px;color:var(--ink);min-height:40px}
+.batch-toolbar input{width:min(390px,75vw)}
+.batch-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:13px}
+.batch-projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:7px;max-height:285px;overflow-y:auto;background:#fcfdfc;border:1px solid var(--line);border-radius:10px;padding:12px}
+.batch-project{min-width:0;display:flex;gap:9px;align-items:center;font-size:11px;padding:8px;border:1px solid #e4ece8;border-radius:7px;cursor:pointer;background:white}
+.batch-project span:nth-child(2){min-width:0;flex:1;overflow-wrap:anywhere}
+.batch-project input{accent-color:var(--brand);width:16px;height:16px;flex-shrink:0}
+.batch-project.batch-unavailable{background:#f6f8f7;color:#a1ada7}
+.batch-tag{font-size:9px;font-weight:750;color:#437c66;white-space:nowrap}
+.batch-tag.ready{color:#2b8064}
+.batch-tag.muted{color:#9caaa2}
+.batch-toolbar-footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;margin:13px 0}
+.batch-progress{width:100%;height:10px;accent-color:#1e6864;margin:10px 0}
+.batch-results{border:1px solid var(--line);border-radius:10px;max-height:340px;overflow:auto;margin:12px 0}
+.batch-results:empty{display:none}
+.batch-result-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);font-size:11px}
+.batch-result-row:last-child{border:0}
+.batch-result-name{min-width:150px;flex:1;font-weight:700}
+.batch-status{border-radius:7px;padding:5px 9px;font-weight:800;font-size:10px;background:#f0f4f2;color:#75877f}
+.batch-running{background:#e2f0ec;color:#1e6864}
+.batch-success{background:#e5f4ea;color:#227452}
+.batch-failed{background:#fff0ef;color:#a04d44}
+.batch-error{width:100%;color:#a04d44;font-size:10px;overflow-wrap:anywhere}
+.batch-result-row .batch-view{min-height:29px;padding:5px 9px;font-size:10px}
+.batch-reader-wrap{margin:14px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.batch-reader-wrap header{font-size:11px;font-weight:800;padding:12px 15px;background:#f4f9f6}
+#batch-reader{white-space:pre-wrap;overflow-wrap:anywhere;overflow-y:auto;max-height:320px;margin:0;padding:16px;font-size:11px;line-height:1.7;color:#466457}
+@media(max-width:620px){.batch-projects{grid-template-columns:1fr}.batch-actions .btn{flex:1}.batch-toolbar>*{width:100%}.batch-toolbar input{width:100%}}

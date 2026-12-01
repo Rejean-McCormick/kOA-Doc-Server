@@ -33,11 +33,11 @@ class ProductTest(unittest.TestCase):
         self.s = Sources(self.root)
         self.portal_id = next(rid for rid,r in self.s.catalog.repo_by_id.items() if r["full_name"].endswith("/initkoa-docs"))
 
-    def test_catalog_has_9_categories_with_82_snapshots_and_55_inventory(self):
-        self.assertEqual(len(self.s.catalog.categories),9)
-        self.assertEqual(len(self.s.catalog.repo_by_id),92)
+    def test_catalog_has_11_categories_with_82_snapshots_and_55_inventory(self):
+        self.assertEqual(len(self.s.catalog.categories),11)
+        self.assertEqual(len(self.s.catalog.repo_by_id),87)
         self.assertEqual(len(self.s.registry.inventory),55)
-        self.assertEqual(len(self.s.catalog.categories[-2]["repositories"]),55)
+        self.assertEqual(len(next(c for c in self.s.catalog.categories if c["id"] == "koa:docscope:portefeuille-c0")["repositories"]),55)
 
     def test_catalog_prefers_local_v071(self):
         native = self.root / "Kristal" / "locals" / "Kristal-kOA-Ecosystem" / "views" / "doc-server"
@@ -159,7 +159,7 @@ class ProductTest(unittest.TestCase):
         base=f"http://127.0.0.1:{server.server_port}"
         with urllib.request.urlopen(base+"/api/state",timeout=8) as r:
             result=json.loads(r.read())
-            self.assertEqual(result["catalog"]["unique_repositories"],92)
+            self.assertEqual(result["catalog"]["unique_repositories"],87)
         data=json.dumps({"repositories":[self.portal_id],"max_mb":5}).encode()
         req=urllib.request.Request(base+"/api/export",data=data,headers={"Content-Type":"application/json"},method="POST")
         with self.assertRaises(urllib.error.HTTPError) as ctx:

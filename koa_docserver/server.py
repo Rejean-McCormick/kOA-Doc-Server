@@ -5,6 +5,7 @@ import json
 import mimetypes
 import re
 import secrets
+import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -12,13 +13,19 @@ from . import __version__
 from .core import PROJECT, Sources
 from .exporter import build_export
 from .surveyor import SurveyRunner, surveyor_status
+from .batch_survey import BatchSurveyRunner
 from .wikis import WikiManager
+from .wiki_library import LocalWikiLibrary
+from .structured_export import StructuredExportManager
 from .ai_docs import AIDocsLibrary
+from .smartdump_delivery import SmartDumpDelivery
+from .core import hidden_project
 from .integrations import DiagnosticsRunner, diagnostic_status, framework_status, kompiler_status, kompiler_capabilities, kompiler_run
 
 MAX_POST_BYTES = 110_000
-STATIC_FILES = {"/": "index.html", "/index.html": "index.html", "/app.css": "app.css", "/app.js": "app.js", "/logo.svg": "logo.svg", "/surveyor-ui.js": "surveyor-ui.js", "/wiki-ui.js": "wiki-ui.js", "/ai-docs-ui.js": "ai-docs-ui.js"}
+STATIC_FILES = {"/smartdump-delivery-ui.js": "smartdump-delivery-ui.js", "/": "index.html", "/index.html": "index.html", "/app.css": "app.css", "/app.js": "app.js", "/logo.svg": "logo.svg", "/surveyor-ui.js": "surveyor-ui.js", "/wiki-ui.js": "wiki-ui.js", "/ai-docs-ui.js": "ai-docs-ui.js", "/surveyor-batch-ui.js": "surveyor-batch-ui.js", "/surveyor-batch.css": "surveyor-batch.css", "/wiki-library-ui.js": "wiki-library-ui.js", "/wiki-library.css": "wiki-library.css", "/structured-export-ui.js": "structured-export-ui.js", "/structured-export.css": "structured-export.css"}
 GUIDES = {
+    "smartdump_delivery": "docs/13-SMARTDUMP-DELIVERY.md",
     "overview": "README.md",
     "architecture": "docs/01-ARCHITECTURE.md",
     "framework": "docs/02-STANDARD-KRISTAL-FRAMEWORK-V11.md",
@@ -43,15 +50,21 @@ class Application:
         self.runner = DiagnosticsRunner(self.sources)
         self.survey_runner = SurveyRunner(self.sources, data_dir / "reposurveyor")
         self.wikis = WikiManager(self.sources, data_dir)
+        self.local_wikis = LocalWikiLibrary(self.sources, self.export_dir)
         self.ai_docs = AIDocsLibrary(self.sources.root)
+        self.survey_mutex = threading.Lock()
+        self.survey_batch = BatchSurveyRunner(self.sources, self.ai_docs)
         self.csrf = secrets.token_urlsafe(32)
         self.exports: dict[str, Path] = {}
+        self.structured_exports = StructuredExportManager(self.sources, self.local_wikis, self.export_dir, self.exports)
+        self.smartdump_delivery = SmartDumpDelivery(self.sources,self.local_wikis,self.export_dir,self.exports)
 
     def state(self) -> dict:
         catalog = self.sources.catalog.public()
         statuses = {}
         for rid, row in self.sources.catalog.repo_by_id.items():
-            statuses[rid] = self.sources.registry.status(row["full_name"])
+            if not hidden_project(row["full_name"]):
+                statuses[rid] = self.sources.registry.status(row["full_name"])
         return {
             "app_version": __version__, "name": "kOA Doc Server", "catalog": catalog,
             "repositories": statuses, "csrf": self.csrf,
@@ -130,6 +143,10 @@ def make_handler(app: Application):
                     file = PROJECT / "web" / STATIC_FILES[path]
                     kind = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml"}.get(file.suffix, "application/octet-stream")
                     return self._send_bytes(file.read_bytes(), kind + "; charset=utf-8")
+                if path == "/api/smartdump/profiles":
+                    return self._json(app.smartdump_delivery.profiles())
+                if path.startswith("/api/smartdump/jobs/"):
+                    return self._json(app.smartdump_delivery.public(path.rsplit("/",1)[-1]))
                 if path == "/api/state":
                     return self._json(app.state())
                 if path == "/api/documents":
@@ -143,6 +160,12 @@ def make_handler(app: Application):
                     return self._json(diagnostic_status(app.sources))
                 if path == "/api/framework":
                     return self._json(framework_status(app.sources))
+                if path == "/api/survey/batch/catalog":
+                    return self._json(app.survey_batch.catalog())
+                if path == "/api/survey/batch":
+                    return self._json(app.survey_batch.public())
+                if path.startswith("/api/survey/batch/"):
+                    return self._json(app.survey_batch.public(path[len("/api/survey/batch/"):]))
                 if path == "/api/survey":
                     return self._json(surveyor_status(app.sources))
                 if path.startswith("/api/survey/jobs/"):
@@ -158,6 +181,14 @@ def make_handler(app: Application):
                     return self._json(app.ai_docs.content(q("key"),q("path"),q("origin","proposal")))
                 if path == "/api/ai-docs/profile":
                     return self._json(app.ai_docs.profile_content(q("key"),q("kind")))
+                if path.startswith("/api/export/structured/"):
+                    return self._json(app.structured_exports.public(path.rsplit("/",1)[-1]))
+                if path == "/api/wikis/local-catalog":
+                    return self._json(app.local_wikis.catalog(refresh=q("refresh")=="1"))
+                if path == "/api/wikis/local-pages":
+                    return self._json(app.local_wikis.pages(q("id")))
+                if path == "/api/wikis/local-page":
+                    return self._json(app.local_wikis.page(q("id"),q("name")))
                 if path == "/api/wikis":
                     return self._json(app.wikis.summary())
                 if path == "/api/wikis/pages":
@@ -219,16 +250,42 @@ def make_handler(app: Application):
                 if not isinstance(body, dict):
                     raise ValueError("Un objet JSON est requis")
                 path = urlparse(self.path).path
+                if path == "/api/smartdump/preview":
+                    return self._json(app.smartdump_delivery.preview(body))
+                if path == "/api/smartdump/delivery":
+                    return self._json(app.smartdump_delivery.start(body), status=202)
                 if path == "/api/export":
                     result = build_export(body, app.sources, app.export_dir, framework_status(app.sources), app.wikis)
                     ticket = result["ticket"]
                     app.exports[ticket] = Path(result.pop("path"))
                     result["download_url"] = "/api/download/" + ticket
                     return self._json(result)
+                if path == "/api/survey/batch":
+                    if body.get("confirm") != "GENERATE REPOSURVEYOR BATCH":
+                        raise ValueError("Explicit RepoSurveyor batch confirmation missing")
+                    with app.survey_mutex:
+                        with app.survey_runner.lock:
+                            single_running = any(x["status"] == "RUNNING" for x in app.survey_runner.jobs.values())
+                        if single_running:
+                            raise RuntimeError("A single RepoSurveyor survey is already running")
+                        return self._json(app.survey_batch.start(body.get("keys"), body.get("limit")),status=202)
                 if path == "/api/survey/run":
                     if body.get("confirm") != "EXAMINER REPOSURVEYOR":
                         raise ValueError("Confirmation RepoSurveyor manquante")
-                    return self._json(app.survey_runner.start(body.get("repo")),status=202)
+                    with app.survey_mutex:
+                        if app.survey_batch.running():
+                            raise RuntimeError("A RepoSurveyor batch is running")
+                        return self._json(app.survey_runner.start(body.get("repo")),status=202)
+                if path == "/api/export/structured":
+                    return self._json(app.structured_exports.start(body), status=202)
+                if path == "/api/wikis/local-export":
+                    if body.get("confirm") != "EXPORT LOCAL WIKIS":
+                        raise ValueError("Explicit wiki export confirmation missing")
+                    result=app.local_wikis.export(body.get("ids"),body.get("max_mb",50))
+                    ticket=result["ticket"]
+                    app.exports[ticket]=Path(result.pop("path"))
+                    result["download_url"]="/api/download/"+ticket
+                    return self._json(result)
                 if path == "/api/wikis/register":
                     if body.get("confirm") != "ENREGISTRER WIKI":
                         raise ValueError("Confirmation du chemin wiki manquante")

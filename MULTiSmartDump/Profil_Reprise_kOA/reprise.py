@@ -1,0 +1,303 @@
+"""Profil intégré à DocServer, sans modification des sources."""
+from __future__ import annotations
+import argparse, datetime, hashlib, json, os, re, sqlite3, stat, subprocess, sys, threading
+from pathlib import Path
+from zipfile import ZipFile, ZIP_STORED
+HERE = Path(__file__).resolve().parent
+APP = HERE.parent
+sys.path.insert(0, str(APP.parent))
+from MULTiSmartDump.worker.snapshot_worker import MultiPathSnapshotWorker
+from MULTiSmartDump.worker.smartignore import SmartIgnore
+from MULTiSmartDump.gitignore_engine import GitIgnoreEngine
+from koa_docserver.c0_scope import official_code_scope
+from koa_docserver.process_windows import quiet_process_kwargs
+from MULTiSmartDump.constants import ALWAYS_IGNORE_DIRS, ALWAYS_IGNORE_EXT, ALWAYS_IGNORE_FILES
+
+
+def expand(s):
+    return Path(os.path.expandvars(os.path.expanduser(s))).resolve()
+
+
+def key(p):
+    return str(p).casefold() if os.name == 'nt' else str(p)
+
+
+def is_under(p, parent):
+    return p == parent or parent in p.parents
+
+
+def linklike(p):
+    s = p.lstat()
+    return stat.S_ISLNK(s.st_mode) or bool(getattr(s, 'st_file_attributes', 0) & 0x400)
+
+
+def load_config(path):
+    c = json.loads(path.read_text(encoding='utf-8-sig'))
+    if c['version'] != 1: raise ValueError('Version de profil inconnue')
+    return c
+
+
+def resolve_roots(entries):
+    found, missing = [], []
+    for e in entries:
+        paths = [expand(p) for p in e['paths']]
+        existing = next((p for p in paths if p.is_dir()), None)
+        if existing is None: missing.append(e); continue
+        if any(is_under(existing, p) for _,p in found): continue
+        found = [(i,p) for i,p in found if not is_under(p,existing)]
+        found.append((e['id'],existing))
+    return found, missing
+
+
+def patterns(root, file):
+    f = SmartIgnore(root_dir=root, log=print, smartignore_filename=str(file))
+    f.load()
+    return f
+
+
+def git_commit(root):
+    try:
+        return subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'], stderr=subprocess.DEVNULL, timeout=15, **quiet_process_kwargs()).decode().strip()
+    except (OSError, subprocess.SubprocessError): return None
+
+
+class ProfileWorker(MultiPathSnapshotWorker):
+    """Use native artifact writers; select files once, with explicit audit."""
+    def __init__(self, output, stop, config, filter_file):
+        super().__init__([], output, print, stop)
+        self.config = config
+        self.filter_file = filter_file
+        self.selected = []
+        self.scan_errors = []
+        self.exclusions = {}
+        self.commits = []
+        self.large_omitted = []
+        self.mode = 'code'
+        self.code_roots = set()
+        self.on_progress = lambda **kw: None
+
+    def file_progress(self, done, total):
+        self.on_progress(step="Writing snapshot", files_done=done, files_total=total)
+
+    def _collect_files(self, root):
+        return self.selected
+
+    def scan(self, root, mode):
+        selected, errors, excluded, commits, large_omitted = [], [], {}, [], []
+        smart = patterns(root, self.filter_file)
+        # Use native root .smartignore semantics as well as scoped nested rules.
+        local = patterns(root, root / '.smartignore') if mode == 'code' else None
+        engine = GitIgnoreEngine(root, ALWAYS_IGNORE_DIRS, print, self.check_stop, lambda p: False, lambda: 'Fully Exclude')
+        def note(reason): excluded[reason] = excluded.get(reason, 0) + 1
+        def err(e): errors.append(str(e))
+        visited = 0
+        def walk(directory, inherited):
+            nonlocal visited
+            self.check_stop()
+            rules = list(inherited)
+            if mode == 'code':
+                if (directory / '.git').exists():
+                    commits.append({'root':str(directory),'commit':git_commit(directory)})
+                for fn in ('.gitignore','.smartignore'):
+                    f = directory / fn
+                    if not f.is_file(): continue
+                    try:
+                        if linklike(f): continue
+                        for line in f.read_text(encoding='utf-8-sig',errors='replace').splitlines():
+                            r = engine._parse_gitignore_line(line)
+                            if r: r['base'] = directory; rules.append(r)
+                    except OSError as e: err(e)
+            engine.rules = rules
+            try:
+                with os.scandir(directory) as it: entries = sorted(it, key=lambda e:e.name.casefold())
+            except OSError as e: err(e); return
+            for ent in entries:
+                self.check_stop()
+                visited += 1
+                if visited % 1000 == 0: self.on_progress(step="Scanning", entries_seen=visited)
+                p = Path(ent.path)
+                try:
+                    if linklike(p): note('lien_ou_jonction'); continue
+                    if is_under(p,self.output_root): note('sortie'); continue
+                    isdir = ent.is_dir(follow_symlinks=False)
+                    rel = p.relative_to(root).as_posix()
+                    if isdir:
+                        if mode == 'code' and (p.name.casefold() == '_references' or p in self.code_roots or (p / '.git').exists()):
+                            note('depot_distinct_ou_externe'); continue
+                        if p.name.casefold() in ('.git','.hg','.svn','$recycle.bin','system volume information'):
+                            note('systeme_git'); continue
+                    if mode == 'code':
+                        engine.rules = rules
+                        if ((isdir and p.name.casefold() in ALWAYS_IGNORE_DIRS) or
+                            (not isdir and (p.suffix.lower() in ALWAYS_IGNORE_EXT or p.name in ALWAYS_IGNORE_FILES))):
+                            note('exclusion_native'); continue
+                        if smart.match(rel,is_dir=isdir) or local.match(rel,is_dir=isdir) or engine.match_ignore(p,is_dir=isdir):
+                            note('smartignore_gitignore'); continue
+                    if isdir: walk(p,rules); continue
+                    if not ent.is_file(follow_symlinks=False): note('non_regulier'); continue
+                    if mode == 'code':
+                        size = p.stat().st_size
+                        if size > self.config['max_code_file_bytes']:
+                            large_omitted.append({'path':rel,'bytes':size}); note('taille_max'); continue
+                    selected.append(p)
+                except OSError as e: err(e)
+        walk(root,[])
+        selected.sort(key=lambda p:p.relative_to(root).as_posix().casefold())
+        self.scan_errors, self.exclusions, self.commits, self.large_omitted = errors, excluded, commits, large_omitted
+        return selected
+
+    def capture(self, root, stem, files, index=False):
+        self.selected = files
+        # detect changes during export; active data indexes are not transactional.
+        before = {}
+        if not index:
+            for p in files:
+                s=p.stat(); before[p]=(s.st_size,s.st_mtime_ns)
+        self.on_progress(step="Writing index" if index else "Writing snapshot", files_done=0, files_total=len(files))
+        result = self._write_index_only(root,stem) if index else self._write_snapshot(root,stem)
+        self.on_progress(step="Checking sources", files_done=len(files), files_total=len(files))
+        changes=[]
+        for p,v in before.items():
+            try:
+                s=p.stat()
+                if (s.st_size,s.st_mtime_ns)!=v: changes.append(str(p))
+            except OSError: changes.append(str(p))
+        return {'root':str(root),'zip':result.zip_path.name if result.zip_path else None,'index':result.index_path.name,'files':result.file_count,'bytes':result.total_bytes,'changed_during_export':changes}
+
+
+def metadata_files(files, config):
+    chosen=[]; total=0; skipped=0
+    for p in files:
+        name=p.name.casefold()
+        if p.suffix.lower() not in ('.json','.md','.txt','.csv','.tsv','.yaml','.yml','.toml','.sha1','.sha256','.sql'): continue
+        if not re.search(r'manifest|inventor|inventory|catalog|schema|licen[cs]|readme|rapport|report|audit|status|checkpoint|progress|state|sha256|sha1|provenance|version|source.registry|profile|metadata|collection', name): continue
+        if re.search(r'secret|credential|token|password|private', name): continue
+        try: size=p.stat().st_size
+        except OSError: skipped+=1; continue
+        if size>config['max_metadata_file_bytes'] or total+size>config['max_metadata_root_bytes']:
+            skipped+=1; continue
+        chosen.append(p); total+=size
+    return chosen, skipped
+
+
+def report_files(directory, config):
+    # Only narrowly named project reports, not the user's general Downloads.
+    selected=[]
+    for p in directory.iterdir():
+        if not p.is_file() or linklike(p): continue
+        name=p.name.upper()
+        if not (name == 'INVENTAIRE_REPOS.JSON' or (name.startswith(('DIK_V600_ALPHA7','DIK_DOC_V6','DIK_V6_','DIK_CYGNET','DIK_RECHERCHE_RESSOURCES','ENCYK')) and any(x in name for x in ('RAPPORT','AUDIT','QUALIFICATION','INVENTAIRE')))): continue
+        if p.suffix.lower() not in ('.json','.zip','.txt','.md','.csv'): continue
+        if p.stat().st_size<=config['max_report_file_bytes']: selected.append(p)
+    # Latest five per family, without silently bundling historical snapshots.
+    groups={}
+    for p in selected:
+        family=re.split(r'\d{8}',p.name.upper(),maxsplit=1)[0]
+        if p.name.upper().startswith('DIK_V600_ALPHA7'): family='ALPHA7'
+        groups.setdefault(family,[]).append(p)
+    return sorted([p for group in groups.values() for p in sorted(group,key=lambda p:p.stat().st_mtime,reverse=True)[:5]],key=lambda p:p.name.casefold())[:80]
+
+
+def alpha7_status(root):
+    # Read only the small metadata records, never clone the live database.
+    db = root / 'job' / 'language-catalog.sqlite3'
+    if not db.is_file(): return {'status':'catalogue absent'}
+    try:
+        from contextlib import closing
+        with closing(sqlite3.connect(db.as_uri()+'?mode=ro',uri=True,timeout=0.5)) as con:
+            con.execute('PRAGMA query_only=ON')
+            con.execute('BEGIN')
+            meta={k:json.loads(v) for k,v in con.execute("SELECT key,value FROM meta WHERE key IN ('progress','config','active_selection','last_missing_codes')")}
+            streams=con.execute('SELECT COUNT(*) FROM streams').fetchone()[0]
+            return {'status':'lecture seule','meta':meta,'streams':streams,'captured_at':datetime.datetime.now().isoformat()}
+    except (sqlite3.Error,ValueError,OSError) as e: return {'status':'indisponible','error':str(e)}
+
+
+def main(argv=None):
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--profil',type=Path,default=HERE/'profil.json')
+    ap.add_argument('--sortie',type=Path)
+    ap.add_argument('--portfolio-root',type=Path,default=Path('C:/mycode'))
+    ap.add_argument('--mode',choices=['tout','code','donnees'],default='tout')
+    ap.add_argument('--plan',action='store_true')
+    ap.add_argument('--zip-global',action='store_true')
+    args=ap.parse_args(argv)
+    c=load_config(args.profil)
+    if c.get('code_source')!='C0-live' or 'code' in c or 'references' in c:
+        raise ValueError('Code roots must come exclusively from the live C0 registry')
+    scope=official_code_scope(args.portfolio_root)
+    code=[(r['id'],Path(r['root'])) for r in scope['code']]
+    data,missing_data=resolve_roots(c['inventory'])
+    plan={'authority':scope['authority'],'code':scope['code'], 'inventory':[{'id':i,'root':str(p)} for i,p in data], 'missing':scope['missing']+missing_data}
+    print(json.dumps(plan,ensure_ascii=False,indent=2))
+    if args.plan: return 0
+    out=(args.sortie or expand(c['output'])).resolve()
+    if any(is_under(out,p) or is_under(p,out) for _,p in code+data): raise ValueError('Sortie et sources ne doivent pas se chevaucher')
+    w=ProfileWorker(out,threading.Event(),c,HERE/'profil.smartignore')
+    w.code_roots={p for _,p in code}
+    out.mkdir(parents=True,exist_ok=True)
+    w.output_dir=w._make_run_folder()
+    summary={'profile_version':1,'mode':args.mode,'started':datetime.datetime.now().isoformat(),'plan':plan,'artifacts':[],'errors':[],'interrupted':False}
+    def save():
+        (w.output_dir/'REPRISE_MANIFEST.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
+    tasks = ([] if args.mode == 'donnees' else [(i,p,'code') for i,p in code])
+    if args.mode != 'code':
+        tasks += [(i,p,'inventory') for i,p in data]
+        tasks += [(f'RAPPORTS_{n+1}',expand(d),'reports') for n,d in enumerate(c['report_dirs']) if expand(d).is_dir()]
+    done = 0
+    def emit(**values):
+        print('SMARTDUMP_PROGRESS '+json.dumps({'done':done,'total':len(tasks),**values},ensure_ascii=False),flush=True)
+    emit(step='Preparing',root='')
+    def run_root(i,p,mode):
+        print('\n===',i,p,mode,'===',flush=True)
+        stem=w._safe_name(i)
+        files=w.scan(p,mode)
+        artifact=w.capture(p,stem,files,index=mode=='inventory')
+        artifact.update({'excluded':w.exclusions,'scan_errors':w.scan_errors,'git_commits':w.commits,'large_files_omitted':w.large_omitted})
+        summary['artifacts'].append(artifact)
+        if i=='C_alpha7_atelier':
+            summary['alpha7']=alpha7_status(p)
+        if mode=='inventory':
+            selected,skipped=metadata_files(files,c)
+            if selected:
+                meta=w.capture(p,stem+'_METADONNEES',selected)
+                meta['metadata_skipped_limits']=skipped
+                summary['artifacts'].append(meta)
+            else: artifact['metadata_skipped_limits']=skipped
+        save()
+    try:
+        for i,p,mode in tasks:
+            emit(root=i,step='Scanning',files_done=None,files_total=None,entries_seen=0)
+            w.on_progress = lambda **kw: emit(root=i,**kw)
+            try:
+                if mode=='reports':
+                    files=report_files(p,c)
+                    if files: summary['artifacts'].append(w.capture(p,i,files))
+                else:
+                    run_root(i,p,mode)
+            except Exception as e:
+                summary['errors'].append({'root':str(p),'error':str(e)}); save()
+            done += 1
+            emit(root=i,step='Processed',files_done=None,files_total=None)
+    except KeyboardInterrupt:
+        summary['interrupted']=True
+    finally:
+        summary['ended']=datetime.datetime.now().isoformat(); save()
+    bad=summary['errors'] or summary['interrupted'] or any(a.get('scan_errors') or a.get('changed_during_export') for a in summary['artifacts'])
+    print('\nDOSSIER:',w.output_dir,flush=True)
+    if args.zip_global and not summary['interrupted']:
+        bundle=w.output_dir.with_suffix('.zip'); tmp=bundle.with_suffix('.zip.part')
+        with ZipFile(tmp,'w',compression=ZIP_STORED) as z:
+            for p in sorted(w.output_dir.iterdir()):
+                if p.is_file() and not p.name.endswith('.partial'): z.write(p,p.name)
+        tmp.replace(bundle)
+        h=hashlib.sha256()
+        with bundle.open('rb') as f:
+            for block in iter(lambda:f.read(4*1024*1024),b''): h.update(block)
+        bundle.with_suffix('.zip.sha256').write_text(h.hexdigest()+'  '+bundle.name+'\n',encoding='ascii')
+        print('ZIP GLOBAL:',bundle,flush=True)
+        print('SHA256:',h.hexdigest(),flush=True)
+    print('Voir REPRISE_MANIFEST.json pour chemins manquants, exclusions et erreurs.')
+    return 2 if bad or plan['missing'] else 0
+
+if __name__=='__main__': sys.exit(main())

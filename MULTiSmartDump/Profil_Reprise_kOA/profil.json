@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "output": "C:\\tempo\\Reprise_kOA",
+  "max_code_file_bytes": 16777216,
+  "max_metadata_file_bytes": 4194304,
+  "max_metadata_root_bytes": 67108864,
+  "max_report_file_bytes": 33554432,
+  "inventory": [
+    {
+      "id": "D_EncyKlopedia",
+      "paths": [
+        "D:\\EncyKlopedia"
+      ]
+    },
+    {
+      "id": "D_diK",
+      "paths": [
+        "D:\\diK"
+      ]
+    },
+    {
+      "id": "W_diK",
+      "paths": [
+        "W:\\diK"
+      ]
+    },
+    {
+      "id": "W_Sources",
+      "paths": [
+        "W:\\Sources"
+      ]
+    },
+    {
+      "id": "C_alpha7_atelier",
+      "paths": [
+        "%LOCALAPPDATA%\\Kristal\\diK\\v600-alpha7"
+      ]
+    }
+  ],
+  "report_dirs": [
+    "%USERPROFILE%\\Downloads",
+    "C:\\tempo",
+    "C:\\mycode\\diK",
+    "C:\\mycode\\EncyKlopedia"
+  ],
+  "code_source": "C0-live"
+}

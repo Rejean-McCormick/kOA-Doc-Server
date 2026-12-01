@@ -1,0 +1,7 @@
+.structured-export-panel { margin: 22px 0; }
+.structured-export-controls { display:flex; flex-wrap:wrap; gap:14px; align-items:end; margin:12px 0; }
+.structured-export-controls label { display:flex; flex-direction:column; gap:6px; font-weight:600; font-size:13px; }
+.structured-export-controls select { max-width:280px; min-height:36px; }
+.structured-export-controls .structured-wiki-opt { display:flex; flex-direction:row; gap:8px; align-items:center; padding:8px 0; }
+.structured-export-panel #structured-export-result { margin-top:12px; white-space:pre-wrap; overflow-wrap:anywhere; }
+.structured-export-panel #structured-export-result a { display:inline-block; margin-top:5px; }

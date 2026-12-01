@@ -1,4 +1,40 @@
+## 1.3.6 — Quiet Windows subprocesses and export progress
+
+- Hide console windows for DocServer-owned subprocess launches (including nested Git queries).
+- Report real phase counters for SmartDump roots, snapshot files, documentation and final packaging/checksum. Unknown totals are indeterminate.
+- Preserve C0 authority, filters, manifests and data inventory policy.
+
+## 1.3.5 — C0-authorized SmartDump scope
+
+- Read live canonical owner declarations, additional repositories and companion tools; remove hardcoded application and external reference lists.
+- Export exact checkout roots, exclude nested repositories and `_references`, bind combined docs to exact C0 identities.
+- Keep data inventories, report collection and per-repository filters; no automatic upload or archive splitting.
+
+## 1.3.4 — Embedded SmartDump
+
+- Bundle the headless snapshot engine and Reprise kOA profile; no external installation.
+- Include DocServer itself in the profile and correct the installation path.
+- Preserve existing exports; clean redundant generated external profile only with checks and backup.
+
+## 1.3.3 — SmartDump profile delivery
+
+- Add profile discovery, scope preview, asynchronous local delivery and combined ZIP with SHA-256 manifest.
+- Keep SmartDump selection and existing structured documentation exports independent.
+
 # Changelog
+
+## 1.3.2 — Current-document export overlay, November 26, 2026
+
+- Prune generated publication history and dated raw diagnostic details before normal export budgets.
+- Add explicit historical opt-in to both document export workflows; security restrictions unchanged.
+- Record intentional scope omissions separately from export failures. Preserve local source files, language domains, and independent wiki workflows.
+- Rebased on the 18:00 path reconciliation snapshot: retain 87 active documentary sources, C0 lifecycle and inventory precedence, consolidated views and the strict GF Audit report allowlist in both export modes.
+
+## 1.3.2 — Local language-domain overlay, November 26, 2026
+
+- Add two opt-in documentation working contexts (6 GF projects and 8 multilingual-production projects, 12 unique).
+- Apply the extension with either the native Kristal catalog or bundled fallback, without writing to Kristal.
+- Preserve existing repository IDs and source resolution; retain local snapshot provenance and record the extension SHA-256 in documentary export manifests.
 
 ## 1.3.2 — November 22, 2026: English UI and documentation edition
 

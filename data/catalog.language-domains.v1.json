@@ -1,0 +1,109 @@
+{
+  "format": "koa.doc-server.local-domains.v1",
+  "categories": [
+    {
+      "id": "koa:docscope:languages-gf",
+      "label": "Languages — Linguistic Engineering (GF)",
+      "default_selected": false,
+      "repositories": [
+        {
+          "id": "koa:snapshot:679a5e2cb0d4",
+          "full_name": "LocalSnapshot/GF_RGL_AI_Compendium",
+          "snapshot_project": true,
+          "snapshot_key": "GF_RGL_AI_Compendium",
+          "url": null
+        },
+        {
+          "id": "koa:snapshot:c067352f024f",
+          "full_name": "LocalSnapshot/GF_Wordbench",
+          "snapshot_project": true,
+          "snapshot_key": "GF_Wordbench",
+          "url": null
+        },
+        {
+          "id": "koa:snapshot:1496e27497a7",
+          "full_name": "LocalSnapshot/GF_Observatory",
+          "snapshot_project": true,
+          "snapshot_key": "GF_Observatory",
+          "url": null
+        },
+        {
+          "id": "koa:snapshot:61ebc8f8766d",
+          "full_name": "LocalSnapshot/Grammatical_Framework-Albanian",
+          "snapshot_project": true,
+          "snapshot_key": "Grammatical_Framework-Albanian",
+          "url": null
+        },
+        {
+          "id": "koa:repo:grammatical-framework-audit",
+          "full_name": "Rejean-McCormick/Grammatical-Framework-audit",
+          "url": "https://github.com/Rejean-McCormick/Grammatical-Framework-audit"
+        },
+        {
+          "id": "koa:snapshot:d428c9f049cc",
+          "full_name": "LocalSnapshot/ars-magna-defluens",
+          "snapshot_project": true,
+          "snapshot_key": "ars-magna-defluens",
+          "url": null
+        }
+      ],
+      "diagnostic_components": [],
+      "note": "Doc Server working context only; no C0 role or maturity inferred."
+    },
+    {
+      "id": "koa:docscope:languages-production",
+      "label": "Languages — Multilingual Production",
+      "default_selected": false,
+      "repositories": [
+        {
+          "id": "koa:repo:spek",
+          "full_name": "Rejean-McCormick/Spek",
+          "url": null
+        },
+        {
+          "id": "koa:repo:dik",
+          "full_name": "Rejean-McCormick/diK",
+          "url": "https://github.com/Rejean-McCormick/diK"
+        },
+        {
+          "id": "koa:repo:semantik-architect",
+          "full_name": "Rejean-McCormick/SemantiK-Architect",
+          "url": "https://github.com/Rejean-McCormick/SemantiK-Architect"
+        },
+        {
+          "id": "koa:snapshot:0b64920de643",
+          "full_name": "LocalSnapshot/SemantiK_Phrase_Ops_Console",
+          "snapshot_project": true,
+          "snapshot_key": "SemantiK_Phrase_Ops_Console",
+          "url": null
+        },
+        {
+          "id": "koa:repo:semantik-runtime-orchestrator",
+          "full_name": "Rejean-McCormick/SemantiK_Runtime_Orchestrator",
+          "url": "https://github.com/Rejean-McCormick/SemantiK_Runtime_Orchestrator"
+        },
+        {
+          "id": "koa:repo:levelupdiag-semantik-architect",
+          "full_name": "Rejean-McCormick/LevelUpDiag_SemantiK-Architect",
+          "url": "https://github.com/Rejean-McCormick/LevelUpDiag_SemantiK-Architect"
+        },
+        {
+          "id": "koa:snapshot:d428c9f049cc",
+          "full_name": "LocalSnapshot/ars-magna-defluens",
+          "snapshot_project": true,
+          "snapshot_key": "ars-magna-defluens",
+          "url": null
+        },
+        {
+          "id": "koa:snapshot:c067352f024f",
+          "full_name": "LocalSnapshot/GF_Wordbench",
+          "snapshot_project": true,
+          "snapshot_key": "GF_Wordbench",
+          "url": null
+        }
+      ],
+      "diagnostic_components": [],
+      "note": "Doc Server working context only; no C0 role or maturity inferred."
+    }
+  ]
+}

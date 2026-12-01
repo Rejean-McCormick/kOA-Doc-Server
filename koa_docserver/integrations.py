@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import subprocess
+from .process_windows import quiet_process_kwargs
 import sys
 import threading
 import time
@@ -110,7 +111,7 @@ class DiagnosticsRunner:
     def _execute(self, ticket: str, script: Path) -> None:
         cmd = [sys.executable, str(script), "run", "validation-integrale", "--root", str(self.sources.root), "--jobs", "2"]
         try:
-            proc = subprocess.run(cmd, cwd=str(script.parent), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1800, shell=False)
+            proc = subprocess.run(cmd, **quiet_process_kwargs(), cwd=str(script.parent), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1800, shell=False)
             with self._lock:
                 self.jobs[ticket].update(status="FINISHED", return_code=proc.returncode, log_tail=(proc.stdout + "\n" + proc.stderr)[-9000:])
         except Exception as exc:
@@ -144,7 +145,7 @@ def _kompiler_env(root: Path) -> dict:
 
 
 def _native_kompiler(root: Path, args: list[str], timeout: int = 20) -> subprocess.CompletedProcess:
-    return subprocess.run([sys.executable, "-m", "kompiler", *args], cwd=str(root), env=_kompiler_env(root), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, shell=False)
+    return subprocess.run([sys.executable, "-m", "kompiler", *args], **quiet_process_kwargs(), cwd=str(root), env=_kompiler_env(root), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, shell=False)
 
 
 def kompiler_capabilities(sources: Sources) -> dict:
