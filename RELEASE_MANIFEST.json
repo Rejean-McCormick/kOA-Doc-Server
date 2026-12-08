@@ -1,6 +1,6 @@
 {
   "format": "koa.doc-server.release.v1",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "files": [
     {
       "path": "DOC_SERVER.pyw",
@@ -20,7 +20,7 @@
     {
       "path": "LIRE_EN_PREMIER.txt",
       "size": 834,
-      "sha256": "1b1a089009191932bbd054ee603990a9936324ee8a06cabcb67b993a36b3fa24"
+      "sha256": "c60c07170e0f25803be2f4c34690e332608cb9f68ecde0fb776ab4b74a5aaef0"
     },
     {
       "path": "MULTiSmartDump/Profil_Reprise_kOA/profil.json",
@@ -90,7 +90,7 @@
     {
       "path": "VERSION",
       "size": 6,
-      "sha256": "7d072b48526b023950e4c48db01e8c273554a6401119f5691e7589ba9bc65d9d"
+      "sha256": "b99b4c7cdf236f59bc9f65d963deaecae3b16a7dad87939cacb9057f7664daee"
     },
     {
       "path": "ai_corpus/manifest.json",
@@ -1379,8 +1379,8 @@
     },
     {
       "path": "docs/04-CONTRATS-API-ET-EXPORTS.md",
-      "size": 14721,
-      "sha256": "10eac8baf32670773dd391d07dba075fc97a9f50fd6e2e1f5a38e3fc57dcdff4"
+      "size": 15889,
+      "sha256": "b0ddfe1aa90a57707a8b0361f497f5b51b6cb1ce896dad2dae1c4026eb31a7b6"
     },
     {
       "path": "docs/05-DIAGNOSTICS-ET-PREUVES.md",
@@ -1429,13 +1429,13 @@
     },
     {
       "path": "docs/CHANGELOG.md",
-      "size": 7256,
-      "sha256": "2983ab5959e3375889d2e7f66a33f47c2e613f5e68762be87ddd7d181bfc475b"
+      "size": 7982,
+      "sha256": "6e51bfa356733882c1e2b33b67d8a8988a9f9fa9cd5cf5d8181edd059475f6d8"
     },
     {
       "path": "koa_docserver/__init__.py",
       "size": 76,
-      "sha256": "a1058d1788823f267f7a4494e483d4741411af24f2b1f2fd435ec8e229ab8528"
+      "sha256": "52dd8c20e8161a2edd1aec725e94dcee6923b9d84ffb6a69564ac6898b6ce787"
     },
     {
       "path": "koa_docserver/ai_docs.py",
@@ -1523,9 +1523,14 @@
       "sha256": "ee23764216b3d9e0e6f7ff5749775db137623f93754e3a43e4cd124adaae5407"
     },
     {
+      "path": "koa_docserver/unified_context.py",
+      "size": 13746,
+      "sha256": "b364ea761a06de92f02e661e2bd5241f5ed6d8da7a7e02a59b70b7e23bd95332"
+    },
+    {
       "path": "koa_docserver/unified_export.py",
-      "size": 28912,
-      "sha256": "706e1bfa0662089aae613d9b16cb6009899e67f052252c5f58f576cfd6b6ace3"
+      "size": 28174,
+      "sha256": "289099bd2755b0a3b1729ccf92baf9be425433d9b72a4959ac4f137b1c5e0f4a"
     },
     {
       "path": "koa_docserver/wiki_library.py",
@@ -1540,7 +1545,7 @@
     {
       "path": "run.py",
       "size": 1772,
-      "sha256": "e24ccb62e59577ab51e8261b4f1e0175c349d3eb81cfa5f658cd8bddc102dda8"
+      "sha256": "3dc11d1f957624d109d1a5f0bd4653c0f74be791fcaf89469183a1b91bcb4011"
     },
     {
       "path": "tests/test_ai_docs.py",
@@ -1638,6 +1643,11 @@
       "sha256": "f2abe4fe7b7c77396189c903df1d06c8bcb6cf4de84e11275bce3122010ec631"
     },
     {
+      "path": "tests/test_unified_context.py",
+      "size": 7400,
+      "sha256": "e8afc98f519550589efcfe1238c829ea7624444b68bd79f66f86419e135ef9db"
+    },
+    {
       "path": "tests/test_unified_export.py",
       "size": 10812,
       "sha256": "250cf114ecba6c14bac74f14c837b63109793d8be34bbdcc6abd82b28935ce27"
@@ -1655,7 +1665,7 @@
     {
       "path": "verify_release.py",
       "size": 1091,
-      "sha256": "8f45e75c0bcd177d22e8949d1c85b71431a45c90eefda28e12df2ec3a31a2819"
+      "sha256": "1650dbcfe1b539e70db3b90c7391eae786e221444240209f3b7f88047b426a8c"
     },
     {
       "path": "web/ai-docs-ui.js",
@@ -1675,7 +1685,7 @@
     {
       "path": "web/index.html",
       "size": 34820,
-      "sha256": "ec69277ff37c614cc596c2c7e0ed0ee099dce1d395aee08541c095139ca12d8e"
+      "sha256": "286cc658b7304c1a4dd84fc2ec49b5b61db6075dba25a2e1637817dc856cb38b"
     },
     {
       "path": "web/logo.svg",

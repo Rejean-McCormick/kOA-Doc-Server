@@ -1,4 +1,4 @@
-kOA Doc Server 1.4.1 — English UI and documentation
+kOA Doc Server 1.4.2 — English UI and documentation
 
 1. Run VERIFIER_DOC_SERVER.cmd to verify the SHA-256 release manifest and tests.
 2. Run LANCER_DOC_SERVER.cmd; the application runs locally on 127.0.0.1.

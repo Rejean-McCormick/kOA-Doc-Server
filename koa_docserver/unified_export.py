@@ -15,7 +15,7 @@ from contextlib import ExitStack
 from pathlib import Path, PurePosixPath
 from urllib.parse import quote
 from .content_classification import classify_row
-from .context_balance import build_context
+from .unified_context import build_profile_context
 
 FORMAT = 'koa.docserver.corpus.v2'
 CONFIRM = 'BUILD UNIFIED CORPUS'
@@ -363,20 +363,11 @@ def build(paths,profile,include_unknown,dest,expected_plan,progress=lambda **kw:
                                 if completed%100==0 or completed==len(chosen):progress(phase='COPY',current=r['path'][:200],done=completed,total=len(chosen))
                 if stat_key(p)!=src['stat']:raise ValueError('Input changed during composition')
             progress(phase='INDEX',current='Writing corpus navigation',done=completed,total=len(chosen))
-            # Reuse R1's fair context on small, documentary members only. All group
-            # coverage is also listed separately, including groups without excerpts.
-            entries=[{'id':g['group_id'],'full_name':g['repository'] or g['group_id']} for g in selection['coverage']]
-            docrows=[];seen=set()
-            for r in sorted(chosen,key=doc_priority):
-                if not doc_candidate(r):continue
-                k=(r['group_id'],r['output_sha256'])
-                if k in seen:continue
-                seen.add(k)
-                docrows.append({'repo_id':r['group_id'],'repository':r.get('repository') or r['group_id'],'source_relpath':r['source_relpath'],
-                                'archive_path':r['output_path'],'sha256':r['output_sha256'],'kind':'wiki' if r['kind']=='wiki' else 'document'})
-            context,records,context_coverage,truncated=build_context(out,docrows,entries,CONTEXT_BUDGET,EXCERPT_BUDGET)
+            # Profile-specific context from already verified selected bytes only.
+            context,ctx=build_profile_context(out,chosen,selection,CONTEXT_BUDGET,EXCERPT_BUDGET)
+            context_coverage=ctx['coverage'];truncated=ctx['truncated']
             out.writestr('AI_CONTEXT.md',context.encode('utf-8'))
-            ctx={'strategy':'R1 project-round-robin','records':records,'coverage':context_coverage,'truncated':truncated,'actual_chars':len(context)}
+            ctx['sha256']=sha(context.encode('utf-8'))
             out.writestr('CONTEXT_MANIFEST.json',raw_json(ctx))
             nav=save_jsonl(out,'index/FILES.jsonl',({k:v for k,v in r.items() if k!='selected'} for r in chosen))
             excl=save_jsonl(out,'EXCLUSIONS.jsonl',({'input_id':r['input_id'],'row_id':r['row_id'],'container':r['container'],'path':r['path'],
@@ -386,7 +377,7 @@ def build(paths,profile,include_unknown,dest,expected_plan,progress=lambda **kw:
             manifest={'format':FORMAT,'profile':profile,'status':'COMPLETE','source_status':selection['source_status'],'plan_sha256':expected_plan,
                       'sources':[dict(s,zip_sha256=source_hashes[s['id']]) for s in selection['sources']],
                       'selected_rows':len(chosen),'selected_bytes':selection['selected_bytes'],'profile_excluded_rows':len(rows)-len(chosen),
-                      'file_index':nav,'profile_exclusions':excl,'evidence':evidence,'context':{'truncated':truncated,'actual_chars':len(context)},
+                      'file_index':nav,'profile_exclusions':excl,'evidence':evidence,'context':{'truncated':truncated,'actual_chars':len(context),'strategy':ctx['strategy'],'sha256':ctx['sha256']},
                       'notes':['COMPLETE means composition completed, not source completeness. No physical deduplication.', 'Only indexed payloads are copied; native generated navigation is not fully reproduced. Original exports remain unchanged.']}
             out.writestr('MANIFEST.json',raw_json(manifest))
         digest=hashlib.sha256()

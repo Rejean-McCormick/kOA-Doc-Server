@@ -1,3 +1,9 @@
+## 1.4.2 — Contextual Intelligence
+
+- Generate profile-specific unified AI contexts from verified selected payloads, with per-group inventories, per-category sampling and explicit text, structural and metadata-only records.
+- Bound the complete context to 400,000 characters, read at most 64 KiB per sample and 16 MiB overall; deduplicate samples within a group only. Data previews describe small JSON/JSONL shapes and delimited first-line field counts without copying values. Large data stays indexed and is not parsed.
+- Preserve unified selection, original bytes, capture policy, C0, classification, paths, manifests and legacy context exporters. Add context SHA-256 and coverage detail; no dependency or Git operation.
+
 ## 1.4.1 — C0 supplemental identity without local root
 
 - Recognize the exact `Unknown` local-root sentinel in `additional-repositories.v1.json` without admitting code capture. Report `LOCAL_ROOT_UNKNOWN` in the existing missing list, retaining C0 identity and registry SHA-256. Other invalid rows still block the plan.
