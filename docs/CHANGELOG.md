@@ -1,3 +1,36 @@
+## 1.4.1 — C0 supplemental identity without local root
+
+- Recognize the exact `Unknown` local-root sentinel in `additional-repositories.v1.json` without admitting code capture. Report `LOCAL_ROOT_UNKNOWN` in the existing missing list, retaining C0 identity and registry SHA-256. Other invalid rows still block the plan.
+- No C0 modifications, fallback path discovery, or changes to existing export formats.
+
+## 1.4.0 — R4: Unified Corpus (optional, backward compatible)
+
+- New local composition panel in Exports, with five profiles, explicit input selection, preview, confirmation, asynchronous job and download.
+- Reuses R3 classified file indexes and the R1 context builder; preserves capture provenance, exact bytes, repeated ZIP member positions and original archives.
+- Source capture omissions and intentional profile omissions remain separate; no source scanning, physical deduplication, new dependency, Git operation or change to legacy exporters.
+
+
+## 1.3.9 — R3: advisory content classification
+
+- Enrich existing R2 index rows with advisory categories, rule identifiers and evidence basis.
+- Aggregate indexed occurrence counts and bytes by category and entity in FILE_INDEX.json.
+- Preserve native capture roles, source selection, original files, paths, hashes, duplicate positions, legacy APIs and manifests.
+- No source scan, content inspection, physical deduplication, profile changes or new dependency.
+
+## 1.3.8 — R2: additive file navigation
+
+- Add a common file index to documentary, Context, structured, local wiki and combined SmartDump exports.
+- Keep source files, selection, v1 contracts, archive layouts, native snapshots and inventories unchanged.
+- Exact nested member positions, SHA-256 provenance, duplicate metrics and separate index status.
+- No new dependency or source scans. SmartDump navigation metadata is compressed.
+
+## 1.3.7 — Conservative export refactor
+
+- Balanced documentary AI context from archived originals, exact character budget and per-project coverage.
+- Shared documentary filename/path privacy heuristic and distinct archive/aggregate status.
+- SmartDump explicit document history and coverage metadata; unchanged native snapshot engine and scope.
+- Existing APIs, formats and defaults preserved; stricter documentary confidentiality is intentional.
+
 ## 1.3.6 — Quiet Windows subprocesses and export progress
 
 - Hide console windows for DocServer-owned subprocess launches (including nested Git queries).

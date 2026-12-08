@@ -6,7 +6,7 @@ from pathlib import Path
 def main():
     root=Path(__file__).resolve().parent
     doc=json.loads((root/'RELEASE_MANIFEST.json').read_text(encoding='utf8'))
-    if doc.get('version')!='1.3.6' or doc.get('format')!='koa.doc-server.release.v1':
+    if doc.get('version')!='1.4.1' or doc.get('format')!='koa.doc-server.release.v1':
         print('[FAILED] Invalid release manifest');return 1
     for row in doc['files']:
         rel=Path(row['path'])

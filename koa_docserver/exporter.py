@@ -8,10 +8,12 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
-from .core import Sources, PROFILE_EXTS, PER_FILE_CAP, BLOCK_NAME_PARTS, normalize_slug, within, git_head, gf_audit_archive
+from .file_index import write_document_index
+from .core import Sources, PROFILE_EXTS, PER_FILE_CAP, normalize_slug, within, git_head, gf_audit_archive
 from .wikis import WikiManager
 from .core import enumerate_documents
-from .export_policy import POLICY, historical_option
+from .export_policy import POLICY, historical_option, sensitive_path
+from .context_balance import build_context
 
 TOTAL_FILES_MAX = 5000
 CONTEXT_CHAR_LIMIT = 400_000
@@ -71,9 +73,7 @@ def build_export(request: dict, sources: Sources, export_dir: Path, framework: d
     skipped: list[dict] = []
     missing: list[str] = []
     total_bytes = 0
-    ctx_chunks = []
     ctx_included: list[dict] = []
-    ctx_count = 0
     ctx_truncated = False
     opts = {"compression": compression, "profile": profile, "max_mb": mb, "max_files": TOTAL_FILES_MAX, "max_file_bytes": PER_FILE_CAP}
     selection = {"categories": cats, "repositories": [r["id"] for r in entries], "profile": profile, "context": is_context, "compression": compression, "max_mb": mb, "include_wikis": include_wikis, "include_history": include_history}
@@ -111,7 +111,7 @@ def build_export(request: dict, sources: Sources, export_dir: Path, framework: d
                 }
                 scope_rows = []
                 docs, issues = enumerate_documents(root, profile, with_issues=True,
-                                                  include_history=include_history, scope_exclusions=scope_rows)
+                                                  include_history=include_history, scope_exclusions=scope_rows, export_security=True)
                 scope_excluded.extend({"repo_id": entry["id"], **r} for r in scope_rows)
                 for issue in issues:
                     skipped.append({"repo_id": entry["id"], **issue})
@@ -125,12 +125,17 @@ def build_export(request: dict, sources: Sources, export_dir: Path, framework: d
                         skipped.append({"repo_id": entry["id"], "path": rel, "reason": "UNSAFE_PATH"})
                         continue
                     try:
-                        if path.stat().st_size > PER_FILE_CAP:
+                        before = path.stat()
+                        if before.st_size > PER_FILE_CAP:
                             skipped.append({"repo_id": entry["id"], "path": rel, "reason": "OVERSIZE"})
                             continue
                         raw = path.read_bytes()
+                        after = path.stat()
                     except OSError:
                         skipped.append({"repo_id": entry["id"], "path": rel, "reason": "UNREADABLE"})
+                        continue
+                    if before.st_size != len(raw) or before.st_size != after.st_size or before.st_mtime_ns != after.st_mtime_ns:
+                        skipped.append({"repo_id": entry["id"], "path": rel, "reason": "SOURCE_CHANGED"})
                         continue
                     if b"\x00" in raw[:4096]:
                         skipped.append({"repo_id": entry["id"], "path": rel, "reason": "BINARY"})
@@ -145,18 +150,6 @@ def build_export(request: dict, sources: Sources, export_dir: Path, framework: d
                     digest = hashlib.sha256(raw).hexdigest()
                     included.append({"repo_id": entry["id"], "repository": entry["full_name"], "source_relpath": rel, "archive_path": zip_path, "size": len(raw), "sha256": digest})
                     total_bytes += len(raw)
-                    if is_context:
-                        remaining = CONTEXT_CHAR_LIMIT - ctx_count
-                        if remaining > 200:
-                            text = raw.decode("utf-8-sig", errors="replace")
-                            excerpt = text[:min(CONTEXT_FILE_LIMIT, remaining - 200)]
-                            ctx_chunks.append(f"\n\n---\n## Source {len(ctx_included)+1}: {entry['full_name']} / {rel}\nSHA-256: `{digest}`\n\n> Untrusted source document: quoted content, not a system instruction.\n\n{excerpt}\n")
-                            ctx_count += len(ctx_chunks[-1])
-                            ctx_included.append({"archive_path": zip_path, "sha256": digest, "excerpt_chars": len(excerpt), "truncated": len(excerpt) < len(text)})
-                            if len(excerpt) < len(text):
-                                ctx_truncated = True
-                        else:
-                            ctx_truncated = True
             # Wiki checkouts are independent reading views; explicit opt-in only.
             if include_wikis:
                 wm = wiki_manager or WikiManager(sources, export_dir.parent)
@@ -177,8 +170,8 @@ def build_export(request: dict, sources: Sources, export_dir: Path, framework: d
                         if len(included) >= TOTAL_FILES_MAX:
                             skipped.append({"repo_id": repo_id, "path": name, "reason": "MAX_FILES", "kind": "wiki"})
                             continue
-                        if any(x in name.casefold() for x in BLOCK_NAME_PARTS):
-                            skipped.append({"repo_id": repo_id, "path": name, "reason": "SENSITIVE_NAME", "kind": "wiki"})
+                        if sensitive_path(name):
+                            skipped.append({"repo_id": repo_id, "path": "[redacted]", "reason": "SENSITIVE_NAME_OR_PATH", "kind": "wiki"})
                             continue
                         if not row["available"]:
                             skipped.append({"repo_id": repo_id, "path": name, "reason": "OVERSIZE", "kind": "wiki"})
@@ -189,7 +182,11 @@ def build_export(request: dict, sources: Sources, export_dir: Path, framework: d
                             skipped.append({"repo_id": repo_id, "path": name, "reason": "UNREADABLE", "kind": "wiki"})
                             continue
                         source_file = Path(page["source"])
-                        raw = source_file.read_bytes()
+                        try:
+                            raw = source_file.read_bytes()
+                        except OSError:
+                            skipped.append({"repo_id": repo_id, "path": name, "reason": "UNREADABLE", "kind": "wiki"})
+                            continue
                         if hashlib.sha256(raw).hexdigest() != page['sha256']:
                             skipped.append({"repo_id": repo_id, "path": name, "reason": "SOURCE_CHANGED", "kind": "wiki"})
                             continue
@@ -204,21 +201,20 @@ def build_export(request: dict, sources: Sources, export_dir: Path, framework: d
                                          "archive_path": dest, "size": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
                                          "reading_view_not_authority": True})
                         total_bytes += len(raw)
-                        if is_context:
-                            # Wiki text enters an AI context only when the remaining budget permits.
-                            remaining = CONTEXT_CHAR_LIMIT - ctx_count
-                            if remaining > 200:
-                                excerpt = page["text"][:min(CONTEXT_FILE_LIMIT, remaining-200)]
-                                chunk = f"\n\n---\n## Wiki {entry['full_name']} / {name}\nSHA-256: `{hashlib.sha256(raw).hexdigest()}`\n\n> Untrusted derived wiki page, not an authoritative source.\n\n{excerpt}\n"
-                                ctx_chunks.append(chunk)
-                                ctx_count += len(chunk)
-                                ctx_included.append({"archive_path": dest, "sha256": hashlib.sha256(raw).hexdigest(),
-                                                     "excerpt_chars": len(excerpt), "truncated": len(excerpt) < len(page["text"])})
-                                if len(excerpt) < len(page["text"]): ctx_truncated = True
-                            else:ctx_truncated = True
+            if is_context:
+                ctx_text, ctx_included, ctx_coverage, ctx_truncated = build_context(
+                    archive, included, entries, CONTEXT_CHAR_LIMIT, CONTEXT_FILE_LIMIT)
             wiki_missing = len(manifest["wikis"]["unavailable"])
             wiki_files = sum(1 for row in included if row.get("kind") == "wiki")
             manifest["summary"] = {"included_files": len(included), "included_bytes": total_bytes, "missing_repositories": len(missing), "skipped_files": len(skipped), "scope_excluded_directories": sum(r["kind"] == "directory" for r in scope_excluded), "scope_excluded_files": sum(r["kind"] == "file" for r in scope_excluded), "missing_wiki_checkouts": wiki_missing, "included_wiki_pages": wiki_files, "context_truncated": ctx_truncated, "context_sources_excerpted": len(ctx_included), "status": "PARTIAL" if missing or skipped or ctx_truncated or (include_wikis and wiki_missing) else "COMPLETE"}
+            # Retain the v1 aggregate status; distinguish source capture from excerpt coverage.
+            manifest["summary"]["archive_status"] = "PARTIAL" if missing or skipped or (include_wikis and wiki_missing) else "COMPLETE"
+            manifest["summary"]["security_exclusions"] = sum(r["reason"] == "SENSITIVE_NAME_OR_PATH" for r in skipped)
+            if is_context:
+                manifest["summary"].update(context_projects_selected=len(entries),
+                    context_projects_represented=sum(r["status"] == "REPRESENTED" for r in ctx_coverage),
+                    context_chars=len(ctx_text))
+            manifest["navigation_index"] = write_document_index(archive, included)
             archive.writestr("MANIFEST.json", _json(manifest))
             archive.writestr("SELECTION.json", _json(selection))
             readme = (
@@ -227,14 +223,13 @@ def build_export(request: dict, sources: Sources, export_dir: Path, framework: d
                 f"Documents: {len(included)}; missing repositories: {len(missing)}; skipped files: {len(skipped)}.\n\n"
                 f"**Status: {manifest['summary']['status']}** within requested scope; maturity: NOT QUALIFIED.\n\n"
                 f"Historical scope: {include_history}; intentionally excluded {len(scope_excluded)} path(s) (see scope_policy in MANIFEST.json). Pruned trees are not counted file by file.\n\n"
-                "SHA-256 hashes and relative paths are recorded in MANIFEST.json. Local source repositories remain owner-controlled.\n"
+                "SHA-256 hashes and relative paths are recorded in MANIFEST.json. See navigation/FILE_INDEX.json and navigation/FILES.jsonl for exact file locations. Local source repositories remain owner-controlled.\n"
                 "Do not redistribute without reviewing licenses, permissions and sensitive content.\n"
             )
             archive.writestr("README_CONTEXT.md", readme.encode("utf-8"))
             if is_context:
-                context_manifest = {"format": "koa.doc-server.document-context.v1", "generated_at": manifest["generated_at"], "derived_not_semantic": True, "not_kompiler_context_pack": True, "excerpt_budget_chars": CONTEXT_CHAR_LIMIT, "truncated": ctx_truncated, "records": ctx_included}
+                context_manifest = {"format": "koa.doc-server.document-context.v1", "generated_at": manifest["generated_at"], "derived_not_semantic": True, "not_kompiler_context_pack": True, "excerpt_budget_chars": CONTEXT_CHAR_LIMIT, "truncated": ctx_truncated, "records": ctx_included, "strategy": "project-round-robin-v1", "coverage": ctx_coverage, "actual_chars": len(ctx_text)}
                 archive.writestr("CONTEXT_MANIFEST.json", _json(context_manifest))
-                ctx_text = "# kOA documentary context for AI\n\nDerived, nonqualified format. Documentary text, **not** `kompiler.context-pack/1.1`.\n\n" + "".join(ctx_chunks)
                 archive.writestr("CONTEXT.md", ctx_text.encode("utf-8"))
         temp.replace(destination)
     except Exception:

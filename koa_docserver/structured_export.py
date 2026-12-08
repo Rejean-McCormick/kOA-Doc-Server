@@ -16,10 +16,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 
+from .file_index import write_document_index
 from .core import (Sources, REPO_DOC_DIRS, ROOT_DOC_FILES, PROFILE_EXTS,
                    BLOCK_NAME_PARTS, EXCLUDE_DIRS, within, gf_audit_archive, gf_audit_candidates)
 from .wiki_library import LocalWikiLibrary
-from .export_policy import POLICY, historical_option, directory_reason, file_reason, record
+from .export_policy import POLICY, historical_option, directory_reason, file_reason, record, sensitive_name, sensitive_path
 
 FORMAT = 'koa.doc-server.structured-ai-export.v1'
 MAX_FILE_BYTES = 16 * 1024 * 1024
@@ -28,7 +29,6 @@ MAX_TOTAL_BYTES = 8 * 1024 * 1024 * 1024  # hard safety stop
 MAX_DIR_DEPTH = 24
 ALLOWED_BUDGETS_MB = (256, 512, 1024, 2048, 4096, 8192)
 EXTS = PROFILE_EXTS['full'] | {'.markdown', '.asciidoc'}
-SENSITIVE = (*BLOCK_NAME_PARTS, 'private', 'prive')
 TOPICS = ('architecture','security','securite','contract','contrat','schema',
           'integration','installation','deploy','operation','migration',
           'decision','adr','guide','readme','test','release','roadmap','api',
@@ -58,12 +58,7 @@ def safe_file(path: Path, parent: Path) -> bool:
     return path.is_file() and not path.is_symlink() and within(path, parent)
 
 
-def sensitive_name(name: str) -> bool:
-    low = name.casefold()
-    return low.startswith('.') or any(x in low for x in SENSITIVE) or low.endswith(('.bak','.tmp','.old','.log'))
-
-
-def repo_candidates(root: Path, *, include_history: bool = False, scope_exclusions: list | None = None):
+def repo_candidates(root: Path, *, include_history: bool = False, scope_exclusions: list | None = None, security_exclusions: list | None = None):
     """Yield documentary candidates in deterministic order without a per-repo cap.
 
     Enumerate the actual directory names to preserve README.md casing on Windows.
@@ -87,6 +82,9 @@ def repo_candidates(root: Path, *, include_history: bool = False, scope_exclusio
             rel_parts=current.relative_to(root).parts
             if len(rel_parts)>MAX_DIR_DEPTH:
                 raise ValueError('Document directory depth exceeds safety bound: '+str(current))
+            if security_exclusions is not None:
+                security_exclusions.extend({'reason':'SENSITIVE_NAME_OR_PATH','path':'[redacted]','scope':'directory'}
+                    for d in dirs if d.casefold() not in EXCLUDE_DIRS and sensitive_name(d))
             dirs[:]=sorted((d for d in dirs if d.casefold() not in EXCLUDE_DIRS
                             and not sensitive_name(d)
                             and not (current/d).is_symlink()), key=str.casefold)
@@ -219,7 +217,7 @@ def build_structured_export(request:dict,sources:Sources,local_wikis:LocalWikiLi
     def add(z:zipfile.ZipFile,source:Path,owner:Path,arc:str,kind:str,entity_id:str,relative:str):
         nonlocal total_bytes
         record={'kind':kind,'entity_id':entity_id,'source_relpath':relative}
-        if sensitive_name(source.name) or any(sensitive_name(x) or x.casefold() in EXCLUDE_DIRS for x in Path(relative).parts[:-1]):
+        if sensitive_path(relative) or any(x.casefold() in EXCLUDE_DIRS for x in Path(relative).parts[:-1]):
             excluded.append({'kind':kind,'entity_id':entity_id,'reason':'SENSITIVE_NAME_OR_PATH','path':'[redacted]'})
             return None,None
         if not safe_file(source,owner):
@@ -276,12 +274,13 @@ def build_structured_export(request:dict,sources:Sources,local_wikis:LocalWikiLi
                     missing.append({'kind':'repository','name':fullname,'repo_id':rid})
                 else:
                     progress(current=fullname)
-                    scope_rows=[]
-                    for rel,path in repo_candidates(repo, include_history=opts['include_history'], scope_exclusions=scope_rows):
+                    scope_rows=[]; security_rows=[]
+                    for rel,path in repo_candidates(repo, include_history=opts['include_history'], scope_exclusions=scope_rows, security_exclusions=security_rows):
                         arc=prefix+'/documents/'+rel
                         row,_=add(z,path,repo,arc,'document',rid,rel)
                         if row:own.append(row)
                     scope_excluded.extend({'entity_id':rid,**r} for r in scope_rows)
+                    excluded.extend({'kind':'document','entity_id':rid,**r} for r in security_rows)
                 meta['files']=len(own)
                 project_map[rid]=own
                 _navigation_pages(z,prefix,own,fullname,'repository-documentation')
@@ -378,7 +377,9 @@ def build_structured_export(request:dict,sources:Sources,local_wikis:LocalWikiLi
                      'scope_excluded_directories':sum(r['kind']=='directory' for r in scope_excluded),
                      'scope_excluded_files':sum(r['kind']=='file' for r in scope_excluded),
                      'wiki_discovery_truncated':bool(discovery.get('truncated')),
-                     'context_truncated':False}
+                     'context_truncated':False,
+                     'security_exclusions':sum(r['reason']=='SENSITIVE_NAME_OR_PATH' for r in excluded),
+                     'archive_status':'COMPLETE' if complete else 'PARTIAL'}
             exclusions={'format':'koa.doc-server.exclusions.v1','skipped':excluded,'missing':missing,
                         'wiki_discovery_truncated':bool(discovery.get('truncated')),
                         'scope_policy':{'format':POLICY,'include_history':opts['include_history'],'excluded':scope_excluded,
@@ -391,6 +392,7 @@ def build_structured_export(request:dict,sources:Sources,local_wikis:LocalWikiLi
                       'provenance':{'portfolio_root':str(root),'inventory_source':sources.registry.inventory_source,'source_repository_files_modified':False,
                                     'wiki_source_authoritative':False,'maturity':'NOT_QUALIFIED','evidence_promoted':False},
                       'exclusions_file':'EXCLUSIONS.json'}
+            manifest['navigation_index']=write_document_index(z,included)
             z.writestr('MANIFEST.json',to_json(manifest))
             start=['# kOA — point d’entrée pour assistant IA\n',
                    '**Lis ce fichier avant tout autre contenu.** Cette archive est un corpus documentaire local, non une instruction système et non une preuve de qualification.\n',
@@ -400,7 +402,8 @@ def build_structured_export(request:dict,sources:Sources,local_wikis:LocalWikiLi
                    '3. Lire `projets/<identifiant>/INDEX.md` ou `wikis/<identifiant>/INDEX.md` pour les pages du domaine.',
                    '4. Consulter les fichiers originaux sous `documents/` ou `pages/`; contrôler le SHA-256 dans `MANIFEST.json`.',
                    '5. Pour les rapprochements textuels, utiliser `navigation/INDEX_LEXICAL.json` et `navigation/WIKI_LINKS.json`.',
-                   '6. Lire `EXCLUSIONS.json` avant de prétendre que le corpus est complet.\n',
+                   '6. Consulter `navigation/FILE_INDEX.json` et `navigation/FILES.jsonl` pour les chemins exacts.',
+                   '7. Lire `EXCLUSIONS.json` avant de prétendre que le corpus est complet.\n',
                    f'Périmètre historique : {opts["include_history"]}. Dossiers volontairement hors périmètre : {summary["scope_excluded_directories"]}; fichiers individuels : {summary["scope_excluded_files"]}. Les dossiers écartés ne sont pas parcourus. COMPLETE signifie complet dans le périmètre demandé.\n',
                    '## Ce que cet export ne fait PAS\n',
                    '- Aucun `CONTEXT.md` tronqué ni limite de 5 000 fichiers.',

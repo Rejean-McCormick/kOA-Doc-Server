@@ -19,11 +19,12 @@ from .wiki_library import LocalWikiLibrary
 from .structured_export import StructuredExportManager
 from .ai_docs import AIDocsLibrary
 from .smartdump_delivery import SmartDumpDelivery
+from .unified_export import UnifiedExports
 from .core import hidden_project
 from .integrations import DiagnosticsRunner, diagnostic_status, framework_status, kompiler_status, kompiler_capabilities, kompiler_run
 
 MAX_POST_BYTES = 110_000
-STATIC_FILES = {"/smartdump-delivery-ui.js": "smartdump-delivery-ui.js", "/": "index.html", "/index.html": "index.html", "/app.css": "app.css", "/app.js": "app.js", "/logo.svg": "logo.svg", "/surveyor-ui.js": "surveyor-ui.js", "/wiki-ui.js": "wiki-ui.js", "/ai-docs-ui.js": "ai-docs-ui.js", "/surveyor-batch-ui.js": "surveyor-batch-ui.js", "/surveyor-batch.css": "surveyor-batch.css", "/wiki-library-ui.js": "wiki-library-ui.js", "/wiki-library.css": "wiki-library.css", "/structured-export-ui.js": "structured-export-ui.js", "/structured-export.css": "structured-export.css"}
+STATIC_FILES = {"/unified-export-ui.js": "unified-export-ui.js", "/smartdump-delivery-ui.js": "smartdump-delivery-ui.js", "/": "index.html", "/index.html": "index.html", "/app.css": "app.css", "/app.js": "app.js", "/logo.svg": "logo.svg", "/surveyor-ui.js": "surveyor-ui.js", "/wiki-ui.js": "wiki-ui.js", "/ai-docs-ui.js": "ai-docs-ui.js", "/surveyor-batch-ui.js": "surveyor-batch-ui.js", "/surveyor-batch.css": "surveyor-batch.css", "/wiki-library-ui.js": "wiki-library-ui.js", "/wiki-library.css": "wiki-library.css", "/structured-export-ui.js": "structured-export-ui.js", "/structured-export.css": "structured-export.css"}
 GUIDES = {
     "smartdump_delivery": "docs/13-SMARTDUMP-DELIVERY.md",
     "overview": "README.md",
@@ -58,6 +59,7 @@ class Application:
         self.exports: dict[str, Path] = {}
         self.structured_exports = StructuredExportManager(self.sources, self.local_wikis, self.export_dir, self.exports)
         self.smartdump_delivery = SmartDumpDelivery(self.sources,self.local_wikis,self.export_dir,self.exports)
+        self.unified_exports = UnifiedExports(self.export_dir,self.exports,self.sources.root)
 
     def state(self) -> dict:
         catalog = self.sources.catalog.public()
@@ -81,7 +83,7 @@ class Application:
 
 def make_handler(app: Application):
     class Handler(BaseHTTPRequestHandler):
-        server_version = "kOA-DocServer/1.3"
+        server_version = f"kOA-DocServer/{__version__}"
         protocol_version = "HTTP/1.1"
 
         def log_message(self, fmt, *args):
@@ -143,6 +145,10 @@ def make_handler(app: Application):
                     file = PROJECT / "web" / STATIC_FILES[path]
                     kind = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml"}.get(file.suffix, "application/octet-stream")
                     return self._send_bytes(file.read_bytes(), kind + "; charset=utf-8")
+                if path == "/api/export/unified/sources":
+                    return self._json(app.unified_exports.catalog())
+                if path.startswith("/api/export/unified/jobs/"):
+                    return self._json(app.unified_exports.public(path.rsplit("/",1)[-1]))
                 if path == "/api/smartdump/profiles":
                     return self._json(app.smartdump_delivery.profiles())
                 if path.startswith("/api/smartdump/jobs/"):
@@ -250,6 +256,10 @@ def make_handler(app: Application):
                 if not isinstance(body, dict):
                     raise ValueError("Un objet JSON est requis")
                 path = urlparse(self.path).path
+                if path == "/api/export/unified/preview":
+                    return self._json(app.unified_exports.preview(body))
+                if path == "/api/export/unified/build":
+                    return self._json(app.unified_exports.start(body), status=202)
                 if path == "/api/smartdump/preview":
                     return self._json(app.smartdump_delivery.preview(body))
                 if path == "/api/smartdump/delivery":

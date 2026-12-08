@@ -65,3 +65,59 @@ Les deux API d'export acceptent `include_history` (booléen strict, défaut `fal
 `selection.include_history` fixe le périmètre; `scope_policy.format` vaut `koa.doc-server.document-scope.v1`. Les chemins volontairement écartés sont dans `MANIFEST.json.scope_policy.excluded` (ZIP classique) ou `EXCLUSIONS.json.scope_policy.excluded` (structuré). Les compteurs `summary.scope_excluded_directories` et `summary.scope_excluded_files` distinguent dossiers non parcourus et fichiers écartés individuellement; aucun décompte des descendants n'est prétendu. Ces exclusions intentionnelles ne rendent pas seules un export PARTIAL. Les vrais rejets, budgets et sources absentes gardent leur comportement. COMPLETE est relatif au périmètre choisi.
 
 La source locale GF Audit conserve sa liste fermée de rapports de premier niveau dans les campagnes datées, dans les deux modes. Le mode historique ne réintroduit ni ses détails bruts ni ses binaires. Les métadonnées `source_kind` et `inventory_source` de la réconciliation locale restent présentes.
+
+### 1.3.7 — Documentary context and coverage (compatible v1)
+
+`CONTEXT.md` is generated from archived originals, using project round-robin selection, prioritizing installed AI_CONTEXT, root README and architecture/index files. The 400,000-character limit includes all headers and separators; each excerpt is at most 16,000 characters. `CONTEXT_MANIFEST.json` retains its v1 format and adds `strategy`, `actual_chars`, `coverage` (one record per selected repository) and per-excerpt `repo_id`. A project with no eligible nonempty source is explicitly reported, not fabricated. `summary.archive_status` describes the capture independently of `summary.status` (the legacy aggregate status). `security_exclusions` counts redacted exclusion events, including pruned directories, not individual files inside them. Existing classic and structured limits, history policy, formats, names and endpoints remain unchanged.
+
+The same structured filename/path confidentiality heuristic now applies to classic documentary exports and wiki exports. Names of newly reported sensitive paths are redacted. Existing directory exclusions still apply; this is not a secret-content scanner and does not change SmartDump's code filter or browser access.
+
+### 1.3.8 — File navigation index (additive v1)
+
+Existing export names, payload files, manifests, APIs and context budgets remain compatible.
+All new exports include `navigation/FILE_INDEX.json` and `navigation/FILES.jsonl`.
+The existing `MANIFEST.json` or `DELIVERY_MANIFEST.json` adds `navigation_index`, with format
+`koa.doc-server.file-index.v1`, row count, independent status and SHA-256 of both index files.
+Original manifest `files` arrays and capture status are unchanged.
+
+Each JSONL row records `container` (null for outer ZIP), `path`, `source_relpath`, `kind`,
+`entity_id`, `repository`, `bytes`, `sha256`, `hash_basis`, `crc32`, `member_index` and
+`path_occurrences`. Use the exact `container` then `path`; for a non-null `member_index`,
+open `ZipFile.infolist()[member_index]` (zero-based, including directory entries). This
+preserves all occurrences even when ZIP paths are repeated. `capture_manifest` means a
+SHA-256 inherited from the document manifest; `captured_bytes` means recalculated from
+the nested member. Null hash is not proof of equality. No filesystem extraction is needed.
+
+The summary groups rows by known identity and role, counts exact-hash duplicate occurrences,
+and declares issues and warnings. `COMPLETE` here means index construction completed, not
+that source capture or semantic classification is complete. No omitted or redacted document
+is rediscovered. Generated navigation files are not counted as source payloads.
+
+
+### 1.3.9 — R3 content classification (additive to R2)
+
+Every `navigation/FILES.jsonl` row adds a `classification` object with `category`, `basis`, `rule` and `tags`. `kind` remains the original R2 capture role, not the inferred content category. `navigation/FILE_INDEX.json` adds a `classification` summary with format `koa.doc-server.content-classification.v1`, counts and bytes by category and entity, basis/rule frequencies and path tags. The existing file-index format and descriptor are unchanged; their SHA-256 values cover the enriched bytes automatically. Totals count indexed occurrences, not unique files or disk usage.
+
+Labels derive from capture role, exact filenames, path conventions and extensions. `basis` is `capture_role`, `path_hint`, `extension_hint` or `unknown`; this is not a semantic or content analysis. `UNKNOWN` is intentional. Historical and generated tags are only hints; they do not modify exclusion policy. In particular, generic JSON is not automatically semantic data, and metadata describing inventories is not live data. No file is added to or removed from an export because of its classification. R1 context budgets and R2 navigation limits are unchanged.
+
+
+### 1.4.0 — Unified Corpus (R4, opt-in)
+
+The existing exporters remain unchanged. R4 is a composition stage, not a new capture engine. It reads 1–8 explicitly selected existing DocServer ZIPs from the configured local export directory, with a COMPLETE R2 navigation index and R3 classification. Older ZIPs must be regenerated; a PARTIAL original capture is allowed and reported, but a PARTIAL index is refused. No automatic source discovery or new repository read. Source scopes are not expanded: a documentation-only capture cannot provide code, a code-only capture cannot provide uncaptured wikis, and inventories are not live data. The same captures can produce multiple profiles without another source scan.
+
+- `orientation`: at most three distinct eligible text documentary files (up to 2 MiB each) per indexed identity or unidentified source group, with balanced R1 excerpts. Groups without documents are reported.
+- `knowledge`: documentary/wiki capture roles plus document, AI documentation, wiki, schema and contract categories, including those in code snapshots.
+- `engineering`: source code, tests, fixtures, configuration, contracts, schemas, AI documentation and the per-group orientation selection.
+- `data`: semantic/structured data, datasets, schema/contract, inventory metadata/index and diagnostic reports.
+- `total`: all indexed payload occurrences, including UNKNOWN. Optional UNKNOWN inclusion for targeted profiles except Orientation. Classification is path/role heuristic, not content validation or secret filtering.
+
+Output format `koa.docserver.corpus.v2`:
+`START_HERE.md`, `AI_CONTEXT.md`, `CONTEXT_MANIFEST.json`, `MANIFEST.json`, `SELECTION.json`, `COVERAGE.json`, `EXCLUSIONS.jsonl`, `index/FILES.jsonl`, `payload/`, `collisions/` when needed, and `evidence/`. No native delivery ZIP wrappers are copied; an original indexed ZIP file may itself be a real payload and is preserved. The original generated navigation and native delivery layout are not reproduced in full. Use the legacy exports for archival fidelity. Per-file `output_path` and `output_sha256` identify exact copied bytes, alongside original container/path/ordinal and classification. Source manifests, index summaries and available capture exclusion metadata are preserved as evidence, not rewritten; they may include local paths. No physical deduplication. A collision or non-portable/long path may be mapped to a distinct output name; always use the index. Context is derived, not a Kompiler Context Pack, and capped at 400,000 characters with 16,000 per source using R1. Context groups with no chosen eligible document are explicit.
+
+New loopback API (existing POST CSRF/Origin checks apply):
+- GET `/api/export/unified/sources`: local candidate filenames, no arbitrary path input.
+- POST `/api/export/unified/preview`: `{sources:[names],profile,include_unknown:false}`; returns counts, source status, and `plan_sha256`.
+- POST `/api/export/unified/build`: same fields, `plan_sha256` from preview and `confirm:"BUILD UNIFIED CORPUS"`; returns 202 job ID. The plan is revalidated and selected payload SHA-256 checked during streaming copy; a changed source or invalid checksum aborts without publishing a corpus.
+- GET `/api/export/unified/jobs/{id}`: progress and, on completion, existing `/api/download/{ticket}` link.
+
+`manifest.status=COMPLETE` denotes successful composition only; `source_status` retains capture incompleteness. Profile exclusions are recorded separately by indexed row. Limits: 8 sources, 500,000 combined indexed rows, 8 GiB selected payload, 16 GiB per input ZIP, 512 MiB per input index, 64 KiB per index line, 512 MiB copied evidence (each metadata file <=256 MiB). Temporary nested ZIPs are streamed to the export workspace, not extracted by member name. Output is atomic on normal completion; a forced process stop may leave temporary files. No authenticity/signature claim or secret scanner. Review before sharing.

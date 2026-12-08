@@ -13,7 +13,7 @@
     } catch (e) { plan.textContent = e.message; }
   }
   $('sd-refresh').addEventListener('click', refresh);
-  for (const id of ['sd-profile','sd-mode','sd-docs','sd-wikis','sd-budget']) $(id).addEventListener('change', invalidate);
+  for (const id of ['sd-profile','sd-mode','sd-docs','sd-wikis','sd-history','sd-budget']) $(id).addEventListener('change', invalidate);
   $('sd-preview').addEventListener('click', async () => {
     invalidate(); if (!select.value) return;
     const selected = select.value; const btn = $('sd-preview'); btn.disabled = true;
@@ -59,6 +59,8 @@
       if (state.status === 'FAILED') { result.textContent = 'Delivery failed: '+state.error; return; }
       const r = state.result; result.textContent = `${state.status} — ${r.manifest.files.length} artifacts. `;
       const a=document.createElement('a'); a.href=r.download_url; a.download=r.filename; a.textContent='Download '+r.filename;
+      const coverage=r.manifest.document_coverage; if(coverage && r.manifest.document_options?.applied) { const line=document.createElement('p'); line.textContent=`Documentation: ${coverage.matched_catalog_ids.length} matched projects; ${coverage.unmatched_code_roots.length} unmatched code roots; ${r.manifest.document_summary?.wiki_pages_included ?? 0} wiki pages.`; result.append(line); }
+      const navigation=r.manifest.navigation_index; if(navigation) { const line=document.createElement('p'); line.textContent=`File navigation: ${fmt(navigation.rows)} entries — ${navigation.status}. See navigation/FILE_INDEX.json.`; result.append(line); }
       const hash=document.createElement('p'); hash.className='tiny-muted'; hash.textContent='SHA-256: '+r.sha256; result.append(a,hash);
     } catch(e) { result.textContent='Could not read job status: '+e.message; setTimeout(poll,3000); }
   }
@@ -68,7 +70,7 @@
     running = true; build.disabled = true; result.textContent='Starting…';
     renderProgress({phase:'PLAN',status:'RUNNING',progress:{stage:'Preparing'}});
     try {
-      const r=await postJson('/api/smartdump/delivery',{confirm:'BUILD SMARTDUMP DELIVERY',profile:preview.profile,fingerprints:preview.fingerprints,plan_sha256:preview.plan_sha256,mode:$('sd-mode').value,documents:$('sd-docs').value,include_wikis:$('sd-wikis').checked,max_mb:Number($('sd-budget').value)});
+      const r=await postJson('/api/smartdump/delivery',{confirm:'BUILD SMARTDUMP DELIVERY',profile:preview.profile,fingerprints:preview.fingerprints,plan_sha256:preview.plan_sha256,mode:$('sd-mode').value,documents:$('sd-docs').value,include_wikis:$('sd-wikis').checked,include_history:$('sd-history').checked,max_mb:Number($('sd-budget').value)});
       job=r.id; poll();
     } catch(e) { running=false; build.disabled=!preview; renderProgress({phase:'FAILED',status:'FAILED'}); result.textContent=e.message; }
   });

@@ -2,6 +2,7 @@
 from __future__ import annotations
 import hashlib, json, os, re, subprocess, sys, tempfile, threading, uuid, zipfile
 from pathlib import Path
+from .file_index import delivery_index
 from .process_windows import quiet_process_kwargs
 from .c0_scope import official_code_scope
 from .structured_export import build_structured_export, utc_now
@@ -95,6 +96,8 @@ class SmartDumpDelivery:
         if mode not in MODES or docs not in ('none','profile','all'): raise ValueError('Invalid delivery mode or document scope')
         wikis=body.get('include_wikis',False)
         if type(wikis) is not bool: raise ValueError('Invalid wiki option')
+        history=body.get('include_history',False)
+        if type(history) is not bool: raise ValueError('Invalid history option')
         budget=body.get('max_mb',2048)
         if type(budget) is not int or budget not in (256,512,1024,2048,4096,8192): raise ValueError('Invalid document budget')
         p=self._profile(body.get('profile'))
@@ -157,6 +160,7 @@ class SmartDumpDelivery:
                         files.append(('smartdump/'+name,f))
                     partial=bool(rc or plan['missing'] or report.get('errors') or any(a.get('scan_errors') or a.get('changed_during_export') or a.get('large_files_omitted') or a.get('metadata_skipped_limits') for a in artifacts))
                     doc_summary=None
+                    ids=[]
                     if docs!='none':
                         doc_progress={'stage':'Documentation','done':None,'total':None}
                         update(phase='DOCUMENTS',current='Building existing structured documentation export',progress=dict(doc_progress))
@@ -169,12 +173,15 @@ class SmartDumpDelivery:
                         if not ids:
                             partial=True; doc_summary={'status':'PARTIAL','reason':'No catalog projects matched profile roots'}
                         else:
-                            req={'confirm':'EXPORT TOTAL STRUCTURE','scope':'selected','repositories':ids,'include_wikis':wikis,'include_history':False,'max_mb':budget}
+                            req={'confirm':'EXPORT TOTAL STRUCTURE','scope':'selected','repositories':ids,'include_wikis':wikis,'include_history':history,'max_mb':budget}
                             res=build_structured_export(req,self.sources,self.local_wikis,work/'docs',document_progress, allowed_wiki_repo_roots={Path(r['root']).resolve() for r in plan['code']})
                             doc_summary=res['summary']; partial|=doc_summary['status']!='COMPLETE'
                             files.append(('documentation/'+res['filename'],Path(res['path'])))
                     update(phase='PACKAGING',current='Hashing and packaging artifacts',progress={'stage':'Packaging artifacts','done':0,'total':len(files)})
                     manifest={'format':'koa.doc-server.smartdump-delivery.v1','profile':p.name,'profile_sha256':hashes,'c0_authority':plan['authority'],'mode':mode,'document_scope':docs,'document_summary':doc_summary,'smartdump_exit':rc,'status':'PARTIAL' if partial else 'COMPLETE','files':[],'created_at':utc_now()}
+                    matched={self.sources.catalog.repo_by_id[rid]['full_name'].casefold() for rid in ids}
+                    manifest['document_options']={'include_wikis':wikis,'include_history':history,'max_mb':budget,'applied':docs!='none'}
+                    manifest['document_coverage']={'matched_catalog_ids':ids,'unmatched_code_roots':[r['id'] for r in plan['code'] if r['repository'].casefold() not in matched] if docs!='none' else []}
                     target=out/('kOA_SMARTDUMP_'+jid+'.zip'); tmp=out/('.'+jid+'.part')
                     with zipfile.ZipFile(tmp,'w',compression=zipfile.ZIP_STORED,allowZip64=True) as z:
                         for n,(arc,f) in enumerate(files,1):
@@ -183,8 +190,11 @@ class SmartDumpDelivery:
                             update(current='Packaging '+arc)
                             z.write(f,arc)
                             update(progress={'stage':'Packaging artifacts','done':n,'total':len(files)})
+                        update(phase='INDEX',current='Building file navigation index')
+                        catalog_ids={self.sources.catalog.repo_by_id[rid]['full_name'].casefold():rid for rid in self._doc_ids(plan)}
+                        manifest['navigation_index']=delivery_index(z,files,artifacts,plan,catalog_ids,update)
                         z.writestr('DELIVERY_MANIFEST.json',json.dumps(manifest,ensure_ascii=False,indent=2))
-                        z.writestr('START_HERE.md','# kOA — Reprise\n\nRead DELIVERY_MANIFEST.json first, then smartdump/REPRISE_MANIFEST.json. Open each nested ZIP and its index as needed. Documentation uses the existing DocServer structured export and its own exclusions. Inventories are metadata, not copies of live databases. Verify content before sharing.\n')
+                        z.writestr('START_HERE.md','# kOA — Reprise\n\nRead DELIVERY_MANIFEST.json first, then smartdump/REPRISE_MANIFEST.json. Use navigation/FILE_INDEX.json and navigation/FILES.jsonl to locate files across nested ZIPs. Open each nested ZIP and its index as needed. Documentation uses the existing DocServer structured export and its own exclusions. Inventories are metadata, not copies of live databases. Verify content before sharing.\n')
                     size=tmp.stat().st_size; checked=0; last_report=0
                     update(phase='VERIFY',current='SHA-256 of final archive',progress={'stage':'Archive verification (bytes)','done':0,'total':size})
                     def hash_progress(n):

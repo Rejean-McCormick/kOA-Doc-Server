@@ -28,3 +28,43 @@ The standard standalone document exports keep their existing scope. No clone/pul
 ## Background execution and progress (1.3.6)
 
 Windows subprocesses launched by DocServer and the embedded profile use CREATE_NO_WINDOW; pipes and exit statuses are retained. The normal CMD server launcher can remain open for server logs. External programs may launch their own windows independently. The export panel displays measured progress per phase, not an estimated global percent. A root is counted when processed, even if excluded or failed; final COMPLETE/PARTIAL/FAILED remains authoritative. Scans with unknown totals use an indeterminate bar.
+
+## 1.3.7 — Explicit document scope
+
+The existing `include_wikis` opt-in is unchanged, and `include_history` (boolean, default false) is now available in delivery UI/API. Both apply only to the embedded structured documentation, never to the native snapshot engine. `DELIVERY_MANIFEST.json` records `document_options` (including whether documentation was requested) and `document_coverage` (matched catalog IDs and unmatched code-root IDs). Unmatched roots are informational because the documented scope is exact C0/catalog matches; no fallback crawl or scope expansion occurs. All existing modes, nested artifacts, profile verification, progress and C0 authority remain unchanged.
+
+## 1.3.8 — Cross-artifact navigation (R2)
+
+The existing delivery stays unchanged except for additive navigation files and metadata.
+The new index reads staged ZIP members, not source roots. Exact C0 root matches map to
+verified catalog identities when possible; otherwise use the C0 ID. Inventory metadata and
+inventory index artifacts are distinct; an inventory index is not a copy of live data.
+Unmatched snapshots (including reports without an identity in the plan) are explicitly
+`unclassified_snapshot`. No semantic role is inferred from extension.
+
+Nested hashes are streamed with an 8 GiB decompressed-read budget and 500,000 member
+limit. Beyond these limits the navigation index is PARTIAL, with reasons, while native
+artifacts and delivery status remain unchanged. Unreadable members, unsafe paths and
+ambiguous artifact names are reported; no extraction or changes to captured files.
+The native last `SMARTDUMP_INDEX.txt` is treated as generated metadata; earlier same-name
+members are preserved as payload with distinct positions. Native snapshot layout and
+existing profile engine are not modified.
+
+The index adds an independent INDEX progress phase; its two files are compressed even
+when the outer delivery uses ZIP_STORED for its original artifacts. Hash duplicates are
+reported, not removed. No new Git calls or remote services are introduced.
+
+
+## 1.3.9 — R3 content categories
+
+The combined delivery retains native artifacts unchanged. Classification enriches the existing file-index entries, including nested ZIP member positions. Native generated index occurrences are classified from R2 capture roles; earlier same-name payloads are not assumed to be generated. Native report container names are path hints, not verified semantic diagnoses. Inventory roles take precedence over file extensions. No change to C0 authority, profiles, SmartDump code filters, Git provenance behavior, or legacy manifest file arrays. Classification is advisory and does not change capture status or selection. All totals are occurrences, including overlap with the embedded documentary corpus.
+
+
+## 1.4.0 — Optional Unified Corpus composition
+
+Native SmartDump mode, profiles, C0 authority, scope, legacy ZIPs and API are unchanged. Once a delivery is complete and indexed by R3, choose it in the Unified Corpus panel. The R4 engine reads the delivered ZIP and staged nested members, never rescans C0 roots or calls the native profile. Add a separate structured documentary or wiki capture when the delivery does not contain the desired wikis. Do not assume Total can restore content omitted by the original capture. Selected members are streamed and verified against captured SHA-256; duplicate member names are located by ordinal. An inventory index remains metadata; it does not yield raw database contents. The new corpus does not replace a native SmartDump for restoration.
+
+
+## 1.4.1 — Supplemental identities with unknown local roots
+
+A supplemental C0 identity (`additional-repositories.v1.json`) with a valid repository name and the exact string `local_root: "Unknown"` is recorded in the existing `plan.missing` list with `reason: "LOCAL_ROOT_UNKNOWN"`, `declared_local_root: "Unknown"` and `paths: []`. It has no code root and is never discovered by scanning, inferred by name, or added to the matched SmartDump documentation scope. All duplicate identity and path checks remain in force; other malformed paths and unknown roots in the primary or companion registry remain errors. Documentary lifecycle exclusions still apply. Registry bytes and their hashes are preserved; the existing PARTIAL capture status reports unavailable roots. Standalone documentary exports retain their independent policy. A composition may finish COMPLETE while the original capture remains PARTIAL.

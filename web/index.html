@@ -20,6 +20,7 @@
 <script defer="" src="/structured-export-ui.js"></script>
 <script defer="" src="/ai-docs-ui.js"></script>
 <script defer="" src="/smartdump-delivery-ui.js"></script>
+<script defer="" src="/unified-export-ui.js"></script>
 </head>
 <body>
 <div class="app-shell">
@@ -47,7 +48,7 @@
 <div class="main-column">
 <header class="topbar">
 <div class="crumb"><span class="crumb-root">kOA / Ecosystem</span><span class="crumb-chevron">›</span><span id="crumb-current">Explorer</span></div>
-<div class="top-actions"><span class="connection-dot"></span><span>Local server</span><span class="header-separator"></span><span class="version-label">DOC SERVER <b>1.3.6</b></span><button aria-label="Documentation" class="top-help" data-tab="guide" title="Open documentation">?</button></div>
+<div class="top-actions"><span class="connection-dot"></span><span>Local server</span><span class="header-separator"></span><span class="version-label">DOC SERVER <b>1.4.1</b></span><button aria-label="Documentation" class="top-help" data-tab="guide" title="Open documentation">?</button></div>
 </header>
 <main class="workarea">
 <div class="page-heading"><div><div class="eyebrow" id="page-eyebrow">ECOSYSTEM LIBRARY</div><h1 id="page-title">Your documentation, organized.</h1><p id="page-subtitle">Select repositories and prepare focused, traceable documentation for AI workflows.</p></div><div class="heading-emblem"><img alt="" src="/logo.svg"/></div></div>
@@ -71,6 +72,22 @@
 <section class="page-section hidden" id="page-exports">
 <div class="section-head"><div><div class="section-kicker">03 / EXPORTS</div><h2>Build an export</h2><p>Original files, SHA-256 checksums and a report of excluded items.</p></div></div>
 <div class="export-layout"><div class="panel padded"><div class="form-section-title">Export type</div><div class="choice-grid"><label class="choice-card selected"><input checked="" name="export-type" type="radio" value="docs"/><strong>Documentation archive</strong><span>ZIP with full documents and manifests</span></label><label class="choice-card"><input name="export-type" type="radio" value="context"/><strong>Document-based AI context</strong><span>ZIP + size-limited CONTEXT.md for LLMs</span></label></div><div class="export-fields"><label><span>Document profile</span><select id="export-profile"><option value="essential">Essential — Markdown</option><option selected="" value="technical">Technical — docs, contracts, schemas</option><option value="full">Extended — documentation XML and HTML</option></select></label><label><span>ZIP compression</span><select id="export-compression"><option selected="" value="fast">Fast (level 1)</option><option value="store">No compression</option></select></label><label><span>Total budget</span><select id="export-budget"><option value="20">20 MiB</option><option selected="" value="50">50 MiB</option><option value="100">100 MiB</option><option value="200">200 MiB</option></select></label></div><label class="wiki-export-opt"><input id="export-wikis" type="checkbox"/> <span>Also include pages from detected local wikis</span></label><label class="wiki-export-opt"><input id="export-history" type="checkbox"/> <span>Include historical generated publications and admissible diagnostic details</span></label><div class="export-note"><span class="note-icon">ⓘ</span> Confidential files, backups, private diagnostics and external links are excluded. Partial exports are clearly flagged.</div><button class="btn btn-primary btn-wide" id="btn-export">Build ZIP <span>→</span></button><div class="result-panel hidden" id="export-result" role="status"></div></div><div class="panel export-right"><div class="form-section-title">Selection summary</div><div class="export-hero-num" id="export-repo-count">0</div><div class="tiny-muted">unique repositories</div><div class="divider"></div><div class="selected-repos-list" id="selected-repos-preview"></div><div class="divider"></div><div class="subtle-note"><strong>Two distinct formats</strong><p>Doc Server document context does not replace a Kompiler semantic Context Pack.</p></div></div></div>
+<div class="panel padded structured-export-panel" id="unified-export-panel">
+<div class="section-kicker">UNIFIED CORPUS · OPTIONNEL · R4</div>
+<h3>Composer un corpus IA unifié</h3>
+<p>Réutilise les archives DocServer déjà présentes dans le dossier d’exports local, avec un index R3 complet. Aucun nouveau scan des dépôts. Pour du code, choisir une livraison SmartDump ; pour les wikis, ajouter un export documentaire structuré ou Wikis only.</p>
+<div class="structured-export-controls">
+<label>Profil <select id="unified-profile"><option value="orientation">Orientation — aperçu par projet</option><option value="knowledge">Knowledge — documentation et wikis</option><option value="engineering" selected>Engineering — code, tests et contrats</option><option value="data">Data — données et inventaires</option><option value="total">Total — tous les fichiers indexés</option></select></label>
+<label><input id="unified-unknown" type="checkbox"/> Inclure les fichiers UNKNOWN (profils ciblés)</label>
+<button class="btn btn-light" id="unified-refresh" type="button">Lister les captures locales</button>
+</div>
+<div id="unified-sources" class="selected-repos-list"></div>
+<p class="tiny-muted">Les captures anciennes sans index classifié doivent être régénérées. Les profils filtrent des catégories indicatives, pas des secrets. Les métadonnées de provenance peuvent contenir des chemins locaux. Aucun envoi externe.</p>
+<button class="btn btn-light" id="unified-preview" type="button">Prévisualiser la sélection</button>
+<button class="btn btn-primary" id="unified-build" type="button" disabled>Construire le corpus ZIP</button>
+<pre class="integration-result" id="unified-plan">Prévisualisation requise.</pre>
+<div class="result-panel" id="unified-result" role="status">Cliquer sur Lister les captures locales.</div>
+</div>
 <div class="panel padded structured-export-panel" id="structured-export-panel">
 <div class="section-kicker">EXPORT TOTAL POUR L’IA · FICHIERS INTEGRAUX</div>
 <h3>Export total structuré pour IA</h3>
@@ -95,6 +112,7 @@
 <label>SmartDump contents <select id="sd-mode"><option value="tout">Code + data inventories + reports</option><option value="code">Code snapshots</option><option value="donnees">Data inventories + reports</option></select></label>
 <label>Structured documentation <select id="sd-docs"><option value="profile">Declared C0 projects only</option><option value="none">No additional documentation archive</option></select></label>
 <label><input id="sd-wikis" type="checkbox"/> Also include local wikis linked to declared C0 projects</label>
+<label><input id="sd-history" type="checkbox"/> Include historical documentation (not a change to SmartDump code scope)</label>
 <label>Document budget <select id="sd-budget"><option value="256">256 MiB</option><option value="512">512 MiB</option><option value="1024">1 GiB</option><option value="2048" selected>2 GiB</option><option value="4096">4 GiB</option><option value="8192">8 GiB</option></select></label>
 </div>
 <p class="tiny-muted">SmartDump and Doc Server use their own exclusion policies. Data inventories are not database copies. Review the archive before sharing. No external upload.</p>
@@ -222,7 +240,7 @@
 <div class="guide-layout"><div class="panel guide-toc"><button class="guide-link active" data-guide="overview">Overview</button><button class="guide-link" data-guide="architecture">Architecture</button><button class="guide-link" data-guide="framework">Standard Framework v11</button><button class="guide-link" data-guide="portal">Portal &amp; Context Packs</button><button class="guide-link" data-guide="api">API and exports</button><button class="guide-link" data-guide="diagnostics">Diagnostics &amp; evidence</button><button class="guide-link" data-guide="operations">Operations and security</button><button class="guide-link" data-guide="validation">Validation</button><button class="guide-link" data-guide="inventory">SmartDump / inventory</button><button class="guide-link" data-guide="surveyor">RepoSurveyor</button><button class="guide-link" data-guide="wikis">Wikis and mirrors</button><button class="guide-link" data-guide="ai_docs">Cumulative AI documentation</button><button class="guide-link" data-guide="smartdump_delivery">SmartDump delivery</button></div><div class="panel guide-reader"><pre id="guide-text">Loading the manual…</pre></div></div>
 </section>
 </main>
-<footer><span>kOA Doc Server · Local-first · V1.3.6</span><span>Source documents and evidence remain under their owners’ authority.</span></footer>
+<footer><span>kOA Doc Server · Local-first · V1.4.1</span><span>Source documents and evidence remain under their owners’ authority.</span></footer>
 </div>
 </div>
 <div aria-live="polite" class="toast" id="toast" role="status"></div>

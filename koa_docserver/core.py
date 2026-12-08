@@ -7,7 +7,7 @@ import re
 import time
 from pathlib import Path, PureWindowsPath
 from typing import Any
-from .export_policy import directory_reason, file_reason, record
+from .export_policy import directory_reason, file_reason, record, BLOCK_NAME_PARTS, sensitive_path
 
 PROJECT = Path(__file__).resolve().parent.parent
 DATA = PROJECT / "data"
@@ -23,7 +23,6 @@ EXCLUDE_DIRS = {
 }
 REPO_DOC_DIRS = ("docs", "documentation", "wiki", "spec", "contracts", "schemas", "guides")
 ROOT_DOC_FILES = {"readme.md", "readme.rst", "readme.txt", "changelog.md", "contributing.md", "security.md", "agents.md", "license.md", "documentation.md", "architecture.md", "docs-manifest.json"}
-BLOCK_NAME_PARTS = ("secret", "credential", "private_key", "api-key", "apikey", "token", "password", "passwd", "id_rsa", "id_ed25519", ".env", "keyfile", "snapshot", "dump", "backup", "sauvegarde", "session", "cookie")
 PROFILE_EXTS = {
     "essential": {".md", ".mdx", ".rst", ".txt", ".adoc"},
     "technical": {".md", ".mdx", ".rst", ".txt", ".adoc", ".json", ".yaml", ".yml", ".toml", ".xsd"},
@@ -385,7 +384,7 @@ def _allowed_document(path: Path, repo_root: Path, profile: str) -> bool:
     return True
 
 
-def enumerate_documents(repo_root: Path, profile: str = "technical", max_docs: int = DOC_PER_REPO_CAP, with_issues: bool = False, *, include_history: bool = False, scope_exclusions: list | None = None):
+def enumerate_documents(repo_root: Path, profile: str = "technical", max_docs: int = DOC_PER_REPO_CAP, with_issues: bool = False, *, include_history: bool = False, scope_exclusions: list | None = None, export_security: bool = False):
     """Only root metadata and known documentary trees; do not traverse the whole repo.
 
     ``with_issues`` returns (admitted, omissions) so an export cannot silently
@@ -406,7 +405,12 @@ def enumerate_documents(repo_root: Path, profile: str = "technical", max_docs: i
             rel = path.relative_to(root)
             if (len(rel.parts) == 1 and path.name.casefold() not in ROOT_DOC_FILES) or any(part.casefold() in EXCLUDE_DIRS or part.startswith(".") for part in rel.parts[:-1]):
                 return
-            if not _allowed_name(path) or path.suffix.casefold() not in PROFILE_EXTS[profile]:
+            if path.suffix.casefold() not in PROFILE_EXTS[profile]:
+                return
+            if export_security and sensitive_path(rel.as_posix()):
+                omitted.append({"path": "[redacted]", "reason": "SENSITIVE_NAME_OR_PATH"})
+                return
+            if not _allowed_name(path):
                 return
             key = rel.as_posix()
             reason = file_reason(key) if not include_history else None
@@ -442,6 +446,11 @@ def enumerate_documents(repo_root: Path, profile: str = "technical", max_docs: i
             continue
         for current, dirs, files in os.walk(folder, followlinks=False):
             dirs[:] = [d for d in dirs if d.casefold() not in EXCLUDE_DIRS and not d.startswith(".") and not (Path(current) / d).is_symlink()]
+            if export_security:
+                for d in dirs[:]:
+                    if sensitive_path(d):
+                        dirs.remove(d)
+                        omitted.append({"path": "[redacted]", "reason": "SENSITIVE_NAME_OR_PATH", "kind": "directory"})
             if not include_history:
                 for d in dirs[:]:
                     rel = (Path(current) / d).relative_to(root).as_posix()

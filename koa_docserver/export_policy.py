@@ -33,3 +33,15 @@ def file_reason(relative: str) -> str | None:
 
 def record(relative: str, reason: str, kind: str) -> dict:
     return {"path": relative, "reason": reason, "kind": kind}
+
+
+BLOCK_NAME_PARTS = ("secret", "credential", "private_key", "api-key", "apikey", "token", "password", "passwd", "id_rsa", "id_ed25519", ".env", "keyfile", "snapshot", "dump", "backup", "sauvegarde", "session", "cookie")
+# This is the existing stricter structured documentary export policy.
+# Not a secret-content detector; code snapshots retain SmartDump policy.
+def sensitive_name(name: str) -> bool:
+    low = name.casefold()
+    return low.startswith('.') or any(x in low for x in (*BLOCK_NAME_PARTS, 'private', 'prive')) or low.endswith(('.bak', '.tmp', '.old', '.log'))
+
+
+def sensitive_path(relative: str) -> bool:
+    return any(sensitive_name(part) for part in PurePosixPath(relative).parts)

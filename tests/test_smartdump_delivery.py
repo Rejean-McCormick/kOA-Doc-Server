@@ -35,6 +35,28 @@ class DeliveryTests(unittest.TestCase):
         with zipfile.ZipFile(p) as z:
             m=json.loads(z.read('DELIVERY_MANIFEST.json'));self.assertEqual(m['document_summary']['status'],'COMPLETE');self.assertIn('smartdump/code.zip',z.namelist())
             for f in m['files']:self.assertEqual(hashlib.sha256(z.read(f['path'])).hexdigest(),f['sha256'])
+            nav=m['navigation_index'];self.assertEqual(nav['status'],'COMPLETE')
+            for f in nav['files']:self.assertEqual(hashlib.sha256(z.read(f['path'])).hexdigest(),f['sha256'])
+            rows=[json.loads(line) for line in z.read('navigation/FILES.jsonl').splitlines()]
+            self.assertTrue(any(r['container']=='smartdump/code.zip' and r['path']=='app.py' for r in rows))
+    def test_document_options_and_history(self):
+        history=self.repo/'docs'/'publications'/'releases'/'20261208';history.mkdir(parents=True)
+        (history/'guide.md').write_text('historical document')
+        for include in (False,True):
+            j=self.run_job(self.body(include_history=include,include_wikis=True))
+            self.assertEqual(j['status'],'COMPLETE',j)
+            with zipfile.ZipFile(self.exports[j['id']]) as z:
+                m=json.loads(z.read('DELIVERY_MANIFEST.json'))
+                self.assertEqual(m['document_options']['include_history'],include)
+                self.assertTrue(m['document_options']['include_wikis'])
+                self.assertEqual(len(m['document_coverage']['matched_catalog_ids']),1)
+                self.assertEqual(m['document_coverage']['unmatched_code_roots'],[])
+                import io
+                name=next(n for n in z.namelist() if n.startswith('documentation/'))
+                with zipfile.ZipFile(io.BytesIO(z.read(name))) as doc:
+                    rows=json.loads(doc.read('MANIFEST.json'))['files']
+                    self.assertEqual(any(r['source_relpath'].endswith('20261208/guide.md') for r in rows),include)
+        with self.assertRaises(ValueError): self.manager.start(self.body(include_history='false'))
     def test_partial(self):
         self.plan['missing']=[{'id':'missing','paths':['missing']}];self.write_plan();j=self.run_job(self.body(documents='none'));self.assertEqual(j['status'],'PARTIAL',j)
     def test_reject_changed_config_and_untrusted_profile(self):

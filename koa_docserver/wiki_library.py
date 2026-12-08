@@ -17,7 +17,9 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .core import BLOCK_NAME_PARTS, Sources, within
+from .file_index import write_document_index
+from .core import Sources, within
+from .export_policy import sensitive_path
 
 MAX_DIRS = 16000
 MAX_DEPTH = 6
@@ -31,7 +33,6 @@ EXCLUDE = frozenset({
     'snapshots','_diagnostics','.tox','.pytest_cache','private','secrets',
     'site-packages','.mypy_cache','.idea','.vscode'
 })
-SENSITIVE = (*BLOCK_NAME_PARTS,'private','prive')
 # Verified against user-supplied SmartDump snapshot indexes (2026-11-23).
 # A path alias is accepted only if the actual directory exists alongside the wiki.
 ALIASES = {
@@ -231,7 +232,7 @@ class LocalWikiLibrary:
                         name=info['name']
                         reason=None
                         if len(manifest['files'])>=MAX_FILES:reason='MAX_FILES'
-                        elif any(x in name.casefold() for x in SENSITIVE):reason='SENSITIVE_NAME'
+                        elif sensitive_path(name):reason='SENSITIVE_NAME'
                         elif not info['available']:reason='OVERSIZE'
                         else:
                             src=root/name
@@ -244,7 +245,7 @@ class LocalWikiLibrary:
                                     elif b'\x00' in raw[:4096]:reason='BINARY'
                                     elif total+len(raw)>max_mb*1024*1024:reason='BUDGET'
                         if reason:
-                            manifest['skipped'].append({'wiki_id':wid,'name':name,'reason':reason})
+                            manifest['skipped'].append({'wiki_id':wid,'name':'[redacted]' if reason=='SENSITIVE_NAME' else name,'reason':reason})
                             continue
                         rel=f'WIKIS/{wid}/{name}'
                         z.writestr(rel,raw)
@@ -256,11 +257,12 @@ class LocalWikiLibrary:
                 summary.update(included_pages=len(manifest['files']),included_bytes=total,
                                skipped_pages=len(manifest['skipped']),
                                status='PARTIAL' if manifest['skipped'] or catalog['truncated'] else 'COMPLETE')
+                manifest['navigation_index']=write_document_index(z,manifest['files'])
                 z.writestr('MANIFEST.json',(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode())
                 z.writestr('README.md',('# kOA Doc Server - local wiki pages only\n\n'
                                        'This export contains wiki Markdown only, plus metadata.\n'
                                        'KinCity references remain separate from original owner wikis.\n'
-                                       'Check MANIFEST.json for exclusions and SHA-256 integrity.\n').encode())
+                                       'Check MANIFEST.json for exclusions and SHA-256 integrity. See navigation/FILES.jsonl for exact paths.\n').encode())
             temp.replace(dest)
         except BaseException:
             temp.unlink(missing_ok=True)

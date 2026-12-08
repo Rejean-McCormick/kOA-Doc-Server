@@ -1,6 +1,6 @@
 """Live C0 owner declarations are the sole authority for SmartDump code roots."""
 from __future__ import annotations
-import hashlib, json, os, stat
+import hashlib, json, os, re, stat
 from pathlib import Path, PureWindowsPath
 from .core import _valid_inventory_row, windows_rebase, within, normalize_slug, load_documentary_policy, INACTIVE_DOCUMENTARY_STATUSES
 
@@ -17,6 +17,15 @@ def _safe_root(p, root):
     if not p.is_dir() or not within(p,root): return False
     return not any(_linklike(x) for x in (p,*p.parents) if x != root and root in x.parents)
 
+def _identity_without_root(row, filename):
+    """Recognize explicit supplemental identity declarations, never code roots."""
+    return (filename == 'additional-repositories.v1.json'
+            and isinstance(row, dict)
+            and row.get('local_root') == 'Unknown'
+            and isinstance(row.get('github_repo'), str)
+            and re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', row['github_repo']) is not None)
+
+
 def official_code_scope(portfolio):
     root=Path(portfolio).resolve(strict=True)
     base=root/C0
@@ -31,7 +40,7 @@ def official_code_scope(portfolio):
         if fmt:
             if not isinstance(obj,dict) or obj.get('format')!=fmt: raise ValueError('Invalid C0 registry: '+filename)
             obj=obj.get('repositories')
-        if not isinstance(obj,list) or (not fmt and not obj) or len(obj)>500 or not all(_valid_inventory_row(r) for r in obj):
+        if not isinstance(obj,list) or (not fmt and not obj) or len(obj)>500 or not all(_valid_inventory_row(r) or _identity_without_root(r, filename) for r in obj):
             raise ValueError('Invalid C0 registry rows: '+filename)
         hashes[filename]=hashlib.sha256(raw).hexdigest()
         for row in obj:
@@ -39,6 +48,15 @@ def official_code_scope(portfolio):
             if k in seen: raise ValueError('Duplicate C0 repository identity: '+name)
             seen.add(k)
             if policy.get(k,{}).get('status') in INACTIVE_DOCUMENTARY_STATUSES: continue
+            id=normalize_slug(name.split('/')[-1])
+            if id.casefold() in ids: id=normalize_slug(name.replace('/','-'))
+            if id.casefold() in ids: raise ValueError('Duplicate C0 artifact ID: '+name)
+            ids.add(id.casefold())
+            item={'id':id,'repository':name,'register':filename}
+            if _identity_without_root(row, filename):
+                missing.append({**item, 'paths': [], 'reason': 'LOCAL_ROOT_UNKNOWN',
+                                'declared_local_root': 'Unknown'})
+                continue
             parts=PureWindowsPath(row['local_root']).relative_to(PureWindowsPath('C:/mycode')).parts
             if any(x.casefold() in {'_references','.git'} for x in parts):
                 raise ValueError('External or Git metadata path in C0 registry: '+name)
@@ -46,11 +64,6 @@ def official_code_scope(portfolio):
             pk=str(p).casefold()
             if pk in paths: raise ValueError('Duplicate C0 checkout path: '+str(p))
             paths.add(pk)
-            id=normalize_slug(name.split('/')[-1])
-            if id.casefold() in ids: id=normalize_slug(name.replace('/','-'))
-            if id.casefold() in ids: raise ValueError('Duplicate C0 artifact ID: '+name)
-            ids.add(id.casefold())
-            item={'id':id,'repository':name,'register':filename}
             if _safe_root(p,root): found.append({**item,'root':str(p.resolve())})
             else: missing.append({**item,'paths':[str(p)]})
     return {'authority':{'root':str(base),'sha256':hashes},'code':found,'missing':missing}
