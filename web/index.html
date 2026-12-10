@@ -48,7 +48,7 @@
 <div class="main-column">
 <header class="topbar">
 <div class="crumb"><span class="crumb-root">kOA / Ecosystem</span><span class="crumb-chevron">›</span><span id="crumb-current">Explorer</span></div>
-<div class="top-actions"><span class="connection-dot"></span><span>Local server</span><span class="header-separator"></span><span class="version-label">DOC SERVER <b>1.4.2</b></span><button aria-label="Documentation" class="top-help" data-tab="guide" title="Open documentation">?</button></div>
+<div class="top-actions"><span class="connection-dot"></span><span>Local server</span><span class="header-separator"></span><span class="version-label">DOC SERVER <b>1.4.3</b></span><button aria-label="Documentation" class="top-help" data-tab="guide" title="Open documentation">?</button></div>
 </header>
 <main class="workarea">
 <div class="page-heading"><div><div class="eyebrow" id="page-eyebrow">ECOSYSTEM LIBRARY</div><h1 id="page-title">Your documentation, organized.</h1><p id="page-subtitle">Select repositories and prepare focused, traceable documentation for AI workflows.</p></div><div class="heading-emblem"><img alt="" src="/logo.svg"/></div></div>
@@ -71,6 +71,24 @@
 </section>
 <section class="page-section hidden" id="page-exports">
 <div class="section-head"><div><div class="section-kicker">03 / EXPORTS</div><h2>Build an export</h2><p>Original files, SHA-256 checksums and a report of excluded items.</p></div></div>
+<div class="panel padded simple-export-panel" id="simple-export-panel">
+  <h3>Compiler les applications</h3>
+  <div class="simple-selection-head"><strong id="simple-selected-count">0 application sélectionnée</strong>
+    <button class="btn btn-light" type="button" id="simple-all">Tout sélectionner</button>
+    <button class="btn btn-ghost" type="button" id="simple-clear">Effacer</button></div>
+  <label class="stack-label"><span>Rechercher une application</span><input type="search" id="simple-search" placeholder="Nom de l’application"></label>
+  <div id="simple-repositories" class="simple-repositories"></div>
+  <fieldset class="simple-content"><legend>Contenu à compiler</legend>
+    <label><input type="radio" name="simple-content" value="docs" checked> Documentation seulement</label>
+    <label><input type="radio" name="simple-content" value="code"> Documentation + Code</label>
+    <label><input type="radio" name="simple-content" value="wikis"> Documentation + Code + Wikis</label>
+  </fieldset>
+  <p class="tiny-muted">Un ZIP avec index et manifeste. Les filtres existants restent actifs ; pas d’inventaires de données externes ni d’historique documentaire. Le mode Code utilise les filtres natifs SmartDump et peut contenir des données du dépôt. Seules les racines de code autorisées par C0 sont capturées. Les wikis sont ceux associés aux applications sélectionnées.</p>
+  <button class="btn btn-primary" type="button" id="simple-build" disabled>Compiler le ZIP</button>
+  <div class="result-panel" id="simple-result" role="status" aria-live="polite">Aucune compilation lancée.</div>
+</div>
+<details id="advanced-export-panel" class="advanced-export-panel">
+<summary>Mode avancé — tous les formats et paramètres existants</summary>
 <div class="export-layout"><div class="panel padded"><div class="form-section-title">Export type</div><div class="choice-grid"><label class="choice-card selected"><input checked="" name="export-type" type="radio" value="docs"/><strong>Documentation archive</strong><span>ZIP with full documents and manifests</span></label><label class="choice-card"><input name="export-type" type="radio" value="context"/><strong>Document-based AI context</strong><span>ZIP + size-limited CONTEXT.md for LLMs</span></label></div><div class="export-fields"><label><span>Document profile</span><select id="export-profile"><option value="essential">Essential — Markdown</option><option selected="" value="technical">Technical — docs, contracts, schemas</option><option value="full">Extended — documentation XML and HTML</option></select></label><label><span>ZIP compression</span><select id="export-compression"><option selected="" value="fast">Fast (level 1)</option><option value="store">No compression</option></select></label><label><span>Total budget</span><select id="export-budget"><option value="20">20 MiB</option><option selected="" value="50">50 MiB</option><option value="100">100 MiB</option><option value="200">200 MiB</option></select></label></div><label class="wiki-export-opt"><input id="export-wikis" type="checkbox"/> <span>Also include pages from detected local wikis</span></label><label class="wiki-export-opt"><input id="export-history" type="checkbox"/> <span>Include historical generated publications and admissible diagnostic details</span></label><div class="export-note"><span class="note-icon">ⓘ</span> Confidential files, backups, private diagnostics and external links are excluded. Partial exports are clearly flagged.</div><button class="btn btn-primary btn-wide" id="btn-export">Build ZIP <span>→</span></button><div class="result-panel hidden" id="export-result" role="status"></div></div><div class="panel export-right"><div class="form-section-title">Selection summary</div><div class="export-hero-num" id="export-repo-count">0</div><div class="tiny-muted">unique repositories</div><div class="divider"></div><div class="selected-repos-list" id="selected-repos-preview"></div><div class="divider"></div><div class="subtle-note"><strong>Two distinct formats</strong><p>Doc Server document context does not replace a Kompiler semantic Context Pack.</p></div></div></div>
 <div class="panel padded structured-export-panel" id="unified-export-panel">
 <div class="section-kicker">UNIFIED CORPUS · OPTIONNEL · R4</div>
@@ -129,6 +147,7 @@
 <pre class="integration-result" id="sd-plan">Load installed profiles first.</pre>
 </div>
 <div class="panel padded kompiler-panel"><div class="section-kicker">NATIVE CONNECTOR · OPTIONAL</div><h3>Kompiler — Semantic Context Pack</h3><p>Uses the installed Kompiler engine to produce `kompiler.context-pack/1.1`. Supply an explicit read-only request.</p><div class="integration-topline"><span class="small-pill" id="kompiler-badge">Detecting…</span><button class="btn btn-light" id="btn-kompiler-capabilities">Read capabilities</button></div><label class="stack-label"><span>Kompiler JSON request</span><textarea id="kompiler-query" placeholder='{"protocol":"kompiler.query","version":"1.1","request_id":"...","operations":[{"id":"read-1","target":"...","operation":"read","params":{}}]}' rows="7" spellcheck="false"></textarea></label><button class="btn btn-outline" id="btn-kompiler-run">Validate and run Kompiler read request</button><pre aria-live="polite" class="integration-result" id="kompiler-result">No command executed.</pre></div>
+</details>
 </section>
 <section class="page-section hidden" id="page-diagnostics">
 <div class="section-head"><div><div class="section-kicker">04 / DIAGNOSTICS</div><h2>Observations and diagnostics</h2><p>View native diagnostic runs without promoting historical evidence.</p></div><button class="btn btn-outline" id="btn-refresh-diag">Refresh ↻</button></div>
@@ -240,7 +259,7 @@
 <div class="guide-layout"><div class="panel guide-toc"><button class="guide-link active" data-guide="overview">Overview</button><button class="guide-link" data-guide="architecture">Architecture</button><button class="guide-link" data-guide="framework">Standard Framework v11</button><button class="guide-link" data-guide="portal">Portal &amp; Context Packs</button><button class="guide-link" data-guide="api">API and exports</button><button class="guide-link" data-guide="diagnostics">Diagnostics &amp; evidence</button><button class="guide-link" data-guide="operations">Operations and security</button><button class="guide-link" data-guide="validation">Validation</button><button class="guide-link" data-guide="inventory">SmartDump / inventory</button><button class="guide-link" data-guide="surveyor">RepoSurveyor</button><button class="guide-link" data-guide="wikis">Wikis and mirrors</button><button class="guide-link" data-guide="ai_docs">Cumulative AI documentation</button><button class="guide-link" data-guide="smartdump_delivery">SmartDump delivery</button></div><div class="panel guide-reader"><pre id="guide-text">Loading the manual…</pre></div></div>
 </section>
 </main>
-<footer><span>kOA Doc Server · Local-first · V1.4.2</span><span>Source documents and evidence remain under their owners’ authority.</span></footer>
+<footer><span>kOA Doc Server · Local-first · V1.4.3</span><span>Source documents and evidence remain under their owners’ authority.</span></footer>
 </div>
 </div>
 <div aria-live="polite" class="toast" id="toast" role="status"></div>

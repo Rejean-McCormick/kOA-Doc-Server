@@ -17,6 +17,12 @@
 - RepoSurveyor measurements do not replace the documented 26 target interfaces or any qualification proof.
 - SmartDump code snapshots are never extracted or executed by the importer. There is no blanket auto-diagnostic campaign.
 
-## Future integrations
+## Maintenance policy — stable architecture since 1.4.2
+
+The first refactoring cycle is complete. Native SmartDump delivery, classified navigation indexes, optional Unified Corpus composition and specialized contexts are implemented. Preserve existing formats and C0 authority. Physical deduplication, additional identity reconciliation and changes to large-file policy are deferred ideas, not committed releases. Prefer observed defects and demonstrated workflow needs over further architectural refactoring.
+
+## Future integrations (only on demonstrated need)
 
 Add adapters **one contract at a time**, with an identified owner, pinned version, approved read scope, explicit consent, output format, validation and safe rejection behavior. A directory's presence alone is not permission to execute it.
+
+Version 1.4.3 addresses a demonstrated usability need only: three simple content choices and a closed advanced panel. Other deferred optimizations remain deferred.

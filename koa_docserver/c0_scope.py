@@ -67,3 +67,24 @@ def official_code_scope(portfolio):
             if _safe_root(p,root): found.append({**item,'root':str(p.resolve())})
             else: missing.append({**item,'paths':[str(p)]})
     return {'authority':{'root':str(base),'sha256':hashes},'code':found,'missing':missing}
+
+
+def selected_code_scope(scope, repositories):
+    """Restrict a verified live C0 scope by exact repository identities, never paths.
+
+    Unregistered catalog identities are reported, not inferred or scanned.
+    The caller must retain the full C0 root set for nested-repository exclusion.
+    """
+    if (not isinstance(repositories, list) or not 1 <= len(repositories) <= 200
+            or any(not isinstance(x, str) or not x for x in repositories)
+            or len({x.casefold() for x in repositories}) != len(repositories)):
+        raise ValueError('Select distinct repository identities')
+    names = {x.casefold(): x for x in repositories}
+    code = [r for r in scope['code'] if r['repository'].casefold() in names]
+    missing = [r for r in scope['missing'] if r['repository'].casefold() in names]
+    known = {r['repository'].casefold() for r in code + missing}
+    for k in sorted(names.keys() - known):
+        missing.append({'id': names[k], 'repository': names[k], 'paths': [],
+                        'reason': 'NO_AUTHORIZED_C0_ROOT'})
+    return {'authority': scope['authority'], 'code': code, 'missing': missing,
+            'inventory': [], 'selected_repositories': sorted(names.values(), key=str.casefold)}

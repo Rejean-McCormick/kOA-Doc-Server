@@ -22,7 +22,7 @@ def main(argv=None) -> int:
         print(f"[ERROR] Could not start kOA Doc Server: {exc}", file=sys.stderr)
         return 1
     url = f"http://127.0.0.1:{server.server_port}/"
-    print("\n=== kOA Doc Server v1.4.2 ===", flush=True)
+    print("\n=== kOA Doc Server v1.4.3 ===", flush=True)
     print(f"Portfolio : {args.root}", flush=True)
     print(f"Catalog   : {app.sources.catalog.path}", flush=True)
     print(f"Exports   : {args.data / 'exports'}", flush=True)

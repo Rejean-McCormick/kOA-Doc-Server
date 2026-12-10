@@ -1,4 +1,4 @@
-kOA Doc Server 1.4.2 — English UI and documentation
+kOA Doc Server 1.4.3 — Simplified exports (2026-12-08)
 
 1. Run VERIFIER_DOC_SERVER.cmd to verify the SHA-256 release manifest and tests.
 2. Run LANCER_DOC_SERVER.cmd; the application runs locally on 127.0.0.1.
@@ -7,6 +7,10 @@ kOA Doc Server 1.4.2 — English UI and documentation
 5. An already-installed cumulative AI overlay does NOT need to be installed again when switching the application UI to English.
 6. Owner repositories, historical evidence and wikis remain unchanged by this package.
 
-Kristal Framework v11 is optional and nonblocking. Python + CMD; no PowerShell scripts.
+Kristal Framework v11 is optional and nonblocking. Python + CMD for the normal runtime; no PowerShell required. Guarded update packs may use PowerShell 7.
 
-7. In Exports & AI packs, SmartDump delivery uses bundled profiles for code and data inventories plus optional structured documentation.
+7. In Exports & AI packs, select applications and choose Documentation only, Documentation + Code, or Documentation + Code + Wikis. All previous controls are retained under Mode avance, closed by default.
+
+8. Choose the structured IA export for broad documentation and wikis, or SmartDump for authorized code, inventories and reports.
+9. Reuse local indexed captures in Composer un corpus IA unifie (Orientation, Knowledge, Engineering, Data, Total). Read START_HERE.md and AI_CONTEXT.md; verify coverage and exclusions before sharing.
+10. Release 1.4.2 closes the refactoring cycle. See README.md and docs/07-VALIDATION.md for validated scope and remaining limits. No planned upgrade is required for routine use.

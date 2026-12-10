@@ -1,4 +1,12 @@
+## 1.4.3 — Simple export interface
+
+- Application selection and three content choices by default in Exports & AI packs. All previous controls are retained in the collapsed advanced panel.
+- Reuse selected structured documentation and bundled SmartDump code capture. Restrict simple code capture to exact selected C0 identities; missing roots remain explicit, without suppressing available documentation. Preserve full C0 nested-root boundaries and scope wiki checkouts to selected owners.
+- No new archive format, physical deduplication, dependency, or change to legacy mode defaults. No C0 registry changes or installer Git operations.
+
 ## 1.4.2 — Contextual Intelligence
+
+Documentation maintenance (December 8, 2026): stable reference, refactoring cycle closed; align README and operational guides with the implemented export pipeline, status semantics, observed validation and accepted limits. Documentation and release-manifest hashes only; no runtime or version change. Future optimizations are deferred until justified by actual use.
 
 - Generate profile-specific unified AI contexts from verified selected payloads, with per-group inventories, per-category sampling and explicit text, structural and metadata-only records.
 - Bound the complete context to 400,000 characters, read at most 64 KiB per sample and 16 MiB overall; deduplicate samples within a group only. Data previews describe small JSON/JSONL shapes and delimited first-line field counts without copying values. Large data stays indexed and is not parsed.

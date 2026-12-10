@@ -49,3 +49,6 @@
 .ai-help p{font-size:12px;line-height:1.8;color:#627e70}
 @media(max-width:750px){.ai-dashboard{grid-template-columns:1fr 1fr 1fr}.ai-controls{grid-template-columns:1fr}.ai-workspace{grid-template-columns:1fr}}
 @media(max-width:520px){.ai-dashboard{grid-template-columns:1fr}}
+
+/* Simple exports — advanced controls keep their original layout. */
+.simple-export-panel{margin-bottom:18px}.simple-selection-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.simple-selection-head strong{margin-right:auto}.simple-repositories{display:flex;flex-wrap:wrap;gap:6px;max-height:230px;overflow:auto;padding:8px 0}.simple-content{border:0;padding:12px 0;margin:12px 0;display:grid;gap:10px}.simple-content legend{font-weight:700}.simple-content label{display:flex;align-items:center;gap:8px}.advanced-export-panel>summary{cursor:pointer;font-weight:700;padding:14px 16px;border:1px solid currentColor;border-radius:8px}.advanced-export-panel[open]>summary{margin-bottom:16px}.simple-export-panel #simple-result{overflow-wrap:anywhere}

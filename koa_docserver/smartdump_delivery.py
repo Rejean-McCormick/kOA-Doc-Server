@@ -4,7 +4,7 @@ import hashlib, json, os, re, subprocess, sys, tempfile, threading, uuid, zipfil
 from pathlib import Path
 from .file_index import delivery_index
 from .process_windows import quiet_process_kwargs
-from .c0_scope import official_code_scope
+from .c0_scope import official_code_scope, selected_code_scope
 from .structured_export import build_structured_export, utc_now
 
 PROFILE_NAME = re.compile(r'Profil_[A-Za-z0-9_-]{1,80}')
@@ -55,8 +55,20 @@ class SmartDumpDelivery:
     def _command(self,p,*args):
         return [sys.executable, '-u', str(p/'reprise.py'), '--profil',str(p/'profil.json'),'--portfolio-root',str(Path(self.sources.root).resolve()),*args]
 
-    def _plan(self,p):
-        result=subprocess.run(self._command(p,'--plan'), **quiet_process_kwargs(),cwd=p, capture_output=True, encoding='utf-8',errors='replace',timeout=60,check=False,env=dict(os.environ,PYTHONIOENCODING='utf-8',PYTHONUTF8='1'))
+    def _selected_ids(self, body):
+        if 'repositories' not in body: return None
+        ids=body['repositories']; catalog=self.sources.catalog.repo_by_id
+        if (not isinstance(ids,list) or not 1<=len(ids)<=200
+                or any(not isinstance(x,str) or x not in catalog for x in ids)
+                or len(set(ids))!=len(ids)):
+            raise ValueError('Select distinct known repositories')
+        return sorted(ids)
+
+    def _selection_args(self, ids):
+        return [arg for rid in ids for arg in ('--repository',self.sources.catalog.repo_by_id[rid]['full_name'])] if ids is not None else []
+
+    def _plan(self,p,ids=None):
+        result=subprocess.run(self._command(p,'--plan',*self._selection_args(ids)), **quiet_process_kwargs(),cwd=p, capture_output=True, encoding='utf-8',errors='replace',timeout=60,check=False,env=dict(os.environ,PYTHONIOENCODING='utf-8',PYTHONUTF8='1'))
         if result.returncode: raise RuntimeError('SmartDump plan failed: '+result.stderr[-600:])
         try: plan=json.loads(result.stdout)
         except ValueError as exc: raise RuntimeError('Incompatible SmartDump plan output') from exc
@@ -66,7 +78,10 @@ class SmartDumpDelivery:
             if not isinstance(row,dict) or not isinstance(row.get('root'),str) or not Path(row['root']).is_absolute():
                 raise RuntimeError('Invalid SmartDump root')
         authority=official_code_scope(self.sources.root)
-        if plan.get('authority')!=authority['authority'] or plan['code']!=authority['code']:
+        if ids is not None:
+            expected=selected_code_scope(authority,[self.sources.catalog.repo_by_id[rid]['full_name'] for rid in ids])
+            if plan!=expected: raise RuntimeError('SmartDump plan differs from selected live C0 scope')
+        elif plan.get('authority')!=authority['authority'] or plan['code']!=authority['code']:
             raise RuntimeError('SmartDump plan is not the live C0 declared scope')
         return plan
 
@@ -86,9 +101,11 @@ class SmartDumpDelivery:
     def preview(self,body):
         p=self._profile(body.get('profile'))
         hashes=self._fingerprints(p)
-        plan=self._plan(p)
+        ids=self._selected_ids(body)
+        if ids is not None and p.name!='Profil_Reprise_kOA': raise ValueError('Selected export requires the bundled kOA profile')
+        plan=self._plan(p,ids)
         if self._fingerprints(p)!=hashes: raise RuntimeError('Profile changed during preview')
-        return {'profile':p.name,'plan':plan,'fingerprints':hashes,'plan_sha256':plan_digest(plan),'document_repositories':self._doc_ids(plan)}
+        return {'profile':p.name,'plan':plan,'fingerprints':hashes,'plan_sha256':plan_digest(plan),'document_repositories':ids if ids is not None else self._doc_ids(plan)}
 
     def start(self,body):
         if body.get('confirm')!=CONFIRM: raise ValueError('Explicit delivery confirmation missing')
@@ -101,6 +118,9 @@ class SmartDumpDelivery:
         budget=body.get('max_mb',2048)
         if type(budget) is not int or budget not in (256,512,1024,2048,4096,8192): raise ValueError('Invalid document budget')
         p=self._profile(body.get('profile'))
+        selected_ids=self._selected_ids(body)
+        if selected_ids is not None and (p.name!='Profil_Reprise_kOA' or mode!='code' or docs!='profile'):
+            raise ValueError('Selected export requires kOA code + documentation mode')
         hashes=self._fingerprints(p)
         if body.get('fingerprints')!=hashes: raise ValueError('Preview required or profile changed; preview again')
         with self.lock:
@@ -113,7 +133,7 @@ class SmartDumpDelivery:
         def worker():
             tmp=None
             try:
-                plan=self._plan(p)
+                plan=self._plan(p,selected_ids)
                 if self._fingerprints(p)!=hashes or plan_digest(plan)!=body.get('plan_sha256'): raise RuntimeError('Profile or source plan changed after confirmation; preview again')
                 self.export_dir.mkdir(parents=True,exist_ok=True)
                 out=self.export_dir.resolve()
@@ -124,7 +144,7 @@ class SmartDumpDelivery:
                     update(phase='SMARTDUMP',current='Running native profile',progress={'stage':'SmartDump roots','done':None,'total':None})
                     env=dict(os.environ,PYTHONIOENCODING='utf-8',PYTHONUTF8='1')
                     with logs.open('w',encoding='utf-8') as log:
-                        with subprocess.Popen(self._command(p,'--mode',mode,'--sortie',str(stage)), **quiet_process_kwargs(),cwd=p,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,encoding='utf-8',errors='replace',env=env) as child:
+                        with subprocess.Popen(self._command(p,'--mode',mode,'--sortie',str(stage),*self._selection_args(selected_ids)), **quiet_process_kwargs(),cwd=p,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,encoding='utf-8',errors='replace',env=env) as child:
                             for line in child.stdout:
                                 log.write(line)
                                 if line.startswith('SMARTDUMP_PROGRESS '):
@@ -152,13 +172,19 @@ class SmartDumpDelivery:
                                 name=a[k]
                                 if not isinstance(name,str) or Path(name).name!=name or '/' in name or '\\' in name: raise RuntimeError('Unsafe artifact name')
                                 expected.add(name)
-                    if not artifacts: raise RuntimeError('SmartDump produced no artifacts')
+                    if not artifacts and selected_ids is None: raise RuntimeError('SmartDump produced no artifacts')
+                    if selected_ids is not None:
+                        allowed={Path(r['root']).resolve() for r in plan['code']}
+                        if any(not isinstance(a.get('root'),str) or Path(a['root']).resolve() not in allowed for a in artifacts):
+                            raise RuntimeError('Artifact outside selected C0 scope')
                     files=[]
                     for name in sorted(expected):
                         f=mp.parent/name
                         if not f.is_file() or f.is_symlink(): raise RuntimeError('Missing SmartDump artifact: '+name)
                         files.append(('smartdump/'+name,f))
                     partial=bool(rc or plan['missing'] or report.get('errors') or any(a.get('scan_errors') or a.get('changed_during_export') or a.get('large_files_omitted') or a.get('metadata_skipped_limits') for a in artifacts))
+                    if selected_ids is not None and {Path(a['root']).resolve() for a in artifacts} != allowed:
+                        partial=True
                     doc_summary=None
                     ids=[]
                     if docs!='none':
@@ -169,18 +195,27 @@ class SmartDumpDelivery:
                             values={'progress':dict(doc_progress)}
                             if 'current' in kw: values['current']=str(kw['current'])[:400]
                             update(**values)
-                        ids=self._doc_ids(plan)
+                        ids=selected_ids if selected_ids is not None else self._doc_ids(plan)
                         if not ids:
                             partial=True; doc_summary={'status':'PARTIAL','reason':'No catalog projects matched profile roots'}
                         else:
                             req={'confirm':'EXPORT TOTAL STRUCTURE','scope':'selected','repositories':ids,'include_wikis':wikis,'include_history':history,'max_mb':budget}
-                            res=build_structured_export(req,self.sources,self.local_wikis,work/'docs',document_progress, allowed_wiki_repo_roots={Path(r['root']).resolve() for r in plan['code']})
+                            wiki_roots={Path(r['root']).resolve() for r in plan['code']}
+                            if selected_ids is not None:
+                                # Include wikis only for selected resolved documentary owners or selected C0 roots.
+                                wiki_roots.update(Path(local).resolve() for rid in ids
+                                    if (local:=self.sources.registry.resolve(self.sources.catalog.repo_by_id[rid]['full_name'])) is not None)
+                            res=build_structured_export(req,self.sources,self.local_wikis,work/'docs',document_progress, allowed_wiki_repo_roots=wiki_roots)
                             doc_summary=res['summary']; partial|=doc_summary['status']!='COMPLETE'
                             files.append(('documentation/'+res['filename'],Path(res['path'])))
                     update(phase='PACKAGING',current='Hashing and packaging artifacts',progress={'stage':'Packaging artifacts','done':0,'total':len(files)})
                     manifest={'format':'koa.doc-server.smartdump-delivery.v1','profile':p.name,'profile_sha256':hashes,'c0_authority':plan['authority'],'mode':mode,'document_scope':docs,'document_summary':doc_summary,'smartdump_exit':rc,'status':'PARTIAL' if partial else 'COMPLETE','files':[],'created_at':utc_now()}
                     matched={self.sources.catalog.repo_by_id[rid]['full_name'].casefold() for rid in ids}
                     manifest['document_options']={'include_wikis':wikis,'include_history':history,'max_mb':budget,'applied':docs!='none'}
+                    if selected_ids is not None:
+                        manifest['selected_catalog_ids']=selected_ids
+                        manifest['code_unavailable']=plan['missing']
+                        manifest['code_roots_without_artifact']=[r['repository'] for r in plan['code'] if Path(r['root']).resolve() not in {Path(a['root']).resolve() for a in artifacts}]
                     manifest['document_coverage']={'matched_catalog_ids':ids,'unmatched_code_roots':[r['id'] for r in plan['code'] if r['repository'].casefold() not in matched] if docs!='none' else []}
                     target=out/('kOA_SMARTDUMP_'+jid+'.zip'); tmp=out/('.'+jid+'.part')
                     with zipfile.ZipFile(tmp,'w',compression=zipfile.ZIP_STORED,allowZip64=True) as z:

@@ -2,6 +2,8 @@
 
 **Local-first documentation, AI navigation and provenance-aware exports for the kOA ecosystem.**
 
+**Current maintenance release: 1.4.3 — simplified exports.** The conservative refactoring cycle is closed. Maintain the existing architecture; implement further changes only for demonstrated operational needs. See [validation and remaining limits](docs/07-VALIDATION.md#142-stable-reference--december-8-2026).
+
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](#requirements) [![Local](https://img.shields.io/badge/HTTP-127.0.0.1-1e6864)](#security-and-boundaries) [![Framework](https://img.shields.io/badge/Kristal%20v11-optional-1e6864)](docs/02-STANDARD-KRISTAL-FRAMEWORK-V11.md)
 
 kOA Doc Server provides a single **browser-based workspace** for exploring the kOA repository portfolio, reading owner-controlled documentation and wikis, viewing AI documentation proposals, running trusted local RepoSurveyor scans, and exporting bounded ZIP packages with SHA-256 provenance.
@@ -18,14 +20,14 @@ kOA Doc Server provides a single **browser-based workspace** for exploring the k
 | --- | --- | --- |
 | **Explorer** | Browse eight Kristal 0.7.1 domains, two language working contexts, and an additional SmartDump domain; select by domain or repository | Duplicate selections export only once; categories are not maturity levels |
 | **Documents** | Search and preview allowed local Markdown, text, contracts and schemas | No arbitrary source-code browsing; sensitive paths excluded |
-| **Exports & AI packs** | Provenance-aware ZIPs, checksums, missing/skipped items and optional bounded `CONTEXT.md` | Documentary context is **not** a `kompiler.context-pack/1.1` |
+| **Exports & AI packs** | Documentary ZIPs, structured IA, SmartDump delivery, and five optional Unified Corpus profiles with specialized `AI_CONTEXT.md` | Documentary context is **not** a `kompiler.context-pack/1.1` |
 | **Diagnostics** | Read native kOADiag and GitHub Audit summaries; optionally run local kOADiag | Observations do not qualify or promote evidence |
 | **Kristal Standard** | Inspect local 11.0.0-draft.4 Framework and Integration Pack signals | **Optional, nonblocking, never a forced migration** |
 | **Local sources** | Review declared and observed repository paths and availability | Missing paths are not invented or cloned |
 | **RepoSurveyor** | Explicit local survey; read `ENGINEERING_PROFILE.md` and `AI_NAVIGATION_BRIEF.md`; download ZIP | No maturity/security score, automatic history or source-repo writes |
 | **Wikis** | Read independent local `.wiki` checkouts, register a path and prepare a derived C0 mirror | No GitHub sync/publishing; C0 mirror requires complete canonical sources |
 | **AI documentation** | Browse 246 snapshot-based proposals for 85 components and compare with installed local copies | Proposals are editorial, not qualifications; no installation from the reader |
-| **App documentation** | Architecture, contracts, security and operating guides | English application documentation; source-owned content may retain its original language |
+| **App documentation** | Architecture, contracts, security and operating guides | English app-level guides; some newer export controls and historical sections are French; owner content retains its source language |
 
 ## Requirements
 
@@ -54,7 +56,7 @@ py -3 run.py --data "D:\DocServerData" --port 8765
 
 The default workspace is `%USERPROFILE%\Downloads\kOA_DocServer` and ZIP exports are stored in `exports/`. Output is not written to source repositories.
 
-### Updating an already-installed 1.3.1
+### Historical update: already-installed 1.3.1 (not the 1.4.2 procedure)
 
 **Use the accompanying English-language in-place updater, rather than reinstalling the cumulative AI overlay.** It is designed for the existing application directory:
 
@@ -117,11 +119,12 @@ Read these English guides in order:
 10. [Portfolio integration plan](docs/10-PLAN-INTEGRATION-PORTFOLIO.md)
 11. [Wikis and derived mirrors](docs/11-WIKIS-ET-MIROIRS.md)
 12. [Cumulative AI documentation](docs/12-DOCUMENTATION-IA-CUMULATIVE.md)
-13. [Changelog](docs/CHANGELOG.md)
+13. [SmartDump delivery](docs/13-SMARTDUMP-DELIVERY.md)
+14. [Changelog](docs/CHANGELOG.md)
 
 ## Source ownership and localization scope
 
-The **application UI, README and app-level technical guides are in English**. The embedded `ai_corpus` remains the exact dated source of the 246 proposals and may contain French text: translating those would change the evidence-like snapshot corpus and no longer match the documents already deployed across owner repositories. The language edition does **not** replace those owner-controlled documents, including the two preexisting Konnaxion and Orgo indexes.
+The README and app-level technical guides primarily use English. The application also includes French controls for newer export workflows. The embedded `ai_corpus` remains the exact dated source of the 246 proposals and may contain French text: translating those would change the evidence-like snapshot corpus and no longer match the documents already deployed across owner repositories. The language edition does **not** replace those owner-controlled documents, including the two preexisting Konnaxion and Orgo indexes.
 
 **License:** Use the terms supplied by the repository owner; this package does not infer or add a license not present in the source.
 
@@ -152,3 +155,24 @@ Manifest `scope_policy` records intentional exclusions separately from errors; C
 In Exports & AI packs, use the bundled MULTiSmartDump profile to deliver code, data inventories and reports alongside an optional structured documentation archive. See [SmartDump delivery](docs/13-SMARTDUMP-DELIVERY.md). Existing document exports remain unchanged. The engine and Reprise kOA profile are included under `MULTiSmartDump/`; no external installation or environment variable is needed.
 
 Code roots are read exclusively from live C0 `docs/inventory/repositories.json`, plus its declared additional repositories and companion tools. No third-party clone discovery or workspace-parent fallback. Profiles control filters, inventories and reports only.
+
+
+## Simple compilation (1.4.3)
+
+Open **Exports & AI packs**. Select applications directly there, or in Explorer (the same selection). Choose **Documentation only**, **Documentation + Code**, or **Documentation + Code + Wikis** and compile one ZIP. The default is Documentation only. The **Mode avancé** disclosure is closed on page load; expand it to access all previous formats, budgets, history switches, native profiles, Unified Corpus and Kompiler.
+
+Documentation only uses the existing selected structured export (2 GiB budget, history and wiki checkouts off). The two code options use bundled SmartDump `code` mode and selected structured documentation, with wiki checkouts off or on. Native code filters and size limits still apply; admitted repository-local data may be present. External inventory roots and global reports are not scanned in simple mode. Only exact C0-authorized identities may supply code; unavailable or undeclared roots are reported as PARTIAL, with available selected documentation retained. Wiki checkouts are limited to the existing local library associations for selected owners. Unified Corpus and AI_CONTEXT.md generation remain available in advanced mode.
+
+## Choosing an advanced export (formats retained from 1.4.2)
+
+| Need | Export |
+| --- | --- |
+| A few projects, original documents | Documentation archive (Essential / Technical / Extended) |
+| Bounded text overview of selected documents | Document-based AI context (`CONTEXT.md`) |
+| Broad documentation and independent wikis | Export total structuré pour IA (`START_HERE.md`, `INDEX_GLOBAL.json`) |
+| Authorized code, data inventories, reports and optional documentation | SmartDump delivery, mode `tout` (or `code` / `donnees`) |
+| AI work on an existing captured corpus | Composer un corpus IA unifié: Orientation, Knowledge, Engineering, Data or Total |
+
+**Recommended routine:** create a native SmartDump with the desired mode and documentation/wiki options, or a structured documentary capture when only documents are needed. Add a separate structured capture when broader catalogue/wiki coverage is required. In the Unified Corpus panel, click *Lister les captures locales*, select the desired existing captures, choose a profile, preview and confirm *Construire le corpus ZIP*. Reuse those captures for other profiles without scanning repositories again. Select only the scope required for the task. Older captures lacking a complete classified index must be regenerated for this workflow; their legacy formats remain usable.
+
+Start a unified corpus with `START_HERE.md` and `AI_CONTEXT.md`; use `index/FILES.jsonl` for exact files and original provenance, and `COVERAGE.json`, `EXCLUSIONS.jsonl` and `evidence/` for limitations. The context is an orientation aid, not the entire corpus. Keep native archives as the capture reference. `COMPLETE` composition does not convert a `PARTIAL` capture into a complete one. See [contracts](docs/04-CONTRATS-API-ET-EXPORTS.md) and [operations](docs/06-OPERATIONS-SECURITE.md).

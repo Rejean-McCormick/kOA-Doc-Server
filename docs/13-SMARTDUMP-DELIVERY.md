@@ -1,4 +1,4 @@
-# SmartDump delivery — Doc Server 1.3.6
+# SmartDump delivery — introduced in 1.3.6, current in 1.4.3
 
 Doc Server embeds a headless copy of MULTiSmartDump, which remains the owner of snapshot selection, filters, inventories and report collection. Existing documentation exports are unchanged.
 
@@ -62,9 +62,18 @@ The combined delivery retains native artifacts unchanged. Classification enriche
 
 ## 1.4.0 — Optional Unified Corpus composition
 
-Native SmartDump mode, profiles, C0 authority, scope, legacy ZIPs and API are unchanged. Once a delivery is complete and indexed by R3, choose it in the Unified Corpus panel. The R4 engine reads the delivered ZIP and staged nested members, never rescans C0 roots or calls the native profile. Add a separate structured documentary or wiki capture when the delivery does not contain the desired wikis. Do not assume Total can restore content omitted by the original capture. Selected members are streamed and verified against captured SHA-256; duplicate member names are located by ordinal. An inventory index remains metadata; it does not yield raw database contents. The new corpus does not replace a native SmartDump for restoration.
+Native SmartDump mode, profiles, C0 authority, scope, legacy ZIPs and API are unchanged. Once a delivery has finished and has a COMPLETE classified R3 index (the capture itself may be PARTIAL), choose it in the Unified Corpus panel. The R4 engine reads the delivered ZIP and staged nested members, never rescans C0 roots or calls the native profile. Add a separate structured documentary or wiki capture when the delivery does not contain the desired wikis. Do not assume Total can restore content omitted by the original capture. Selected members are streamed and verified against captured SHA-256; duplicate member names are located by ordinal. An inventory index remains metadata; it does not yield raw database contents. The new corpus does not replace a native SmartDump for restoration.
 
 
 ## 1.4.1 — Supplemental identities with unknown local roots
 
 A supplemental C0 identity (`additional-repositories.v1.json`) with a valid repository name and the exact string `local_root: "Unknown"` is recorded in the existing `plan.missing` list with `reason: "LOCAL_ROOT_UNKNOWN"`, `declared_local_root: "Unknown"` and `paths: []`. It has no code root and is never discovered by scanning, inferred by name, or added to the matched SmartDump documentation scope. All duplicate identity and path checks remain in force; other malformed paths and unknown roots in the primary or companion registry remain errors. Documentary lifecycle exclusions still apply. Registry bytes and their hashes are preserved; the existing PARTIAL capture status reports unavailable roots. Standalone documentary exports retain their independent policy. A composition may finish COMPLETE while the original capture remains PARTIAL.
+
+
+## 1.4.2 — Using a delivery for specialized AI contexts
+
+Reuse an existing eligible SmartDump and, if necessary, a broader structured documentary/wiki capture in the Unified Corpus panel. Select Orientation, Knowledge, Engineering, Data or Total; preview and confirm. The composer checks captured bytes, preserves exact indexed occurrences, and generates a profile-specific `AI_CONTEXT.md` (bounded text, structural summaries and metadata-only references). It does not rescan source roots, adjust the native size limits, change `LOCAL_ROOT_UNKNOWN` handling, or physically deduplicate payloads. Data inventories remain metadata, not raw databases. See the validation guide for the observed 1.4.1/1.4.2 campaigns and remaining limits.
+
+## 1.4.3 — Selected simple delivery
+
+The simple panel uses the same delivery API with exact selected catalog IDs and the bundled kOA code profile. Code roots are limited to selected C0 identities. External inventories and global reports are not scanned. Missing code roots are recorded; selected documents and optionally associated wiki checkouts still export. All original advanced controls and full-profile behavior remain available.

@@ -25,7 +25,7 @@ function uniqueRepos(){return Object.values(app.state.catalog.categories.flatMap
 function selectedCategories(){return app.state.catalog.categories.filter(c=>c.repositories.some(r=>app.selected.has(r.id))).map(c=>c.id);}
 function metrics(){const all=uniqueRepos(),available=all.filter(r=>app.state.repositories[r.id]?.present).length;$('metric-repos').textContent=fmt(all.length);$('metric-groups').textContent=fmt(app.state.catalog.categories.length);$('metric-local').textContent=fmt(available);$('metric-picked').textContent=fmt(app.selected.size);$('selection-summary-count').textContent=fmt(app.selected.size);$('export-repo-count').textContent=fmt(app.selected.size);$('nav-cat-count').textContent=app.state.catalog.categories.length;$('btn-pick-all').textContent=app.selected.size===all.length?'All selected':'Select all';}
 function renderExplorer(){if(!app.state)return;const filter=$('repo-search').value.trim().toLowerCase();const out=[];app.state.catalog.categories.forEach((cat,i)=>{const repos=cat.repositories.filter(r=>!filter||cat.label.toLowerCase().includes(filter)||repoName(r).toLowerCase().includes(filter));if(!repos.length)return;const n=cat.repositories.filter(r=>app.selected.has(r.id)).length;const full=n===cat.repositories.length;out.push(`<article class="category-card ${full?'full':''}"><div class="cat-head"><div class="cat-icon">${catIcon[i%catIcon.length]}</div><div class="cat-name-wrap"><div class="cat-name">${escapeHtml(displayCategory(cat.label))}</div><div class="cat-sub">${n}/${cat.repositories.length} repositories selected</div></div><button class="cat-toggle" data-category="${escapeHtml(cat.id)}">${full?'Deselect':'Select all'}</button></div><div class="cat-items">${repos.map(r=>{const s=app.selected.has(r.id),available=app.state.repositories[r.id]?.present;return `<label class="repo-chip ${s?'selected':''} ${!available?'unavailable':''}" title="${escapeHtml(r.full_name)}"><input type="checkbox" data-repo="${escapeHtml(r.id)}" ${s?'checked':''}><span class="chip-dot ${available?'present':''}"></span><span>${escapeHtml(repoName(r))}</span></label>`}).join('')}</div></article>`)});$('categories').innerHTML=out.join('')||'<div class="empty">No matching domain or repository.</div>';metrics();}
-function renderSelection(){if(!app.state)return;metrics();const selected=uniqueRepos().filter(r=>app.selected.has(r.id));$('selected-repos-preview').innerHTML=selected.length?selected.slice(0,35).map(r=>`<span>${escapeHtml(repoName(r))}</span>`).join('')+(selected.length>35?`<span>+ ${selected.length-35} more</span>`:''):'<div class="tiny-muted">No repositories selected. Return to Explorer.</div>';}
+function renderSelection(){if(!app.state)return;metrics();renderSimpleSelection();const selected=uniqueRepos().filter(r=>app.selected.has(r.id));$('selected-repos-preview').innerHTML=selected.length?selected.slice(0,35).map(r=>`<span>${escapeHtml(repoName(r))}</span>`).join('')+(selected.length>35?`<span>+ ${selected.length-35} more</span>`:''):'<div class="tiny-muted">No repositories selected. Return to Explorer.</div>';}
 function setTab(tab){if(!tabInfo[tab])return;app.tab=tab;document.querySelectorAll('.nav-item[data-tab]').forEach(el=>el.classList.toggle('active',el.dataset.tab===tab));document.querySelectorAll('.page-section').forEach(section=>section.classList.toggle('hidden',section.id!==`page-${tab}`));const [eyebrow,title,subtitle,crumb]=tabInfo[tab];$('page-eyebrow').textContent=eyebrow;$('page-title').textContent=title;$('page-subtitle').textContent=subtitle;$('crumb-current').textContent=crumb;if(tab==='exports')renderSelection();if(tab==='documents')populateDocuments();if(tab==='diagnostics')loadDiagnostics();if(tab==='standard')renderFramework();if(tab==='sources')renderSources();if(tab==='surveyor')renderSurveyor();if(tab==='wikis')renderWikis();if(tab==='ai-docs')renderAIDocs();if(tab==='guide')loadGuide();window.scrollTo({top:0,behavior:'auto'});}
 function populateDocuments(){if(!app.state)return;const entries=uniqueRepos().sort((a,b)=>Number(app.state.repositories[b.id]?.present)-Number(app.state.repositories[a.id]?.present)||repoName(a).localeCompare(repoName(b),'en'));const select=$('documents-repo');if(select.options.length!==entries.length){select.innerHTML=entries.map(r=>`<option value="${escapeHtml(r.id)}">${app.state.repositories[r.id]?.present?'':'[Missing] '}${escapeHtml(repoName(r))}</option>`).join('');}if(!app.documentsRepo||!entries.some(r=>r.id===app.documentsRepo))app.documentsRepo=entries[0]?.id||'';select.value=app.documentsRepo;$('documents-profile').value=app.documentsProfile;loadDocuments();}
 async function loadDocuments(){if(!app.documentsRepo)return;const query=encodeURIComponent(app.documentsFilter),rid=encodeURIComponent(app.documentsRepo),profile=encodeURIComponent(app.documentsProfile);$('docs-items').innerHTML='<div class="loading-panel">Searching documents…</div>';$('docs-count').textContent='…';try{const response=await getJson(`/api/documents?repo=${rid}&profile=${profile}&q=${query}`);app.docs=response.documents;$('docs-count').textContent=response.total;$('docs-items').innerHTML=app.docs.length?app.docs.map(d=>`<button class="doc-item ${app.activeDoc===d.path?'active':''}" data-doc="${escapeHtml(d.path)}">${escapeHtml(d.path)}<small>${fmt(d.size)} bytes</small></button>`).join(''):'<div class="empty">No eligible documents for this repository/profile.</div>';$('preview-name').textContent='Choose a document';$('preview-text').textContent=response.truncated?'More than 400 documents: narrow your search.':'Select a document on the left.';if(app.docs.length&&app.docs.length<30){await showDocument(app.docs[0].path);}}catch(e){$('docs-items').innerHTML=`<div class="empty">${escapeHtml(e.message)}</div>`;$('docs-count').textContent='0';}}
@@ -40,4 +40,65 @@ async function refreshState(){const state=await getJson('/api/state');app.state=
 async function capabilities(){const el=$('kompiler-result');el.textContent='Querying native capabilities…';try{const r=await postJson('/api/kompiler/capabilities',{confirm:'CAPACITES KOMPILER'});el.textContent=`Code: ${r.return_code}\n${r.output||r.error}`;}catch(e){el.textContent='Error:  '+e.message;}}
 async function runKompiler(){const el=$('kompiler-result');let query;try{query=JSON.parse($('kompiler-query').value);}catch(e){el.textContent='The request is not valid JSON.';return;}if(!confirm('Kompiler will validate and run this read-only request using its configured adapters. Some adapters may access external data sources. Continue?'))return;el.textContent='Validating and running native Kompiler…';try{const r=await postJson('/api/kompiler/run',{confirm:'EXECUTER LECTURE KOMPILER',query});el.textContent=`Status: ${r.status}\n${r.output_path||''}\n\n${r.output_preview||r.validation_output||r.error||''}`;toast(r.status==='SUCCESS'?'Kompiler Context Pack created.':`Kompiler : ${r.status}`);}catch(e){el.textContent='Error:  '+e.message;}}
 function initEvents(){document.querySelectorAll('[data-tab]').forEach(el=>el.addEventListener('click',event=>{if(el.tagName==='A')return;setTab(el.dataset.tab);}));$('btn-go-export').addEventListener('click',()=>setTab('exports'));$('btn-pick-all').addEventListener('click',()=>{uniqueRepos().forEach(r=>app.selected.add(r.id));renderExplorer();renderSelection();});$('btn-clear-all').addEventListener('click',()=>{app.selected.clear();renderExplorer();renderSelection();});$('repo-search').addEventListener('input',renderExplorer);$('categories').addEventListener('click',event=>{const btn=event.target.closest('[data-category]');if(!btn)return;const cat=app.state.catalog.categories.find(c=>c.id===btn.dataset.category);if(!cat)return;const full=cat.repositories.every(r=>app.selected.has(r.id));cat.repositories.forEach(r=>full?app.selected.delete(r.id):app.selected.add(r.id));renderExplorer();renderSelection();});$('categories').addEventListener('change',event=>{const input=event.target.closest('[data-repo]');if(!input)return;if(input.checked)app.selected.add(input.dataset.repo);else app.selected.delete(input.dataset.repo);renderExplorer();renderSelection();});$('documents-repo').addEventListener('change',event=>{app.documentsRepo=event.target.value;app.activeDoc='';loadDocuments();});$('documents-profile').addEventListener('change',event=>{app.documentsProfile=event.target.value;app.activeDoc='';loadDocuments();});let queryTimer;$('documents-query').addEventListener('input',event=>{app.documentsFilter=event.target.value;clearTimeout(queryTimer);queryTimer=setTimeout(loadDocuments,220);});$('docs-items').addEventListener('click',event=>{const btn=event.target.closest('[data-doc]');if(btn)showDocument(btn.dataset.doc);});document.querySelectorAll('[name="export-type"]').forEach(el=>el.addEventListener('change',()=>{document.querySelectorAll('.choice-card').forEach(c=>c.classList.toggle('selected',c.querySelector('input').checked));}));$('btn-export').addEventListener('click',doExport);$('btn-refresh-diag').addEventListener('click',loadDiagnostics);$('btn-run-diag').addEventListener('click',startDiagnostic);$('btn-kompiler-capabilities').addEventListener('click',capabilities);$('btn-kompiler-run').addEventListener('click',runKompiler);$('btn-standard-doc').addEventListener('click',()=>{app.guide='framework';setTab('guide');});$('btn-refresh-sources').addEventListener('click',async()=>{try{await refreshState();toast('Local sources refreshed.');}catch(e){toast(e.message);}});$('source-search').addEventListener('input',renderSources);$('source-only-absent').addEventListener('change',renderSources);document.querySelectorAll('[data-guide]').forEach(btn=>btn.addEventListener('click',()=>{app.guide=btn.dataset.guide;loadGuide();}));}
+// Simple export: one selection shared with Explorer, existing export engines only.
+let simpleRunning = false;
+function renderSimpleSelection(){
+    if(!app.state)return;
+    const filter=$('simple-search').value.trim().toLowerCase();
+    $('simple-selected-count').textContent=fmt(app.selected.size)+' application(s) sélectionnée(s)';
+    $('simple-repositories').innerHTML=uniqueRepos().filter(r=>r.full_name.toLowerCase().includes(filter)).map(r=>
+      `<label class="repo-chip ${app.selected.has(r.id)?'selected':''}" title="${escapeHtml(r.full_name)}"><input type="checkbox" data-simple-repo="${escapeHtml(r.id)}" ${app.selected.has(r.id)?'checked':''}><span class="chip-dot ${app.state.repositories[r.id]?.present?'present':''}"></span><span>${escapeHtml(repoName(r))}</span></label>`).join('')||'<p>Aucune application correspondante.</p>';
+    $('simple-build').disabled=simpleRunning||!app.selected.size;
+}
+function simpleSelectionChanged(){renderExplorer();renderSelection();}
+$('simple-search').addEventListener('input',renderSimpleSelection);
+$('simple-all').addEventListener('click',()=>{uniqueRepos().forEach(r=>app.selected.add(r.id));simpleSelectionChanged();});
+$('simple-clear').addEventListener('click',()=>{app.selected.clear();simpleSelectionChanged();});
+$('simple-repositories').addEventListener('change',event=>{
+    const el=event.target.closest('[data-simple-repo]');if(!el)return;
+    if(el.checked)app.selected.add(el.dataset.simpleRepo);else app.selected.delete(el.dataset.simpleRepo);
+    simpleSelectionChanged();
+});
+async function pollSimpleJob(path, panel){
+    let failures=0;
+    for(;;){
+        let state;
+        try{state=await getJson(path);failures=0;}
+        catch(e){panel.textContent='Suivi temporairement indisponible : '+e.message;
+            if(++failures>=5)throw new Error('Suivi interrompu ; la tâche peut encore être active. Vérifier le dossier exports avant de relancer.');
+            await new Promise(resolve=>setTimeout(resolve,2000));continue;}
+        if(state.status==='FAILED')throw new Error(state.error||'Compilation échouée');
+        if(state.status==='COMPLETE'||state.status==='PARTIAL')return state;
+        if(state.status!=='RUNNING')throw new Error('Statut inattendu : '+state.status);
+        panel.textContent=[state.phase||'Compilation',state.current||'',state.included_files!==undefined?fmt(state.included_files)+' fichiers':''].filter(Boolean).join(' — ');
+        await new Promise(resolve=>setTimeout(resolve,1500));
+    }
+}
+$('simple-build').addEventListener('click',async()=>{
+    if(simpleRunning||!app.selected.size)return;
+    const repositories=[...app.selected].sort(),mode=document.querySelector('[name="simple-content"]:checked').value;
+    const panel=$('simple-result');
+    if(!confirm('Compiler '+repositories.length+' application(s) en lecture seule ?'))return;
+    simpleRunning=true;renderSimpleSelection();panel.textContent='Préparation…';
+    try{
+        let job,state;
+        if(mode==='docs'){
+            job=await postJson('/api/export/structured',{confirm:'EXPORT TOTAL STRUCTURE',scope:'selected',repositories,include_wikis:false,include_history:false,max_mb:2048});
+            state=await pollSimpleJob('/api/export/structured/'+encodeURIComponent(job.id),panel);
+        }else{
+            const preview=await postJson('/api/smartdump/preview',{profile:'Profil_Reprise_kOA',repositories});
+            const missing=preview.plan.missing||[];
+            if(missing.length&&!confirm(missing.length+' application(s) sans racine de code autorisée/disponible. La documentation sélectionnée reste incluse si disponible. Continuer ?')){panel.textContent='Compilation annulée.';return;}
+            job=await postJson('/api/smartdump/delivery',{confirm:'BUILD SMARTDUMP DELIVERY',profile:preview.profile,repositories,fingerprints:preview.fingerprints,plan_sha256:preview.plan_sha256,mode:'code',documents:'profile',include_wikis:mode==='wikis',include_history:false,max_mb:2048});
+            state=await pollSimpleJob('/api/smartdump/jobs/'+encodeURIComponent(job.id),panel);
+        }
+        const r=state.result, m=r.manifest||r.summary||{};
+        panel.textContent=state.status==='PARTIAL'?'ZIP créé — PARTIAL : consulter les omissions et exclusions.':'ZIP créé — COMPLETE dans le périmètre demandé.';
+        const a=document.createElement('a');a.href=r.download_url;a.download=r.filename;a.textContent='Télécharger '+r.filename;
+        const line=document.createElement('p');line.textContent='SHA-256 : '+r.sha256;
+        if(m.navigation_index){const nav=document.createElement('p');nav.textContent='Index : '+m.navigation_index.status;panel.append(nav);}
+        panel.append(document.createElement('br'),a,line);
+    }catch(e){panel.textContent='Compilation : '+e.message;}
+    finally{simpleRunning=false;renderSimpleSelection();}
+});
 (async function start(){initEvents();try{await refreshState();setTab('explorer');}catch(e){$('categories').innerHTML=`<div class="empty">The server could not load the catalog: ${escapeHtml(e.message)}. Check the server console.</div>`;toast(e.message);}})();

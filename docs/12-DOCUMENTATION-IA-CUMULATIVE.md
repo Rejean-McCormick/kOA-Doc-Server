@@ -1,4 +1,4 @@
-# Cumulative AI documentation — Doc Server 1.3.x
+# Cumulative AI documentation — retained in Doc Server 1.4.2
 
 ## Scope and authority
 
@@ -28,3 +28,8 @@ The user's cumulative batch 04 may already be installed. **Do not rerun the over
 The product's API confirmation tokens, corpus manifest format, status enums and source file names are not translated because they are integration contracts. These details do not prevent an English user interface.
 
 Framework v11.0.0-draft.4 remains optional and nonblocking; no maturity status or historical evidence is promoted.
+
+
+## Relationship to Unified Corpus
+
+The dated 246-document overlay is independent of the new `AI_CONTEXT.md` generated during Unified Corpus composition. The latter is a bounded derivative of selected verified capture payloads, not an update to the overlay, a RepoSurveyor profile, a qualification, or a replacement for owner-controlled `docs/ai/AI_CONTEXT.md`. The 1.4.2 documentation refresh does not modify `ai_corpus` or any owner repository.

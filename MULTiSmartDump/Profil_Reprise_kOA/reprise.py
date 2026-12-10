@@ -9,7 +9,7 @@ sys.path.insert(0, str(APP.parent))
 from MULTiSmartDump.worker.snapshot_worker import MultiPathSnapshotWorker
 from MULTiSmartDump.worker.smartignore import SmartIgnore
 from MULTiSmartDump.gitignore_engine import GitIgnoreEngine
-from koa_docserver.c0_scope import official_code_scope
+from koa_docserver.c0_scope import official_code_scope, selected_code_scope
 from koa_docserver.process_windows import quiet_process_kwargs
 from MULTiSmartDump.constants import ALWAYS_IGNORE_DIRS, ALWAYS_IGNORE_EXT, ALWAYS_IGNORE_FILES
 
@@ -74,6 +74,7 @@ class ProfileWorker(MultiPathSnapshotWorker):
         self.large_omitted = []
         self.mode = 'code'
         self.code_roots = set()
+        self.selected_only = False
         self.on_progress = lambda **kw: None
 
     def file_progress(self, done, total):
@@ -122,7 +123,7 @@ class ProfileWorker(MultiPathSnapshotWorker):
                     isdir = ent.is_dir(follow_symlinks=False)
                     rel = p.relative_to(root).as_posix()
                     if isdir:
-                        if mode == 'code' and (p.name.casefold() == '_references' or p in self.code_roots or (p / '.git').exists()):
+                        if mode == 'code' and (p.name.casefold() == '_references' or p in self.code_roots or (p / '.git').exists() or (self.selected_only and p.name.casefold().endswith('.wiki'))):
                             note('depot_distinct_ou_externe'); continue
                         if p.name.casefold() in ('.git','.hg','.svn','$recycle.bin','system volume information'):
                             note('systeme_git'); continue
@@ -219,6 +220,7 @@ def main(argv=None):
     ap.add_argument('--sortie',type=Path)
     ap.add_argument('--portfolio-root',type=Path,default=Path('C:/mycode'))
     ap.add_argument('--mode',choices=['tout','code','donnees'],default='tout')
+    ap.add_argument('--repository', action='append', help='Exact C0 repository identity; selected code only')
     ap.add_argument('--plan',action='store_true')
     ap.add_argument('--zip-global',action='store_true')
     args=ap.parse_args(argv)
@@ -226,15 +228,22 @@ def main(argv=None):
     if c.get('code_source')!='C0-live' or 'code' in c or 'references' in c:
         raise ValueError('Code roots must come exclusively from the live C0 registry')
     scope=official_code_scope(args.portfolio_root)
-    code=[(r['id'],Path(r['root'])) for r in scope['code']]
-    data,missing_data=resolve_roots(c['inventory'])
-    plan={'authority':scope['authority'],'code':scope['code'], 'inventory':[{'id':i,'root':str(p)} for i,p in data], 'missing':scope['missing']+missing_data}
+    if args.repository is not None:
+        if not args.plan and args.mode != 'code': raise ValueError('Selected roots require code mode')
+        plan=selected_code_scope(scope,args.repository)
+        data=[]
+    else:
+        data,missing_data=resolve_roots(c['inventory'])
+        plan={'authority':scope['authority'],'code':scope['code'], 'inventory':[{'id':i,'root':str(p)} for i,p in data], 'missing':scope['missing']+missing_data}
+    code=[(r['id'],Path(r['root'])) for r in plan['code']]
     print(json.dumps(plan,ensure_ascii=False,indent=2))
     if args.plan: return 0
     out=(args.sortie or expand(c['output'])).resolve()
     if any(is_under(out,p) or is_under(p,out) for _,p in code+data): raise ValueError('Sortie et sources ne doivent pas se chevaucher')
     w=ProfileWorker(out,threading.Event(),c,HERE/'profil.smartignore')
-    w.code_roots={p for _,p in code}
+    # Keep *all* authorized boundaries, not just selected roots.
+    w.code_roots={Path(r['root']) for r in scope['code']}
+    w.selected_only=args.repository is not None
     out.mkdir(parents=True,exist_ok=True)
     w.output_dir=w._make_run_folder()
     summary={'profile_version':1,'mode':args.mode,'started':datetime.datetime.now().isoformat(),'plan':plan,'artifacts':[],'errors':[],'interrupted':False}
