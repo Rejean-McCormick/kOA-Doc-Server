@@ -2,6 +2,67 @@
   "format": "koa.doc-server.local-domains.v1",
   "categories": [
     {
+      "id": "koa:docscope:konnaxion-orgo",
+      "label": "Konnaxion & Orgo — Governance & Operations",
+      "default_selected": false,
+      "repositories": [
+        {
+          "id": "koa:repo:konnaxion",
+          "full_name": "Rejean-McCormick/Konnaxion",
+          "url": "https://github.com/Rejean-McCormick/Konnaxion"
+        },
+        {
+          "id": "koa:repo:konnaxion-worlds",
+          "full_name": "Rejean-McCormick/Konnaxion-Worlds",
+          "url": "https://github.com/Rejean-McCormick/Konnaxion-Worlds"
+        },
+        {
+          "id": "koa:repo:konnaxion-capsule-manager",
+          "full_name": "Rejean-McCormick/Konnaxion-Capsule-Manager",
+          "url": "https://github.com/Rejean-McCormick/Konnaxion-Capsule-Manager"
+        },
+        {
+          "id": "koa:snapshot:1b023941c087",
+          "full_name": "LocalSnapshot/Konnaxion-Universe-Worlds-Manager",
+          "snapshot_project": true,
+          "snapshot_key": "Konnaxion-Universe-Worlds-Manager",
+          "url": null
+        },
+        {
+          "id": "koa:repo:konnaxiondiag",
+          "full_name": "Rejean-McCormick/KonnaxionDiag",
+          "url": null
+        },
+        {
+          "id": "koa:repo:orgo",
+          "full_name": "Rejean-McCormick/Orgo",
+          "url": "https://github.com/Rejean-McCormick/Orgo"
+        },
+        {
+          "id": "koa:repo:orgo-worlds",
+          "full_name": "Rejean-McCormick/Orgo-Worlds",
+          "url": "https://github.com/Rejean-McCormick/Orgo-Worlds"
+        },
+        {
+          "id": "koa:repo:levelupdiag-orgo",
+          "full_name": "Rejean-McCormick/LevelUpDiag-Orgo",
+          "url": "https://github.com/Rejean-McCormick/LevelUpDiag-Orgo"
+        },
+        {
+          "id": "koa:repo:interaction-kernel",
+          "full_name": "Rejean-McCormick/Interaction-Kernel",
+          "url": "https://github.com/Rejean-McCormick/Interaction-Kernel"
+        },
+        {
+          "id": "koa:repo:uckk-ops-console",
+          "full_name": "Rejean-McCormick/UCKK-Ops-Console",
+          "url": "https://github.com/Rejean-McCormick/UCKK-Ops-Console"
+        }
+      ],
+      "diagnostic_components": [],
+      "note": "Doc Server working context only. Includes the Interaction Kernel as the documented integration boundary and UCKK-Ops-Console as a cross-domain convenience for operations; neither is reassigned to Konnaxion or Orgo. KonnaxionDiag consolidates the historical LevelUpDiag and SecurityDiag views. No C0 role or maturity inferred."
+    },
+    {
       "id": "koa:docscope:languages-gf",
       "label": "Languages — Linguistic Engineering (GF)",
       "default_selected": false,

@@ -25,9 +25,9 @@ class SmartDumpTests(unittest.TestCase):
 
     def test_all_82_declarations_and_categories(self):
         self.assertEqual(self.s.snapshot_meta['projects'],82)
-        self.assertEqual(len(self.s.catalog.categories),11)
+        self.assertEqual(len(self.s.catalog.categories),12)
         self.assertEqual(len(self.s.catalog.repo_by_id),87)
-        self.assertEqual(len(self.s.catalog.categories[-1]['repositories']),24)
+        self.assertEqual(len(self.s.catalog.categories[-1]['repositories']),23)
         seen={r['snapshot_key'] for r in self.s.snapshot_index.values()}
         self.assertIn('RepoSurveyor',seen)
         self.assertIn('Atelier-Images',seen)
@@ -82,7 +82,7 @@ class SmartDumpTests(unittest.TestCase):
         out.write_text(json.dumps(result),encoding='utf8')
         changed=Sources(self.root,self.data)
         self.assertEqual(len(changed.snapshot_index),83)
-        self.assertEqual(len(changed.catalog.categories[-1]['repositories']),25)
+        self.assertEqual(len(changed.catalog.categories[-1]['repositories']),24)
 
     def test_import_rejects_traversal_root(self):
         for root in (r'C:\mycode\..\private',r'D:\other\project'):

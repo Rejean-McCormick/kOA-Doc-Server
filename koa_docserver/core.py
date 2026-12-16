@@ -528,6 +528,8 @@ class Sources:
         self.root = Path(root)
         self.snapshot_index, self.snapshot_meta = load_snapshot_index(data_dir)
         self.catalog = Catalog(self.root, self.snapshot_index)
+        from .explorer_groups import ExplorerGroups
+        self.explorer_groups = ExplorerGroups(self.catalog, data_dir)
         self.registry = Registry(self.root, snapshot_index=self.snapshot_index)
         self._cache: dict[tuple[str, str], tuple[float, list, list]] = {}
 

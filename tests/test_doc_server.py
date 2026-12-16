@@ -33,8 +33,8 @@ class ProductTest(unittest.TestCase):
         self.s = Sources(self.root)
         self.portal_id = next(rid for rid,r in self.s.catalog.repo_by_id.items() if r["full_name"].endswith("/initkoa-docs"))
 
-    def test_catalog_has_11_categories_with_82_snapshots_and_55_inventory(self):
-        self.assertEqual(len(self.s.catalog.categories),11)
+    def test_catalog_has_12_categories_with_82_snapshots_and_55_inventory(self):
+        self.assertEqual(len(self.s.catalog.categories),12)
         self.assertEqual(len(self.s.catalog.repo_by_id),87)
         self.assertEqual(len(self.s.registry.inventory),55)
         self.assertEqual(len(next(c for c in self.s.catalog.categories if c["id"] == "koa:docscope:portefeuille-c0")["repositories"]),55)

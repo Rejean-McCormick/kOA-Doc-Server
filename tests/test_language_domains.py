@@ -55,6 +55,44 @@ class LanguageDomainsTests(unittest.TestCase):
             self.assertEqual(m['catalog']['local_domains_sha256'],sources.catalog.local_domains_digest)
             self.assertEqual(len({r['archive_path'] for r in m['files']}),12)
 
+    def test_konnaxion_orgo_context_is_additive_and_exportable(self):
+        group_id = 'koa:docscope:konnaxion-orgo'
+        sources = Sources(self.root)
+        groups = self.groups(sources)
+        group = groups[group_id]
+        self.assertFalse(group['default_selected'])
+        expected = {'Konnaxion', 'Konnaxion-Worlds', 'Konnaxion-Capsule-Manager',
+                    'Konnaxion-Universe-Worlds-Manager', 'KonnaxionDiag', 'Orgo',
+                    'Orgo-Worlds', 'LevelUpDiag-Orgo', 'Interaction-Kernel', 'UCKK-Ops-Console'}
+        self.assertEqual({r['full_name'].split('/')[-1] for r in group['repositories']}, expected)
+        portfolio = {r['full_name']: r['id'] for r in groups['koa:docscope:portefeuille-c0']['repositories']}
+        for entry in group['repositories']:
+            if entry['full_name'] in portfolio:
+                self.assertEqual(entry['id'], portfolio[entry['full_name']])
+            path = sources.registry.candidates(entry['full_name'])[0]
+            path.mkdir(parents=True, exist_ok=True)
+            (path / 'README.md').write_text('# ' + entry['full_name'], encoding='utf-8')
+        manager = next(r for r in group['repositories'] if r.get('snapshot_project'))
+        self.assertNotIn(manager['id'], {r['id'] for r in groups['koa:docscope:smartdump-supplementary']['repositories']})
+        ids = [r['id'] for r in group['repositories']]
+        result = build_export({'repositories': ids + ids, 'categories': [group_id], 'max_mb': 5}, sources, self.out)
+        with zipfile.ZipFile(result['path']) as archive:
+            manifest = json.loads(archive.read('MANIFEST.json'))
+            self.assertEqual(manifest['summary']['status'], 'COMPLETE')
+            self.assertEqual(len(manifest['repositories']), len(expected))
+        raw = json.loads(sources.catalog.fallback.read_text(encoding='utf-8'))
+        for cat in raw['categories']:
+            for row in cat['repositories']:
+                if row['full_name'].endswith('/Orgo'):
+                    row['id'] = 'native:custom:orgo'
+        native = sources.catalog.native
+        native.parent.mkdir(parents=True)
+        original = json.dumps(raw).encode()
+        native.write_bytes(original)
+        changed = Sources(self.root)
+        self.assertIn('native:custom:orgo', {r['id'] for r in self.groups(changed)[group_id]['repositories']})
+        self.assertEqual(native.read_bytes(), original)
+
     def test_native_catalog_preserved_and_native_id_reused(self):
         sources=Sources(self.root)
         raw=json.loads(sources.catalog.fallback.read_text(encoding='utf-8'))

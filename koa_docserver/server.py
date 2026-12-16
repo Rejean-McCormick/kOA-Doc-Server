@@ -70,6 +70,7 @@ class Application:
         return {
             "app_version": __version__, "name": "kOA Doc Server", "catalog": catalog,
             "repositories": statuses, "csrf": self.csrf,
+            "explorer_groups": self.sources.explorer_groups.public(),
             "smartdump":self.sources.snapshot_meta, "surveyor":surveyor_status(self.sources),
             "wikis": self.wikis.summary(),
             "ai_docs": {"components":len(self.ai_docs.rows),"documents":len(self.ai_docs.manifest["files"]),"overlay_version":self.ai_docs.manifest["overlay_version"]},
@@ -153,6 +154,8 @@ def make_handler(app: Application):
                     return self._json(app.smartdump_delivery.profiles())
                 if path.startswith("/api/smartdump/jobs/"):
                     return self._json(app.smartdump_delivery.public(path.rsplit("/",1)[-1]))
+                if path == "/api/explorer/groups":
+                    return self._json(app.sources.explorer_groups.public())
                 if path == "/api/state":
                     return self._json(app.state())
                 if path == "/api/documents":
@@ -256,6 +259,8 @@ def make_handler(app: Application):
                 if not isinstance(body, dict):
                     raise ValueError("Un objet JSON est requis")
                 path = urlparse(self.path).path
+                if path == "/api/explorer/groups":
+                    return self._json(app.sources.explorer_groups.save(body))
                 if path == "/api/export/unified/preview":
                     return self._json(app.unified_exports.preview(body))
                 if path == "/api/export/unified/build":

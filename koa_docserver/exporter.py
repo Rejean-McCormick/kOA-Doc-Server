@@ -28,7 +28,7 @@ def _json(obj: Any) -> bytes:
     return (json.dumps(obj, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8")
 
 
-def check_export_request(request: dict, sources: Sources) -> tuple[list, str, bool, str, int, list]:
+def check_export_request(request: dict, sources: Sources, explorer_view=None) -> tuple[list, str, bool, str, int, list]:
     if not isinstance(request, dict):
         raise ValueError("Invalid request body")
     historical_option(request)
@@ -48,7 +48,13 @@ def check_export_request(request: dict, sources: Sources) -> tuple[list, str, bo
     if type(mb) is not int or not (5 <= mb <= 200):
         raise ValueError("Allowed budget: 5–200 MiB")
     cats = request.get("categories", [])
-    allowed_cat = {c.get("id") for c in sources.catalog.categories}
+    if "explorer_groups_revision" in request:
+        explorer_view = explorer_view if explorer_view is not None else sources.explorer_groups.public()
+        if request["explorer_groups_revision"] != explorer_view["revision"]:
+            raise ValueError("Explorer groups changed. Refresh the workspace before exporting.")
+        allowed_cat = {c["id"] for c in sources.explorer_groups.effective(explorer_view)}
+    else:
+        allowed_cat = {c.get("id") for c in sources.catalog.categories}
     if not isinstance(cats, list) or any(not isinstance(x, str) or x not in allowed_cat for x in cats):
         raise ValueError("Invalid categories")
     return entries, profile, is_context, compression, mb, sorted(set(cats))
@@ -56,7 +62,8 @@ def check_export_request(request: dict, sources: Sources) -> tuple[list, str, bo
 
 def build_export(request: dict, sources: Sources, export_dir: Path, framework: dict | None = None,
                  wiki_manager: WikiManager | None = None) -> dict:
-    entries, profile, is_context, compression, mb, cats = check_export_request(request, sources)
+    explorer_view = sources.explorer_groups.public() if "explorer_groups_revision" in request else None
+    entries, profile, is_context, compression, mb, cats = check_export_request(request, sources, explorer_view)
     include_history = historical_option(request)
     scope_excluded = []
     include_wikis = request.get("include_wikis", False)
@@ -77,6 +84,9 @@ def build_export(request: dict, sources: Sources, export_dir: Path, framework: d
     ctx_truncated = False
     opts = {"compression": compression, "profile": profile, "max_mb": mb, "max_files": TOTAL_FILES_MAX, "max_file_bytes": PER_FILE_CAP}
     selection = {"categories": cats, "repositories": [r["id"] for r in entries], "profile": profile, "context": is_context, "compression": compression, "max_mb": mb, "include_wikis": include_wikis, "include_history": include_history}
+    if explorer_view is not None:
+        selection["explorer_groups_revision"] = explorer_view["revision"]
+        selection["explorer_groups"] = [g for g in sources.explorer_groups.effective(explorer_view) if g["id"] in cats]
     manifest = {
         "format": "koa.doc-server.export.v1", "type": "document-context" if is_context else "document-archive",
         "generated_at": iso_now(),

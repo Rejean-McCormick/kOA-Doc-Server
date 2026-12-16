@@ -52,3 +52,20 @@
 
 /* Simple exports — advanced controls keep their original layout. */
 .simple-export-panel{margin-bottom:18px}.simple-selection-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.simple-selection-head strong{margin-right:auto}.simple-repositories{display:flex;flex-wrap:wrap;gap:6px;max-height:230px;overflow:auto;padding:8px 0}.simple-content{border:0;padding:12px 0;margin:12px 0;display:grid;gap:10px}.simple-content legend{font-weight:700}.simple-content label{display:flex;align-items:center;gap:8px}.advanced-export-panel>summary{cursor:pointer;font-weight:700;padding:14px 16px;border:1px solid currentColor;border-radius:8px}.advanced-export-panel[open]>summary{margin-bottom:16px}.simple-export-panel #simple-result{overflow-wrap:anywhere}
+
+/* Large working contexts: natural height and full grid width, no nested scroll. */
+.category-card.category-wide{grid-column:1/-1}
+.category-card.category-wide .cat-items{max-height:none;overflow:visible;padding-right:0;gap:9px}
+.category-card.category-wide .repo-chip{font-size:11px;padding:8px 10px}
+.category-card.category-wide .repo-chip span:last-child{white-space:normal;overflow-wrap:anywhere;min-width:0}
+
+/* Local group editing; keep membership cards fully expanded. */
+#page-explorer .head-action,.group-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.group-edit-toolbar{margin-bottom:16px;border:1px solid var(--brand);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.group-edit-toolbar h3,.group-dialog-head h3{margin:0 0 6px}.group-edit-toolbar p{margin:4px 0}.group-edit-toolbar .group-actions{margin-left:auto}
+#group-edit-error{color:#a03535;width:100%;margin:0}#group-edit-error:empty,#group-warning:empty{display:none}#group-warning:not(:empty){padding:8px 0}
+.group-edit-card .cat-head{flex-wrap:wrap}.group-edit-card .cat-name-wrap{min-width:180px;flex:1}.group-edit-card .cat-items{max-height:none;overflow:visible}
+.group-member{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:3px 5px 3px 9px;background:var(--body);font-size:12px;max-width:100%;overflow-wrap:anywhere}
+.group-member button{border:0;background:transparent;color:var(--muted);font-size:18px;line-height:1;padding:4px;min-width:26px;min-height:26px;border-radius:4px}.group-member button:hover,.group-danger:hover{background:#fceaea;color:#a03535}
+#group-dialog{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 70px #0003;padding:22px;color:var(--ink);background:var(--surface)}
+#group-dialog::backdrop{background:#17322d80}.group-dialog-head,.group-picker-head{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}.group-picker-head strong{margin-right:auto}.group-picker{max-height:36vh;overflow:auto;border:1px solid var(--line);border-radius:8px;margin:8px 0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0}.group-picker-row{display:flex;align-items:center;gap:9px;padding:10px;border-bottom:1px solid var(--line);cursor:pointer;min-width:0}.group-picker-row span{overflow-wrap:anywhere;min-width:0}.group-picker-row small{display:block;color:var(--muted);font-size:10px}.group-picker-row input{accent-color:var(--brand);flex-shrink:0}.group-dialog-footer{justify-content:flex-end}.group-edit-grid{margin-bottom:16px}

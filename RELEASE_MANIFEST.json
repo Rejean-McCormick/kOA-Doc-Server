@@ -79,8 +79,8 @@
     },
     {
       "path": "README.md",
-      "size": 18127,
-      "sha256": "22f555ec82f9d9d408f48dc35b8a85ef95f720c462aeafc3b375c376880853c8"
+      "size": 19789,
+      "sha256": "0933f753aa09dbbbed5fa544f6595a603a86de5281f4875e470af72ff0b33001"
     },
     {
       "path": "VERIFIER_DOC_SERVER.cmd",
@@ -1344,8 +1344,8 @@
     },
     {
       "path": "data/catalog.language-domains.v1.json",
-      "size": 3725,
-      "sha256": "bdd1461db4192ad831e533e1c603a5ad8cca0a9d3fcf8a03d4d8af39927b045c"
+      "size": 6234,
+      "sha256": "c795d5f96d0387703438d8d1b7e9c574851e327a87299c916c31e214ce303b06"
     },
     {
       "path": "data/documentary-sources.v1.json",
@@ -1464,8 +1464,13 @@
     },
     {
       "path": "koa_docserver/core.py",
-      "size": 28787,
-      "sha256": "edf395b9d6ff2f46965019b2fb18198293f8a9459d59a96de202fc326bad01d5"
+      "size": 28909,
+      "sha256": "8afb816ad6e23485a6fc77d3ed608555b37a644f3da34f897ef68c8798c630ff"
+    },
+    {
+      "path": "koa_docserver/explorer_groups.py",
+      "size": 6093,
+      "sha256": "7d675027bdfc0ecdd7f03c5f8d606f427a772d1d297d8e29ba9ef9e584a50d38"
     },
     {
       "path": "koa_docserver/export_policy.py",
@@ -1474,8 +1479,8 @@
     },
     {
       "path": "koa_docserver/exporter.py",
-      "size": 16261,
-      "sha256": "82c07bb6e90e00aa4d109fe42a6d9715e2476b7bf06253dc3004d547e6d6bc63"
+      "size": 17057,
+      "sha256": "4e2df2c73ac1f2b76f6fb5983f65cd8e2ab06d7dc9fc4080386ae1eb15d474ae"
     },
     {
       "path": "koa_docserver/file_index.py",
@@ -1499,8 +1504,8 @@
     },
     {
       "path": "koa_docserver/server.py",
-      "size": 19789,
-      "sha256": "d9913fae36436b4d7b6ad82c928ba25bf797b9a89e8f26c9fd492cf9b2486d00"
+      "size": 20115,
+      "sha256": "2bc728027ecad08a8e02b1f2981431253d2d949cf93ba3831d15377429e96729"
     },
     {
       "path": "koa_docserver/smartdump_delivery.py",
@@ -1580,12 +1585,17 @@
     {
       "path": "tests/test_doc_server.py",
       "size": 10218,
-      "sha256": "eb0ac7ca12b9569c28781846c15d07392d2228fd8e2da3ecb5ddd396b92f10cb"
+      "sha256": "9fa1c387989bbbb657ddaf203b8bad0c7eeab30b2d10c7ea15582c5b1d653464"
     },
     {
       "path": "tests/test_embedded_smartdump.py",
       "size": 3659,
       "sha256": "8e9e739c9d73c91748e1d84b15c8c88ba57cb21f01f9c96eb6a7b8c884b435ba"
+    },
+    {
+      "path": "tests/test_explorer_groups.py",
+      "size": 3724,
+      "sha256": "8fcee5fb8a67046bbdaa0915253d41a14604b31b70d2af7fab43354427374ed8"
     },
     {
       "path": "tests/test_export_history_policy.py",
@@ -1604,8 +1614,8 @@
     },
     {
       "path": "tests/test_language_domains.py",
-      "size": 3899,
-      "sha256": "53f3e54bfa9dafdaed4e85364393aa14a62e85fed011f2a29948e0aac6a4f5da"
+      "size": 6315,
+      "sha256": "1e038b499f9f972e8888426cb338865715c1a5128b3225862cf3ff1148cea4a5"
     },
     {
       "path": "tests/test_path_reconciliation.py",
@@ -1640,7 +1650,7 @@
     {
       "path": "tests/test_smartdump_surveyor.py",
       "size": 8641,
-      "sha256": "d2357667c67d9abc3ac79023951e9d48b9722e317c5619fa532a91ead442b668"
+      "sha256": "663e2471346b16f5a3c4a51c7d388339d6b19af729bce41f63d419a6deaffc92"
     },
     {
       "path": "tests/test_structured_export.py",
@@ -1679,18 +1689,18 @@
     },
     {
       "path": "web/app.css",
-      "size": 24597,
-      "sha256": "926bf7d8535c84c23654f9007851bd4cc4f39f8608c1368a56a965d8d528d2f6"
+      "size": 27266,
+      "sha256": "885624e361d9a7e8ca7b81bb86ae6dab53cf746fc4d938abf7887c8d6e430198"
     },
     {
       "path": "web/app.js",
-      "size": 26850,
-      "sha256": "6aac990763806385444bb048aa35c869e7aea9c9cdfb7b1586f6e4501c9dd9eb"
+      "size": 35410,
+      "sha256": "31d662c7f874f16dc3f1435c8220fffcabf90088ea9c1369fae9ff57325f6d22"
     },
     {
       "path": "web/index.html",
-      "size": 36603,
-      "sha256": "676b097e2706d2ab0a10356862693a8e68966124a17ad2f8d56436ffb31092c1"
+      "size": 38702,
+      "sha256": "2da601850489b9ac8dcfb3e419d8a7859299e208fcc634c79245ab3eea6f796e"
     },
     {
       "path": "web/logo.svg",
