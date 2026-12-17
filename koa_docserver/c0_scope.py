@@ -26,10 +26,14 @@ def _identity_without_root(row, filename):
             and re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', row['github_repo']) is not None)
 
 
-def official_code_scope(portfolio):
+def load_c0_declarations(portfolio):
+    """Read the same validated live C0 declarations for code and catalogue use.
+
+    No root discovery, snapshot aliases or bundled fallback may authorize code.
+    """
     root=Path(portfolio).resolve(strict=True)
     base=root/C0
-    rows=[]; hashes={}; seen=set(); paths=set(); ids=set(); found=[]; missing=[]
+    rows=[]; hashes={}; seen=set(); paths=set()
     policy,_=load_documentary_policy(root)
     for filename,fmt in REGISTERS:
         p=base/filename
@@ -48,25 +52,36 @@ def official_code_scope(portfolio):
             if k in seen: raise ValueError('Duplicate C0 repository identity: '+name)
             seen.add(k)
             if policy.get(k,{}).get('status') in INACTIVE_DOCUMENTARY_STATUSES: continue
-            id=normalize_slug(name.split('/')[-1])
-            if id.casefold() in ids: id=normalize_slug(name.replace('/','-'))
-            if id.casefold() in ids: raise ValueError('Duplicate C0 artifact ID: '+name)
-            ids.add(id.casefold())
-            item={'id':id,'repository':name,'register':filename}
-            if _identity_without_root(row, filename):
-                missing.append({**item, 'paths': [], 'reason': 'LOCAL_ROOT_UNKNOWN',
-                                'declared_local_root': 'Unknown'})
-                continue
-            parts=PureWindowsPath(row['local_root']).relative_to(PureWindowsPath('C:/mycode')).parts
-            if any(x.casefold() in {'_references','.git'} for x in parts):
-                raise ValueError('External or Git metadata path in C0 registry: '+name)
-            p=windows_rebase(row['local_root'],root)
-            pk=str(p).casefold()
-            if pk in paths: raise ValueError('Duplicate C0 checkout path: '+str(p))
-            paths.add(pk)
-            if _safe_root(p,root): found.append({**item,'root':str(p.resolve())})
-            else: missing.append({**item,'paths':[str(p)]})
-    return {'authority':{'root':str(base),'sha256':hashes},'code':found,'missing':missing}
+            if not _identity_without_root(row, filename):
+                parts=PureWindowsPath(row['local_root']).relative_to(PureWindowsPath('C:/mycode')).parts
+                if any(x.casefold() in {'_references','.git'} for x in parts):
+                    raise ValueError('External or Git metadata path in C0 registry: '+name)
+                pk=str(windows_rebase(row['local_root'],root)).casefold()
+                if pk in paths: raise ValueError('Duplicate C0 checkout path: '+pk)
+                paths.add(pk)
+            rows.append((filename,row))
+    return rows, {'root':str(base),'sha256':hashes}
+
+
+def official_code_scope(portfolio):
+    root=Path(portfolio).resolve(strict=True)
+    rows, authority=load_c0_declarations(root)
+    ids=set(); found=[]; missing=[]
+    for filename,row in rows:
+        name=row['github_repo']
+        id=normalize_slug(name.split('/')[-1])
+        if id.casefold() in ids: id=normalize_slug(name.replace('/','-'))
+        if id.casefold() in ids: raise ValueError('Duplicate C0 artifact ID: '+name)
+        ids.add(id.casefold())
+        item={'id':id,'repository':name,'register':filename}
+        if _identity_without_root(row, filename):
+            missing.append({**item, 'paths': [], 'reason': 'LOCAL_ROOT_UNKNOWN',
+                            'declared_local_root': 'Unknown'})
+            continue
+        p=windows_rebase(row['local_root'],root)
+        if _safe_root(p,root): found.append({**item,'root':str(p.resolve())})
+        else: missing.append({**item,'paths':[str(p)]})
+    return {'authority':authority,'code':found,'missing':missing}
 
 
 def selected_code_scope(scope, repositories):

@@ -19,10 +19,10 @@
     const selected = select.value; const btn = $('sd-preview'); btn.disabled = true;
     plan.textContent = 'Resolving roots…';
     try {
-      const data = await postJson('/api/smartdump/preview', {profile:selected});
+      const data = await postJson('/api/smartdump/preview', {profile:selected,mode:$('sd-mode').value,documents:$('sd-docs').value});
       if (select.value !== selected) return;
       preview = data;
-      const lines = ['C0 authority: '+data.plan.authority.root,'Declared code roots:',...data.plan.code.map(r=>`  ${r.id}: ${r.root}`),'Data inventory roots:',...data.plan.inventory.map(r=>`  ${r.id}: ${r.root}`),'Missing roots:',...data.plan.missing.map(r=>`  ${r.id}: ${(r.paths||[]).join(' | ')}`),`Matched documentation projects: ${data.document_repositories.length}`];
+      const lines = ['C0 authority: '+data.plan.authority.root,'Declared code roots:',...data.plan.code.map(r=>`  ${r.id}: ${r.root}`),'Data inventory roots:',...data.plan.inventory.map(r=>`  ${r.id}: ${r.root}`),'Missing roots:',...data.plan.missing.map(r=>`  ${r.id}: ${(r.paths||[]).join(' | ')}`),`Requested documentation projects: ${data.document_repositories.length}`];
       plan.textContent = lines.join('\n'); build.disabled = running;
     } catch (e) { plan.textContent = 'Preview failed: '+e.message; }
     finally { btn.disabled = false; }

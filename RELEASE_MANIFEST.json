@@ -1,6 +1,6 @@
 {
   "format": "koa.doc-server.release.v1",
-  "version": "1.4.3",
+  "version": "1.4.5",
   "files": [
     {
       "path": "DOC_SERVER.pyw",
@@ -19,8 +19,8 @@
     },
     {
       "path": "LIRE_EN_PREMIER.txt",
-      "size": 1481,
-      "sha256": "f285b21c5c850c7e73a698160bebe81b4fe747d740aa8adfed9077e88961ba5d"
+      "size": 1490,
+      "sha256": "fc378d3a4f654a58bb86a142ba2dd0fa25dd24d8ec097e86623a586e234d13ac"
     },
     {
       "path": "MULTiSmartDump/Profil_Reprise_kOA/profil.json",
@@ -34,13 +34,13 @@
     },
     {
       "path": "MULTiSmartDump/Profil_Reprise_kOA/reprise.py",
-      "size": 16089,
-      "sha256": "29005cd6d4245d2f952acb7a3b4a5bfb0511a8567249cc4200d1fc2faf2f1260"
+      "size": 16279,
+      "sha256": "d7c2869742a8d8d5fa8f1f43609912e654ab1b6fca226704af853932bc54c68a"
     },
     {
       "path": "MULTiSmartDump/Profil_Reprise_kOA/test_reprise.py",
-      "size": 6027,
-      "sha256": "cb0bfd13cc208c522d79f6afdaae01d1f2c52bebca9df48355521057dc25e9ef"
+      "size": 6940,
+      "sha256": "75b8ab543a30aa31771fb9fa242d1237f42fed5ea19c5b38771cb3600f4ece0f"
     },
     {
       "path": "MULTiSmartDump/README.md",
@@ -79,8 +79,8 @@
     },
     {
       "path": "README.md",
-      "size": 19789,
-      "sha256": "0933f753aa09dbbbed5fa544f6595a603a86de5281f4875e470af72ff0b33001"
+      "size": 20390,
+      "sha256": "bdfda2cc02918d37188e96b76e3cb862c315df6aa96f077f97c1bb9407f038de"
     },
     {
       "path": "VERIFIER_DOC_SERVER.cmd",
@@ -90,7 +90,7 @@
     {
       "path": "VERSION",
       "size": 6,
-      "sha256": "bd31e8d9cf8d14a1e9e3fdf3b9f6a524819aed0d1b14627523c6765767c7d8f1"
+      "sha256": "f43a0292c674542a2d676a0f4f588a7ffbe1cbac25090df344b12ff1279f7820"
     },
     {
       "path": "ai_corpus/manifest.json",
@@ -1338,6 +1338,11 @@
       "sha256": "eb660dfaa921da20654fae60e30bb8952a2b0ec904e2f832a2f83692bdba81d8"
     },
     {
+      "path": "audit_catalog.py",
+      "size": 4333,
+      "sha256": "2e1abcf6b56ff30178085e71fba8671479f739832cf995d034dbfbddcb7deb6f"
+    },
+    {
       "path": "data/catalog.fallback.v1.json",
       "size": 19914,
       "sha256": "81d47ad2087398e2f362d6972e73c4b6c9c117f436592896ea4ed3d403f4e549"
@@ -1349,8 +1354,8 @@
     },
     {
       "path": "data/documentary-sources.v1.json",
-      "size": 3559,
-      "sha256": "67814134980dc8ed56225fa0943a2fb51d0bc9c5ffc0aafd704fb206d54ae370"
+      "size": 5322,
+      "sha256": "3186c7014ecb13b2689bb7b6292d24ed8508787b25a59a81e589c3730774ebd7"
     },
     {
       "path": "data/inventory-roots.v1.json",
@@ -1435,7 +1440,7 @@
     {
       "path": "koa_docserver/__init__.py",
       "size": 76,
-      "sha256": "feb6ac60effc4c2345d6b7c1f18761fa106c238125304ba38046d8793993154f"
+      "sha256": "3386ecf6cbeec0d467655a8451821c61020b3d850534cd5142904cdeb6424261"
     },
     {
       "path": "koa_docserver/ai_docs.py",
@@ -1449,8 +1454,8 @@
     },
     {
       "path": "koa_docserver/c0_scope.py",
-      "size": 5086,
-      "sha256": "5b351077d6f35dbeaf9b944d4ceff2349df81bd07615e2d49637e2026523a2b0"
+      "size": 5586,
+      "sha256": "139e35944ada894180fb213c61de8f2fb800955dc19607e1273e7377f08c4ba2"
     },
     {
       "path": "koa_docserver/content_classification.py",
@@ -1464,13 +1469,13 @@
     },
     {
       "path": "koa_docserver/core.py",
-      "size": 28909,
-      "sha256": "8afb816ad6e23485a6fc77d3ed608555b37a644f3da34f897ef68c8798c630ff"
+      "size": 36883,
+      "sha256": "5c9978e98285f6139d4bc36b1ff357b90272fff3ab8527e8bfb5ad67e1792b4c"
     },
     {
       "path": "koa_docserver/explorer_groups.py",
-      "size": 6093,
-      "sha256": "7d675027bdfc0ecdd7f03c5f8d606f427a772d1d297d8e29ba9ef9e584a50d38"
+      "size": 6257,
+      "sha256": "28833a45d5a4e1fd2757da70425c718b45acbb4cd09b36941abbcc1161c16712"
     },
     {
       "path": "koa_docserver/export_policy.py",
@@ -1509,8 +1514,8 @@
     },
     {
       "path": "koa_docserver/smartdump_delivery.py",
-      "size": 18598,
-      "sha256": "dde8fae3684ae92e322ed4d2f5de7914a9463d663e7c8ec94e5bfb621dde2214"
+      "size": 19179,
+      "sha256": "f0944da6beb3a140a19dc668324b79cf7982c25b9f500b239f7e96ad5bca2087"
     },
     {
       "path": "koa_docserver/smartdump_import.py",
@@ -1550,7 +1555,7 @@
     {
       "path": "run.py",
       "size": 1772,
-      "sha256": "787d11f66c8de2b2a09680fc9ab28210b8d1f9ec1ae347926c247536d249db96"
+      "sha256": "b925caf6753e33628283d002eccee0fbc0442d580d6de3ee6e1680e5f6884488"
     },
     {
       "path": "tests/test_ai_docs.py",
@@ -1618,6 +1623,11 @@
       "sha256": "1e038b499f9f972e8888426cb338865715c1a5128b3225862cf3ff1148cea4a5"
     },
     {
+      "path": "tests/test_live_c0_catalog.py",
+      "size": 4983,
+      "sha256": "d4b7f1667d9eb6229a9f96eafa302d086327174f07f6cdccf63337994fc7a039"
+    },
+    {
       "path": "tests/test_path_reconciliation.py",
       "size": 7354,
       "sha256": "ded1dc0dcbe3929d4ff2c1f5ab205410311984f18623bf51eff250df7b93b45b"
@@ -1644,8 +1654,8 @@
     },
     {
       "path": "tests/test_smartdump_delivery.py",
-      "size": 6836,
-      "sha256": "56c35eef9ba311a4bee15074f116a09fde5944df39219eb598f5d369278b5b7d"
+      "size": 7877,
+      "sha256": "0e9f996cbafbd355f5ef551cf690f2d16f4468e91276a861a1826eaae89737f2"
     },
     {
       "path": "tests/test_smartdump_surveyor.py",
@@ -1680,7 +1690,7 @@
     {
       "path": "verify_release.py",
       "size": 1091,
-      "sha256": "7a76a6d819efb45cf628b616a09748d492a8daca6d5aabe0000d72195520d647"
+      "sha256": "09c816510b5ab3fc9165ec49ef3af4f3438ef7070259f6127245cec82f481e9f"
     },
     {
       "path": "web/ai-docs-ui.js",
@@ -1694,13 +1704,13 @@
     },
     {
       "path": "web/app.js",
-      "size": 35410,
-      "sha256": "31d662c7f874f16dc3f1435c8220fffcabf90088ea9c1369fae9ff57325f6d22"
+      "size": 35783,
+      "sha256": "2ce5ffee0734d2df82fb52a3577f621149dd7927d4d11ceb8505c059fbf84f1f"
     },
     {
       "path": "web/index.html",
-      "size": 38702,
-      "sha256": "2da601850489b9ac8dcfb3e419d8a7859299e208fcc634c79245ab3eea6f796e"
+      "size": 38799,
+      "sha256": "7eb20184fc20671f07bf2b98dc7d7ceb07403e94a994eac4125ec9077053bea5"
     },
     {
       "path": "web/logo.svg",
@@ -1709,8 +1719,8 @@
     },
     {
       "path": "web/smartdump-delivery-ui.js",
-      "size": 6205,
-      "sha256": "da8df6c8edd5ed6a19d3cc40e5659de09b38d4e5dcc33891464c96a4ce77665b"
+      "size": 6260,
+      "sha256": "2f9a26e00852585e0f74eebf6a7475350c91278b692528496bfa920ded8a5395"
     },
     {
       "path": "web/structured-export-ui.js",

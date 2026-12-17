@@ -67,8 +67,8 @@ class SmartDumpDelivery:
     def _selection_args(self, ids):
         return [arg for rid in ids for arg in ('--repository',self.sources.catalog.repo_by_id[rid]['full_name'])] if ids is not None else []
 
-    def _plan(self,p,ids=None):
-        result=subprocess.run(self._command(p,'--plan',*self._selection_args(ids)), **quiet_process_kwargs(),cwd=p, capture_output=True, encoding='utf-8',errors='replace',timeout=60,check=False,env=dict(os.environ,PYTHONIOENCODING='utf-8',PYTHONUTF8='1'))
+    def _plan(self,p,ids=None,mode="tout"):
+        result=subprocess.run(self._command(p,'--plan','--mode',mode,*self._selection_args(ids)), **quiet_process_kwargs(),cwd=p, capture_output=True, encoding='utf-8',errors='replace',timeout=60,check=False,env=dict(os.environ,PYTHONIOENCODING='utf-8',PYTHONUTF8='1'))
         if result.returncode: raise RuntimeError('SmartDump plan failed: '+result.stderr[-600:])
         try: plan=json.loads(result.stdout)
         except ValueError as exc: raise RuntimeError('Incompatible SmartDump plan output') from exc
@@ -103,9 +103,15 @@ class SmartDumpDelivery:
         hashes=self._fingerprints(p)
         ids=self._selected_ids(body)
         if ids is not None and p.name!='Profil_Reprise_kOA': raise ValueError('Selected export requires the bundled kOA profile')
-        plan=self._plan(p,ids)
+        mode=body.get('mode','code' if ids is not None else 'tout')
+        if mode not in MODES or (ids is not None and mode!='code'): raise ValueError('Invalid preview mode')
+        plan=self._plan(p,ids,mode)
         if self._fingerprints(p)!=hashes: raise RuntimeError('Profile changed during preview')
-        return {'profile':p.name,'plan':plan,'fingerprints':hashes,'plan_sha256':plan_digest(plan),'document_repositories':ids if ids is not None else self._doc_ids(plan)}
+        docs = body.get('documents', 'profile')
+        if docs not in ('none','profile','all'): raise ValueError('Invalid document scope')
+        document_ids = [] if docs == 'none' else (ids if ids is not None else
+                         sorted(self.sources.catalog.repo_by_id) if docs == 'all' else self._doc_ids(plan))
+        return {'profile':p.name,'plan':plan,'fingerprints':hashes,'plan_sha256':plan_digest(plan),'document_repositories':document_ids}
 
     def start(self,body):
         if body.get('confirm')!=CONFIRM: raise ValueError('Explicit delivery confirmation missing')
@@ -133,7 +139,7 @@ class SmartDumpDelivery:
         def worker():
             tmp=None
             try:
-                plan=self._plan(p,selected_ids)
+                plan=self._plan(p,selected_ids,mode)
                 if self._fingerprints(p)!=hashes or plan_digest(plan)!=body.get('plan_sha256'): raise RuntimeError('Profile or source plan changed after confirmation; preview again')
                 self.export_dir.mkdir(parents=True,exist_ok=True)
                 out=self.export_dir.resolve()
@@ -195,14 +201,14 @@ class SmartDumpDelivery:
                             values={'progress':dict(doc_progress)}
                             if 'current' in kw: values['current']=str(kw['current'])[:400]
                             update(**values)
-                        ids=selected_ids if selected_ids is not None else self._doc_ids(plan)
+                        ids=selected_ids if selected_ids is not None else (sorted(self.sources.catalog.repo_by_id) if docs=='all' else self._doc_ids(plan))
                         if not ids:
                             partial=True; doc_summary={'status':'PARTIAL','reason':'No catalog projects matched profile roots'}
                         else:
                             req={'confirm':'EXPORT TOTAL STRUCTURE','scope':'selected','repositories':ids,'include_wikis':wikis,'include_history':history,'max_mb':budget}
                             wiki_roots={Path(r['root']).resolve() for r in plan['code']}
-                            if selected_ids is not None:
-                                # Include wikis only for selected resolved documentary owners or selected C0 roots.
+                            if selected_ids is not None or docs=='all':
+                                # Include wikis only for explicit resolved documentary owners or selected C0 roots.
                                 wiki_roots.update(Path(local).resolve() for rid in ids
                                     if (local:=self.sources.registry.resolve(self.sources.catalog.repo_by_id[rid]['full_name'])) is not None)
                             res=build_structured_export(req,self.sources,self.local_wikis,work/'docs',document_progress, allowed_wiki_repo_roots=wiki_roots)

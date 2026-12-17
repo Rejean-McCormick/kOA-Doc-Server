@@ -1,6 +1,6 @@
 {
   "format": "koa.ecosystem.documentary-sources.v1",
-  "as_of": "2026-11-26",
+  "as_of": "2026-12-16",
   "scope": "Supplementary documentary source lifecycle and selection policy; not canonical Git identities, GitSink permissions, or qualification.",
   "observations": [
     {
@@ -68,6 +68,44 @@
         "LocalSnapshot/uckk-moodle",
         "Rejean-McCormick/UCKK-Ops-Console"
       ]
+    },
+    {
+      "catalog_identity": "LocalSnapshot/KeyFlow(formulaires)",
+      "status": "active",
+      "local_root": "C:\\mycode\\KeyFlow",
+      "evidence_status": "OBSERVED_SNAPSHOT",
+      "source": "Owner-supplied snapshot index dated 2026-12-16; historical catalogue identity retained for compatibility. Documentary root only; no GitHub identity, local HEAD or code export authorization inferred.",
+      "source_evidence": {
+        "archive": "KeyFlow_Code_snapshot.zip",
+        "sha256": "454d5de3b65c5854d84653bf5664f5f5f6ab534d2a2204ad30e23ab2de01a665",
+        "file_count": 91,
+        "observed_on": "2026-12-16"
+      },
+      "github_identity": null,
+      "git_origin_verified": false,
+      "exact_revision_verified": false,
+      "qualification_authority": false,
+      "publication_authority": false,
+      "display_name": "KeyFlow"
+    },
+    {
+      "catalog_identity": "LocalSnapshot/LevelUpDiag_EncyK",
+      "status": "active",
+      "local_root": "C:\\mycode\\EncyKlopedia\\LevelUpDiag-EncyK",
+      "evidence_status": "OBSERVED_SNAPSHOT",
+      "source": "Owner-supplied snapshot index dated 2026-12-16; historical catalogue identity retained for compatibility. Documentary root only; no GitHub identity, local HEAD or code export authorization inferred.",
+      "source_evidence": {
+        "archive": "znapshot_LevelUpDiag-EncyK_12161858.zip",
+        "sha256": "53db88259d6ab7e4f08267ffc84424563046227ba50247d062264e6329860d97",
+        "file_count": 82,
+        "observed_on": "2026-12-16"
+      },
+      "github_identity": null,
+      "git_origin_verified": false,
+      "exact_revision_verified": false,
+      "qualification_authority": false,
+      "publication_authority": false,
+      "display_name": "LevelUpDiag-EncyK"
     }
   ],
   "selection_policy": {

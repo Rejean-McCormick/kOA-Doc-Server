@@ -115,6 +115,11 @@ class Catalog:
         self._add_snapshot_only()
         self.documentary_policy, self.documentary_policy_source = load_documentary_policy(self.root)
         self._reconcile_documentary_sources()
+        self.c0_rows, self.c0_authority, self.c0_warning = documentary_c0(self.root)
+        self.id_aliases = {}
+        self.snapshot_aliases = {}
+        if self.c0_authority:
+            self._project_c0_inventory()
         self.repo_by_id: dict[str, dict] = {}
         for cat in self.categories:
             for entry in cat.get("repositories", []):
@@ -197,8 +202,92 @@ class Catalog:
                         if current is not None and self.documentary_policy.get(target.casefold(), {}).get('status') not in INACTIVE_DOCUMENTARY_STATUSES:
                             entries.setdefault(current['id'], current)
                 else:
+                    if rule.get('display_name'):
+                        entry = {**entry, 'display_name': rule['display_name']}
                     entries.setdefault(entry['id'], entry)
             category['repositories'] = list(entries.values())
+
+    def _project_c0_inventory(self) -> None:
+        """Project live C0 identities into the catalogue, not into Kristal files.
+
+        Only an exact registered identity or an exact declared path of a
+        LocalSnapshot alias is reconciled. Never infer from a folder basename.
+        """
+        entries = {}
+        for category in self.categories:
+            for entry in category.get('repositories', []):
+                entries.setdefault(entry['full_name'].casefold(), entry)
+        registered = {row['github_repo'].casefold(): (filename, row)
+                      for filename, row in self.c0_rows}
+        paths = {windows_root_key(row['local_root']): key for key, (_, row) in registered.items()
+                 if windows_root_key(row['local_root'])}
+        aliases = {}
+        for key, snapshot in self.snapshot_index.items():
+            if key.startswith('localsnapshot/') and key in entries:
+                target = paths.get(windows_root_key(snapshot.get('local_root')))
+                if target:
+                    aliases[key] = target
+        canonical = {}
+        used_ids = {entry['id'] for entry in entries.values()}
+        for key, (filename, row) in registered.items():
+            matching = sorted(k for k, target in aliases.items() if target == key)
+            prior = entries.get(key) or next((entries[k] for k in matching), None)
+            if prior:
+                entry = dict(prior)
+            else:
+                rid = 'koa:c0:' + hashlib.sha256(key.encode('utf-8')).hexdigest()[:20]
+                if rid in used_ids:
+                    raise ValueError('Conflicting C0 catalogue ID: ' + rid)
+                used_ids.add(rid)
+                entry = {'id': rid}
+            entry.update(full_name=row['github_repo'],
+                         url=(row['github_url'] if 'github_url' in row else 'https://github.com/' + row['github_repo']),
+                         c0_register=filename,
+                         code_scope='C0_DECLARED' if windows_root_key(row['local_root']) else 'C0_ROOT_UNKNOWN')
+            for alias in matching:
+                old = entries[alias]
+                if old['id'] != entry['id']:
+                    self.id_aliases[old['id']] = entry['id']
+                self.snapshot_aliases.setdefault(key, self.snapshot_index[alias])
+            if key not in self.snapshot_index and key in self.snapshot_aliases:
+                entry['snapshot_key'] = self.snapshot_aliases[key].get('snapshot_key')
+                entry['snapshot_project'] = True
+            canonical[key] = entry
+        known_categories = {c.get('id') for c in self.categories}
+        for category in self.categories:
+            mapped = {}
+            for entry in category.get('repositories', []):
+                key = entry['full_name'].casefold()
+                key = aliases.get(key, key)
+                current = canonical.get(key, entry)
+                if key not in canonical:
+                    current = {**current, 'code_scope': 'NOT_REGISTERED_C0'}
+                elif category.get('id') == 'koa:docscope:smartdump-supplementary':
+                    continue  # Now explicitly classified in its C0 register.
+                mapped.setdefault(current['id'], current)
+            category['repositories'] = list(mapped.values())
+        # The actual C0 registers are distinct from thematic/native groups.
+        for filename, cid, label in (
+                ('repositories.json', 'koa:docscope:portefeuille-c0', 'C0 · Canonical repositories'),
+                ('additional-repositories.v1.json', 'koa:docscope:c0-additional', 'C0 · Additional repositories'),
+                ('companion-tools.v1.json', 'koa:docscope:c0-companions', 'C0 · Companion tools')):
+            members = [entry for key, entry in canonical.items() if registered[key][0] == filename]
+            if cid in known_categories:
+                next(c for c in self.categories if c.get('id') == cid)['repositories'] = members
+            elif members:
+                self.categories.append({'id': cid, 'label': label, 'default_selected': False,
+                    'repositories': members, 'diagnostic_components': []})
+        visible = {entry['full_name'].casefold() for cat in self.categories for entry in cat.get('repositories', [])}
+        orphans = [{**entry, 'code_scope': 'NOT_REGISTERED_C0'} for key, entry in entries.items()
+                   if key not in visible and key not in aliases and key not in registered]
+        if orphans:
+            cid = 'koa:docscope:smartdump-supplementary'
+            category = next((c for c in self.categories if c.get('id') == cid), None)
+            if category is None:
+                category = {'id': cid, 'label': 'Additional projects · SmartDump',
+                            'default_selected': False, 'repositories': [], 'diagnostic_components': []}
+                self.categories.append(category)
+            category['repositories'].extend(orphans)
 
     def selection(self, requested: list[str]) -> list[dict]:
         if not isinstance(requested, list) or len(requested) > 200:
@@ -220,7 +309,10 @@ class Catalog:
             "format": self.raw["format"], "kristal_version": self.raw.get("kristal_version"),
             "categories": visible_categories, "origin": "Kristal local" if self.path == self.native else "Bundled catalog (fallback)",
             "sha256": self.digest, "local_domains_sha256": self.local_domains_digest, "observations": self.raw.get("observations", []),
-            "warnings": self.raw.get("warnings", []) + ([self.warning] if self.warning else []),
+            "warnings": self.raw.get("warnings", []) + ([self.warning] if self.warning else []) + ([self.c0_warning] if self.c0_warning else []),
+            "c0_inventory_authority": self.c0_authority,
+            "id_aliases": self.id_aliases,
+            "c0_registered_repositories": len(self.c0_rows),
             "unique_repositories": sum(not hidden_project(r['full_name']) for r in self.repo_by_id.values()),
             "documentary_policy_source": self.documentary_policy_source,
             "smartdump_projects": len(self.snapshot_index),
@@ -265,6 +357,32 @@ def load_documentary_policy(root: Path) -> tuple[dict, str]:
         if valid:
             return rules, source
     raise ValueError('No valid documentary lifecycle policy')
+
+
+def windows_root_key(value):
+    """Case-insensitive exact Windows path key under the portfolio anchor."""
+    if not isinstance(value, str):
+        return None
+    try:
+        relative = PureWindowsPath(value).relative_to(PureWindowsPath('C:/mycode'))
+    except ValueError:
+        return None
+    if not relative.parts or any(part in ('.', '..') or any(c in part for c in '\x00:') or
+            part.casefold() in {'_references', '.git'} for part in relative.parts):
+        return None
+    return tuple(part.casefold() for part in relative.parts)
+
+
+def documentary_c0(root):
+    """Use live declarations when valid; never authorize code from fallback."""
+    from .c0_scope import C0, load_c0_declarations
+    if not (root / C0 / 'repositories.json').exists():
+        return [], None, None
+    try:
+        rows, authority = load_c0_declarations(root)
+        return rows, authority, None
+    except (OSError, ValueError, UnicodeError) as exc:
+        return [], None, 'Invalid live C0 inventory; using documentary fallback: ' + str(exc)
 
 
 def _valid_inventory_row(row):
@@ -314,14 +432,14 @@ class Registry:
         self.inventory_source = 'explicit' if inventory is not None else 'bundled'
         rows = inventory
         if rows is None:
-            canonical = self.root / 'kOA_Digital_Ecosystem' / 'kOA_Digital_Ecosystem' / 'docs' / 'inventory' / 'repositories.json'
-            live = load_json(canonical)
-            if isinstance(live, list) and live and all(_valid_inventory_row(r) for r in live) and len({r['github_repo'].casefold() for r in live}) == len(live) and within(canonical, self.root):
-                rows = live
+            declarations, authority, _ = documentary_c0(self.root)
+            if authority:
+                rows = [row for _, row in declarations]
                 self.inventory_source = 'C0-local'
             else:
                 rows = load_json(DATA / "inventory-roots.v1.json", [])
-        self.inventory = {r["github_repo"].casefold(): r for r in rows if isinstance(r, dict) and r.get("github_repo") and r.get("local_root")}
+        self.inventory = {r["github_repo"].casefold(): r for r in rows if _valid_inventory_row(r) and windows_root_key(r["local_root"])}
+
 
     def candidates(self, full_name: str) -> list[Path]:
         key = full_name.casefold()
@@ -334,6 +452,10 @@ class Registry:
         # Retain the snapshot as a fallback if the inventory checkout is absent.
         if key in self.inventory:
             out.append(windows_rebase(self.inventory[key]["local_root"], self.root))
+        rule = self.documentary_policy.get(key, {})
+        if rule.get('status') in {'active', 'local_archive_observed'} and windows_root_key(rule.get('local_root')):
+            # An explicit current documentary root supersedes historical paths.
+            return out + [windows_rebase(rule['local_root'], self.root)]
         if key == 'rejean-mccormick/grammatical-framework-audit':
             return [self.root / 'Grammatical-Framework' / 'gf-audit']
         snapshot = self.snapshot_index.get(key)
@@ -350,9 +472,14 @@ class Registry:
 
     def status(self, full_name: str) -> dict:
         p = self.resolve(full_name)
-        snapshot = self.snapshot_index.get(full_name.casefold())
+        key = full_name.casefold()
+        snapshot = self.snapshot_index.get(key)
+        rule_root = self.documentary_policy.get(key, {}).get('local_root')
+        declared = self.inventory.get(key, {}).get('local_root') or (
+            rule_root if windows_root_key(rule_root) else None) or (snapshot["local_root"] if snapshot else None)
         return {"present": bool(p), "location": str(p) if p else None,
-                "declared_location": snapshot["local_root"] if snapshot else None,
+                "declared_location": snapshot["local_root"] if snapshot else declared,
+                "effective_declared_location": declared,
                 "snapshot_observed": bool(snapshot),
                 "snapshot_at": snapshot.get("snapshot_at") if snapshot else None,
                 "snapshot_file_count": snapshot.get("file_count") if snapshot else None,
@@ -528,9 +655,20 @@ class Sources:
         self.root = Path(root)
         self.snapshot_index, self.snapshot_meta = load_snapshot_index(data_dir)
         self.catalog = Catalog(self.root, self.snapshot_index)
+        for key, rule in self.catalog.documentary_policy.items():
+            evidence = rule.get('source_evidence', {})
+            if (rule.get('status') == 'active' and key in self.snapshot_index
+                    and windows_root_key(rule.get('local_root')) and isinstance(evidence, dict)
+                    and isinstance(evidence.get('archive'), str) and isinstance(evidence.get('file_count'), int)):
+                self.snapshot_index[key] = {**self.snapshot_index[key],
+                    'local_root': rule['local_root'], 'snapshot_at': evidence.get('observed_on'),
+                    'file_count': evidence['file_count'], 'snapshot_zip': evidence['archive'],
+                    'source_archive': evidence['archive'], 'origin': 'C0 documentary source observation',
+                    'github_identity_verified': False}
+        self.snapshot_index.update({k: v for k, v in self.catalog.snapshot_aliases.items() if k not in self.snapshot_index})
         from .explorer_groups import ExplorerGroups
         self.explorer_groups = ExplorerGroups(self.catalog, data_dir)
-        self.registry = Registry(self.root, snapshot_index=self.snapshot_index)
+        self.registry = Registry(self.root, snapshot_index={**self.catalog.snapshot_aliases, **self.snapshot_index})
         self._cache: dict[tuple[str, str], tuple[float, list, list]] = {}
 
     def docs(self, rid: str, profile: str = "technical") -> list[dict]:

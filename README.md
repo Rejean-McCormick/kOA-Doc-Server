@@ -2,7 +2,7 @@
 
 **Local-first documentation, AI navigation and provenance-aware exports for the kOA ecosystem.**
 
-**Current maintenance release: 1.4.3 — simplified exports.** The conservative refactoring cycle is closed. Maintain the existing architecture; implement further changes only for demonstrated operational needs. See [validation and remaining limits](docs/07-VALIDATION.md#142-stable-reference--december-8-2026).
+**Current maintenance release: 1.4.5 — audited inventory and separate code/documentary scopes.** The advanced SmartDump panel can combine all registered code roots with the entire documentary catalogue without requesting code for documentary-only projects. Local-origin-only identities without an accessible GitHub repository are displayed without a broken link. The catalogue projects all three validated live C0 registers. Exact LocalSnapshot path aliases are reconciled with declared GitHub identities; documentary-only entries remain visible without gaining code export authorization. Current documentary root observations override obsolete SmartDump paths. The conservative refactoring cycle is closed. Maintain the existing architecture; implement further changes only for demonstrated operational needs. See [validation and remaining limits](docs/07-VALIDATION.md#142-stable-reference--december-8-2026).
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](#requirements) [![Local](https://img.shields.io/badge/HTTP-127.0.0.1-1e6864)](#security-and-boundaries) [![Framework](https://img.shields.io/badge/Kristal%20v11-optional-1e6864)](docs/02-STANDARD-KRISTAL-FRAMEWORK-V11.md)
 

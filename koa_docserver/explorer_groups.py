@@ -50,6 +50,9 @@ class ExplorerGroups:
             # original catalogue ID has disappeared after a catalogue update.
             if gid not in default_ids and not CUSTOM_ID.fullmatch(gid):
                 gid = 'koa:explorer:custom:' + hashlib.sha256(gid.encode()).hexdigest()[:32]
+            if loading:
+                aliases = getattr(self.catalog, 'id_aliases', {})
+                ids = list(dict.fromkeys(aliases.get(r, r) for r in ids))
             result.append(dict(id=gid,label=label.strip(),repository_ids=[r for r in ids if r in known]))
         return result
 

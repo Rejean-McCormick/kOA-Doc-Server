@@ -48,7 +48,7 @@
 <div class="main-column">
 <header class="topbar">
 <div class="crumb"><span class="crumb-root">kOA / Ecosystem</span><span class="crumb-chevron">›</span><span id="crumb-current">Explorer</span></div>
-<div class="top-actions"><span class="connection-dot"></span><span>Local server</span><span class="header-separator"></span><span class="version-label">DOC SERVER <b>1.4.3</b></span><button aria-label="Documentation" class="top-help" data-tab="guide" title="Open documentation">?</button></div>
+<div class="top-actions"><span class="connection-dot"></span><span>Local server</span><span class="header-separator"></span><span class="version-label">DOC SERVER <b>1.4.5</b></span><button aria-label="Documentation" class="top-help" data-tab="guide" title="Open documentation">?</button></div>
 </header>
 <main class="workarea">
 <div class="page-heading"><div><div class="eyebrow" id="page-eyebrow">ECOSYSTEM LIBRARY</div><h1 id="page-title">Your documentation, organized.</h1><p id="page-subtitle">Select repositories and prepare focused, traceable documentation for AI workflows.</p></div><div class="heading-emblem"><img alt="" src="/logo.svg"/></div></div>
@@ -129,13 +129,13 @@
 <div class="panel padded structured-export-panel" id="smartdump-delivery-panel">
 <div class="section-kicker">SMARTDUMP · REUSABLE PROFILES</div>
 <h3>Code, documentation &amp; data inventories</h3>
-<p>Use the embedded MULTiSmartDump engine with live C0 declared repository roots and profile filters. Third-party references are excluded. Optionally add a structured Doc Server archive. One local ZIP with hashes and explicit exclusions.</p>
+<p>Use the embedded MULTiSmartDump engine with live C0 declared repository roots and profile filters. Unregistered code roots and nested _references are excluded. Optionally add a structured Doc Server archive. One local ZIP with hashes and explicit exclusions.</p>
 <div class="structured-export-controls">
 <label>SmartDump profile <select id="sd-profile"></select></label>
 <button class="btn btn-light" id="sd-refresh" type="button">Refresh profiles</button>
 <label>SmartDump contents <select id="sd-mode"><option value="tout">Code + data inventories + reports</option><option value="code">Code snapshots</option><option value="donnees">Data inventories + reports</option></select></label>
-<label>Structured documentation <select id="sd-docs"><option value="profile">Declared C0 projects only</option><option value="none">No additional documentation archive</option></select></label>
-<label><input id="sd-wikis" type="checkbox"/> Also include local wikis linked to declared C0 projects</label>
+<label>Structured documentation <select id="sd-docs"><option value="profile">Declared C0 projects only</option><option value="all">Entire local documentary catalogue</option><option value="none">No additional documentation archive</option></select></label>
+<label><input id="sd-wikis" type="checkbox"/> Also include local wikis linked to the selected documentary scope</label>
 <label><input id="sd-history" type="checkbox"/> Include historical documentation (not a change to SmartDump code scope)</label>
 <label>Document budget <select id="sd-budget"><option value="256">256 MiB</option><option value="512">512 MiB</option><option value="1024">1 GiB</option><option value="2048" selected>2 GiB</option><option value="4096">4 GiB</option><option value="8192">8 GiB</option></select></label>
 </div>
@@ -265,7 +265,7 @@
 <div class="guide-layout"><div class="panel guide-toc"><button class="guide-link active" data-guide="overview">Overview</button><button class="guide-link" data-guide="architecture">Architecture</button><button class="guide-link" data-guide="framework">Standard Framework v11</button><button class="guide-link" data-guide="portal">Portal &amp; Context Packs</button><button class="guide-link" data-guide="api">API and exports</button><button class="guide-link" data-guide="diagnostics">Diagnostics &amp; evidence</button><button class="guide-link" data-guide="operations">Operations and security</button><button class="guide-link" data-guide="validation">Validation</button><button class="guide-link" data-guide="inventory">SmartDump / inventory</button><button class="guide-link" data-guide="surveyor">RepoSurveyor</button><button class="guide-link" data-guide="wikis">Wikis and mirrors</button><button class="guide-link" data-guide="ai_docs">Cumulative AI documentation</button><button class="guide-link" data-guide="smartdump_delivery">SmartDump delivery</button></div><div class="panel guide-reader"><pre id="guide-text">Loading the manual…</pre></div></div>
 </section>
 </main>
-<footer><span>kOA Doc Server · Local-first · V1.4.3</span><span>Source documents and evidence remain under their owners’ authority.</span></footer>
+<footer><span>kOA Doc Server · Local-first · V1.4.5</span><span>Source documents and evidence remain under their owners’ authority.</span></footer>
 </div>
 </div>
 <div aria-live="polite" class="toast" id="toast" role="status"></div>

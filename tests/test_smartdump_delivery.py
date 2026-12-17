@@ -57,6 +57,20 @@ class DeliveryTests(unittest.TestCase):
                     rows=json.loads(doc.read('MANIFEST.json'))['files']
                     self.assertEqual(any(r['source_relpath'].endswith('20261208/guide.md') for r in rows),include)
         with self.assertRaises(ValueError): self.manager.start(self.body(include_history='false'))
+    def test_all_documentary_scope_does_not_expand_code(self):
+        before = self.manager.preview({'profile':'Profil_test','documents':'profile'})
+        after = self.manager.preview({'profile':'Profil_test','documents':'all'})
+        self.assertEqual(before['plan'], after['plan'])
+        self.assertGreater(len(after['document_repositories']),len(before['document_repositories']))
+        self.assertEqual(len(after['document_repositories']), len(self.sources.catalog.repo_by_id))
+        j=self.run_job(self.body(documents='all'))
+        # Missing documentary fixture roots are reported, never treated as code.
+        self.assertEqual(j['status'],'PARTIAL',j)
+        with zipfile.ZipFile(self.exports[j['id']]) as z:
+            m=json.loads(z.read('DELIVERY_MANIFEST.json'))
+            self.assertEqual(m['document_scope'],'all')
+            self.assertEqual(len(m['document_coverage']['matched_catalog_ids']),len(after['document_repositories']))
+            self.assertEqual(m['document_coverage']['unmatched_code_roots'],[])
     def test_partial(self):
         self.plan['missing']=[{'id':'missing','paths':['missing']}];self.write_plan();j=self.run_job(self.body(documents='none'));self.assertEqual(j['status'],'PARTIAL',j)
     def test_reject_changed_config_and_untrusted_profile(self):

@@ -54,6 +54,21 @@ class TestProfile(unittest.TestCase):
             con.executescript('CREATE TABLE meta(key TEXT PRIMARY KEY,value TEXT);CREATE TABLE streams(k TEXT);')
             con.execute('INSERT INTO meta VALUES (?,?)',('progress',json.dumps({'entities':20000})));con.execute('INSERT INTO streams VALUES (?)',('fr',))
         x=r.alpha7_status(self.root);self.assertEqual(x['meta']['progress']['entities'],20000);self.assertEqual(x['streams'],1)
+    def test_code_only_plan_excludes_unrequested_data(self):
+        self.file('file.py')
+        c0=self.base/C0;c0.mkdir(parents=True)
+        (c0/'repositories.json').write_text(json.dumps([{'github_repo':'owner/code','local_root':'C:/mycode/source'}]))
+        cfg=self.base/'profile.json'
+        cfg.write_text(json.dumps(dict(self.c,version=1,output=str(self.out),code_source='C0-live',
+                                       inventory=[{'id':'missing-data','paths':[str(self.base/'absent')]}],report_dirs=[])))
+        output=io.StringIO()
+        with contextlib.redirect_stdout(output):
+            rc=r.main(['--profil',str(cfg),'--portfolio-root',str(self.base),'--mode','code','--plan'])
+        plan=json.loads(output.getvalue())
+        self.assertEqual(rc,0)
+        self.assertEqual(len(plan['code']),1)
+        self.assertEqual(plan['inventory'],[])
+        self.assertEqual(plan['missing'],[])
     def test_end_to_end(self):
         self.file('file.py');self.file('x.db');self.file('manifest.json',b'{}')
         data=self.base/'data';data.mkdir();(data/'source.db').write_bytes(b'db');(data/'manifest.json').write_text('{}')

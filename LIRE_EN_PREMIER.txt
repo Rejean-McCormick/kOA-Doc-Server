@@ -1,4 +1,4 @@
-kOA Doc Server 1.4.3 — Simplified exports (2026-12-08)
+kOA Doc Server 1.4.5 — C0 inventory reconciliation (2026-12-16)
 
 1. Run VERIFIER_DOC_SERVER.cmd to verify the SHA-256 release manifest and tests.
 2. Run LANCER_DOC_SERVER.cmd; the application runs locally on 127.0.0.1.

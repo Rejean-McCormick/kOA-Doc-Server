@@ -233,7 +233,9 @@ def main(argv=None):
         plan=selected_code_scope(scope,args.repository)
         data=[]
     else:
-        data,missing_data=resolve_roots(c['inventory'])
+        # In code-only mode, data roots are not requested: do not resolve them
+        # or report an unrelated missing data disk as partial code coverage.
+        data,missing_data=([],[]) if args.mode=='code' else resolve_roots(c['inventory'])
         plan={'authority':scope['authority'],'code':scope['code'], 'inventory':[{'id':i,'root':str(p)} for i,p in data], 'missing':scope['missing']+missing_data}
     code=[(r['id'],Path(r['root'])) for r in plan['code']]
     print(json.dumps(plan,ensure_ascii=False,indent=2))
