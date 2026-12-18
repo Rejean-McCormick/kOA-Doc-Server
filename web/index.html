@@ -215,13 +215,14 @@
     <span id="batch-engine" class="small-pill">Detecting…</span>
   </div>
   <div class="batch-toolbar">
-    <label>Filter projects<input id="batch-filter" type="search" autocomplete="off" placeholder="Search the 85 AI documentation projects…"/></label>
+    <label>Filter projects<input id="batch-filter" type="search" autocomplete="off" placeholder="Search C0 and AI documentation projects…"/></label>
     <label>Maximum per batch<select id="batch-limit"><option value="5" selected>5 projects</option><option value="10">10 projects</option><option value="20">20 projects</option><option value="all">All available</option></select></label>
     <div class="tiny-muted" id="batch-total" aria-live="polite">Loading projects…</div>
   </div>
   <div class="batch-actions">
     <button type="button" class="btn btn-light" id="batch-select-visible">Select visible</button>
     <button type="button" class="btn btn-primary" id="batch-select-all">Select all available</button>
+    <button type="button" class="btn btn-light" id="batch-select-missing">Select missing profiles</button>
     <button type="button" class="btn btn-ghost" id="batch-clear">Clear selection</button>
     <button type="button" class="btn btn-light" id="batch-refresh">Refresh</button>
     <span class="tiny-muted" id="batch-count" aria-live="polite">0 selected</span>
@@ -268,7 +269,7 @@
 </div>
 </section>
 <section class="page-section hidden" id="page-ai-docs">
-<div class="section-head"><div><div class="section-kicker">AI DOCUMENTATION · CUMULATIVE BATCH 04</div><h2>Proposed guidance and engineering profiles</h2><p>Browse AI guidance for 85 components before installing anything. Each source repository remains authoritative.</p></div><button class="btn btn-light" id="ai-refresh">Refresh ↻</button></div>
+<div class="section-head"><div><div class="section-kicker">AI DOCUMENTATION · CUMULATIVE BATCH 04</div><h2>Proposed guidance and engineering profiles</h2><p>Browse bundled AI guidance and current engineering profiles for C0 projects. Each source repository remains authoritative.</p></div><button class="btn btn-light" id="ai-refresh">Refresh ↻</button></div>
 <div class="warning-strip"><span>◇</span><div><strong>This screen does not install files.</strong><p>Bundled texts are dated, unverified proposals. Local document reading is separate from RepoSurveyor measurements; Framework v11 remains optional.</p></div></div>
 <div class="ai-dashboard"><div><small>COMPONENTS</small><strong id="ai-component-count">—</strong></div><div><small>PROPOSED DOCUMENTS</small><strong id="ai-document-count">—</strong></div><div><small>IDENTICAL LOCAL COPIES</small><strong id="ai-installed-count">—</strong></div></div>
 <div class="doc-controls ai-controls"><label><span>Filter</span><input id="ai-search" placeholder="Search projects…" type="search"/></label><label><span>Project</span><select id="ai-repo"></select></label><label><span>Source</span><select id="ai-origin"><option value="proposal">Bundled proposal</option><option value="local">Installed local file</option></select></label></div>

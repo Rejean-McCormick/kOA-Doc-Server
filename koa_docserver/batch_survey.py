@@ -83,8 +83,9 @@ class BatchSurveyRunner:
                 current = bool(self.ai_docs.profile_status(key).get("available", False))
             except (OSError, ValueError, KeyError, TypeError, RuntimeError):
                 current = False
-            rows.append({"key": key, "available": path is not None,
-                         "has_current": current})
+            rows.append({"key": key, "label": getattr(self.ai_docs,"labels",{}).get(key,key),
+                         "repository_identity": getattr(self.ai_docs,"identities",{}).get(key),
+                         "available": path is not None, "has_current": current})
         return {"projects": rows, "limit_options": [5, 10, 20, ALL_BATCH],
                 "max_batch": sum(x["available"] for x in rows),
                 "engine_available": surveyor_status(self.sources)["available"],
@@ -143,6 +144,7 @@ class BatchSurveyRunner:
                         "ended_at": None, "requested": len(keys), "limit": limit,
                         "generated": 0, "failed": 0, "completed": 0,
                         "items": [{"key": k, "status": "PENDING", "error": None,
+                                   "label": getattr(self.ai_docs,"labels",{}).get(k,k),
                                    "updated_at": None} for k in keys],
                         "qualification": "NOT_ESTABLISHED", "promoted": False,
                         "history": False, "output": "Current AI profiles outside repositories"}
@@ -221,6 +223,9 @@ class BatchSurveyRunner:
                       "created_at": utcnow(), "files": checksums,
                       "generated_by": "kOA Doc Server RepoSurveyor batch UI",
                       "qualification": "NOT_ESTABLISHED", "promoted": False, "history": False}
+            identity=getattr(self.ai_docs,"identities",{}).get(key)
+            if identity is not None:
+                marker["repository_identity"]=identity
             (output / "CURRENT_PROFILE.json").write_text(
                 json.dumps(marker, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
             # Keep exactly the four user-facing current artifacts plus marker.

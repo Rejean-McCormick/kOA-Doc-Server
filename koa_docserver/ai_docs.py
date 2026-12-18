@@ -25,6 +25,14 @@ PROFILE_REQUIRED=set(PROFILE_FILES.values())|{'survey.json'}
 def sha(data:bytes)->str:return hashlib.sha256(data).hexdigest()
 
 
+def c0_profile_key(identity:str)->str:
+    """Stable, portable profile folder key; never uses a local checkout path."""
+    normalized=identity.casefold()
+    slug=re.sub(r'[^a-z0-9_.-]+','-',normalized.split('/')[-1])[:32]
+    digest=sha(normalized.encode('utf8'))[:24]
+    return f'c0-{slug}-{digest}'
+
+
 def safe_text_file(path:Path,root:Path,limit:int=300_000)->bytes:
     if not path.is_file() or path.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
         raise FileNotFoundError('Fichier non admissible')
@@ -58,7 +66,9 @@ class AIDocsLibrary:
         bound=[v.casefold() for v in bindings.values() if v is not None]
         if len(set(bound))!=len(bound):
             raise ValueError('Duplicate AI repository identity')
-        self.identities=bindings
+        self.identities=dict(bindings)
+        self.labels={key:key for key in self.rows}
+        self.profile_only_keys=set()
         declarations,authority,warning=documentary_c0(self.workspace_root)
         self.c0_mode=('live' if authority else 'invalid'
                       if warning or (self.workspace_root/C0).exists() else 'offline')
@@ -78,6 +88,9 @@ class AIDocsLibrary:
             if sha(safe_text_file(file,self.corpus_root))!=f['sha256']:
                 raise ValueError('Bundled AI documentation checksum mismatch: '+rel)
             self.docs[key][rel]=f
+        # Only after validating the immutable historical manifest: add live
+        # C0-only profile entries in memory, with no invented documentary payload.
+        self._add_c0_profiles()
         if current_root is None:
             if os.name=='nt':
                 appdata=Path(os.getenv('LOCALAPPDATA') or (Path.home()/'AppData'/'Local'))
@@ -85,6 +98,25 @@ class AIDocsLibrary:
             else:
                 current_root=Path.home()/'.local'/'state'/'kOA'/'DocServer-AI-Overlay'/'profiles-current'
         self.current_root=Path(current_root)
+
+    def _add_c0_profiles(self)->None:
+        if self.c0_mode!='live':
+            return
+        bound={v.casefold() for v in self.identities.values() if v is not None}
+        used={k.casefold() for k in self.rows}
+        for normalized,row in sorted(self.c0_rows.items()):
+            if normalized in bound:
+                continue
+            identity=c0_row_identity(row)
+            key=c0_profile_key(identity)
+            if key.casefold() in used:
+                raise ValueError('Conflicting C0 profile key: '+key)
+            used.add(key.casefold())
+            self.rows[key]={'key':key,'path':None,'status':'C0_PROFILE_ONLY'}
+            self.identities[key]=identity
+            self.labels[key]=identity
+            self.profile_only_keys.add(key)
+            self.docs[key]={}
 
     def _declared_root(self,key:str)->tuple[str|None,str]:
         """Live C0 is authoritative; historical paths are offline preview only."""
@@ -169,13 +201,16 @@ class AIDocsLibrary:
                         if sha(safe_text_file(target,root))==item['sha256']:identical+=1
                         else:different+=1
                     except (OSError,ValueError):different+=1
-            rows.append({'key':key,'present':bool(root),'declared_path':raw, 'root_source':source,
+            rows.append({'key':key,'label':self.labels[key],
+                'profile_only':key in self.profile_only_keys,
+                'present':bool(root),'declared_path':raw, 'root_source':source,
                 'repository_identity':self.identities[key], 'historical_path':self.rows[key]['path'],
                 'docs':len(items),'installed_identical':identical,'locally_different':different,
                 'not_installed':not_installed if root else len(items),
                 'profile_current':self.profile_status(key)['available']})
         return {'format':'koa.doc-server.ai-library.v1','overlay_version':self.manifest['overlay_version'],
             'components':len(rows),'documents':len(self.manifest['files']),
+            'profile_only_components':len(self.profile_only_keys),
             'root_authority':self.c0_mode,
             'qualification':'NOT_ESTABLISHED','installation_performed':False,
             'framework_v11_required':False,'rows':rows}
@@ -192,7 +227,8 @@ class AIDocsLibrary:
                     try: status='IDENTIQUE' if sha(safe_text_file(target,root))==meta['sha256'] else 'DIFFERENT'
                     except (OSError,ValueError):status='PROTEGE'
             rows.append({'path':rel,'status':status,'sha256':meta['sha256'],'bytes':meta['bytes']})
-        return {'key':key,'root':str(root) if root else None,'documents':rows,'profile':self.profile_status(key),
+        return {'key':key,'label':self.labels[key],'profile_only':key in self.profile_only_keys,
+                'root':str(root) if root else None,'documents':rows,'profile':self.profile_status(key),
                 'installation': 'AUCUNE_ACTION','qualification':'NOT_ESTABLISHED'}
 
     def content(self,key:str,relative:str,origin:str='proposal')->dict:
@@ -219,6 +255,10 @@ class AIDocsLibrary:
             data=json.loads(safe_text_file(marker,folder,50_000))
             if data.get('format')!='koa.docs-ai.profile-current.v1' or data.get('key')!=key:
                 return {'available':False}
+            if key in self.profile_only_keys:
+                identity=data.get('repository_identity')
+                if not isinstance(identity,str) or identity.casefold()!=self.identities[key].casefold():
+                    return {'available':False}
             if set(data.get('files',{}))!=PROFILE_REQUIRED:return {'available':False}
             for filename,hashvalue in data.get('files',{}).items():
                 if filename not in PROFILE_REQUIRED or not re.fullmatch(r'[0-9a-f]{64}',hashvalue):

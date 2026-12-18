@@ -54,8 +54,9 @@
       "deploy_remote.py"
     ],
     "EncyKlopedia": [
-      "README.md",
-      "Audit_Qualite_Lexicale_UI.pyw"
+      "LISEZ_MOI_V10.md",
+      "ENCYK_V10.py",
+      "encyk_v10/__init__.py"
     ],
     "EncyK-Publication-Orchestrator": [
       "README.md",

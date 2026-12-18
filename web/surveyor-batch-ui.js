@@ -15,12 +15,15 @@
   const limitValue = () => allMode() ? "all" : limit();
   const label = (text, cls) => {const node=document.createElement("span");node.textContent=text;if(cls)node.className=cls;return node;};
   const message = text => {el("batch-info").textContent=text;};
-  const matches = row => row.key.toLocaleLowerCase().includes(el("batch-filter").value.trim().toLocaleLowerCase());
+  const displayName = row => row.label || row.key;
+  const matches = row => [displayName(row),row.key,row.repository_identity||""]
+    .some(value=>value.toLocaleLowerCase().includes(el("batch-filter").value.trim().toLocaleLowerCase()));
   const counted = () => {
     el("batch-count").textContent = `${selected.size} selected · ${allMode()?"all available":"limit "+limit()}`;
     el("batch-run").disabled = !engineAvailable || selected.size===0 || busy || selected.size>limit();
     el("batch-retry").disabled = busy || !job || !job.items.some(x=>x.status==="FAILED");
     el("batch-select-all").disabled = busy || !engineAvailable;
+    el("batch-select-missing").disabled = busy || !engineAvailable || !catalog.some(x=>x.available&&!x.has_current);
     el("batch-select-visible").disabled = busy || !engineAvailable;
     el("batch-clear").disabled = busy;
     el("batch-limit").disabled = busy;
@@ -34,7 +37,7 @@
       visible++;
       const line=document.createElement("label");line.className="batch-project";
       const check=document.createElement("input");check.type="checkbox";check.checked=selected.has(row.key);
-      check.disabled=!row.available || busy;check.setAttribute("aria-label",`Include ${row.key}`);
+      check.disabled=!row.available || busy;check.setAttribute("aria-label",`Include ${displayName(row)}`);
       check.addEventListener("change",()=>{
         if(check.checked){
           if(selected.size>=limit()){
@@ -44,7 +47,7 @@
         }else selected.delete(row.key);
         counted();
       });
-      line.append(check,label(row.key),label(row.available?(row.has_current?"Current profile exists":"Ready"):"Not found",row.available?(row.has_current?"batch-tag ready":"batch-tag"):"batch-tag muted"));
+      line.append(check,label(displayName(row)),label(row.available?(row.has_current?"Current profile exists":"Ready"):"Not found",row.available?(row.has_current?"batch-tag ready":"batch-tag"):"batch-tag muted"));
       if(!row.available)line.classList.add("batch-unavailable");
       fragment.append(line);
     }
@@ -61,7 +64,7 @@
     message(brief + " · Results are not a maturity score.");
     for(const row of job.items){
       const line=document.createElement("div");line.className="batch-result-row";
-      const name=label(row.key,"batch-result-name");
+      const name=label(displayName(row),"batch-result-name");
       const status=label(row.status,"batch-status batch-"+row.status.toLowerCase());
       line.append(name,status);
       if(row.status==="FAILED")line.append(label(row.error||"Unknown failure","batch-error"));
@@ -77,7 +80,8 @@
     counted();
   };
   const viewCurrent=async(key,kind)=>{
-    el("batch-reader-title").textContent=`${key} — ${kind==="profile"?"ENGINEERING_PROFILE.md":"AI_NAVIGATION_BRIEF.md"}`;
+    const name=catalog.find(row=>row.key===key);
+    el("batch-reader-title").textContent=`${name?displayName(name):key} — ${kind==="profile"?"ENGINEERING_PROFILE.md":"AI_NAVIGATION_BRIEF.md"}`;
     el("batch-reader").textContent="Loading current profile…";
     try{
       const result=await getJson(`/api/ai-docs/profile?key=${encodeURIComponent(key)}&kind=${kind}`);
@@ -147,6 +151,12 @@
     el("batch-limit").value="all";
     selected.clear();
     for(const row of catalog){if(row.available)selected.add(row.key);}
+    renderChoices();
+  });
+  el("batch-select-missing").addEventListener("click",()=>{
+    el("batch-limit").value="all";
+    selected.clear();
+    for(const row of catalog){if(row.available&&!row.has_current)selected.add(row.key);}
     renderChoices();
   });
   el("batch-clear").addEventListener("click",()=>{selected.clear();renderChoices();});

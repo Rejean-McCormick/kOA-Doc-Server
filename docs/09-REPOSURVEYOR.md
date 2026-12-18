@@ -52,3 +52,21 @@ The UI sends its confirmation token only after browser confirmation. Remote clie
 ### Full catalogue mode (FIX4)
 
 The **Select all available** action selects every locally verified AI project (including the current kOA Doc Server checkout when its known path is verified). The server processes entries sequentially, and the browser displays per-project progress. A `survey.json` may now contain up to **64,000,000 bytes**, consistently in the producer and the AI profile reader. Oversize errors include the actual size and accepted limit. The engine is not a security sandbox, and no source checkout is modified.
+
+### Live C0 profile catalogue
+
+C0 is the authority for active batch roots. Historical AI keys remain bound
+to explicit repository identities so their validated current profiles and
+bundled guidance stay readable. Every additional validated live C0 identity
+gets a profile-only catalogue entry in memory, without a second path register,
+invented documentation, installation, or automatic scan. The derived folder
+key is stable across case changes and checkout movement and is bound to the
+full identity; its current-profile marker records that identity. An absent,
+unknown, unregistered, inactive or unsafe root cannot be surveyed. Restart
+Doc Server after updating C0. Removing a live-only identity from C0 hides
+that catalogue row without deleting its local profile files.
+
+Use **Select missing profiles** to select only available projects without
+a validated current profile (including newly registered C0 projects), then
+explicitly confirm **Generate selected profiles**. A current profile is
+checksum-validated, not a guarantee of freshness or engineering qualification.

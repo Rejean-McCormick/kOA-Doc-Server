@@ -12,9 +12,10 @@ async function renderAIDocs(){
     $('ai-document-count').textContent=aiDocsState.documents;
     $('ai-installed-count').textContent=aiDocsState.rows.reduce((n,r)=>n+r.installed_identical,0);
     const term=$('ai-search').value.trim().toLocaleLowerCase();
-    const rows=aiDocsState.rows.filter(r=>r.key.toLocaleLowerCase().includes(term));
+    const rows=aiDocsState.rows.filter(r=>[r.label||r.key,r.key,r.repository_identity||'']
+      .some(value=>value.toLocaleLowerCase().includes(term)));
     const previous=aiDocsRepo;
-    $('ai-repo').innerHTML=rows.map(r=>`<option value="${escapeHtml(r.key)}">${escapeHtml(r.key)} · ${r.docs} documents</option>`).join('');
+    $('ai-repo').innerHTML=rows.map(r=>`<option value="${escapeHtml(r.key)}">${escapeHtml(r.label||r.key)} · ${r.profile_only?"profile only":r.docs+" documents"}</option>`).join('');
     if(rows.some(r=>r.key===previous))$('ai-repo').value=previous;
     else aiDocsRepo=rows[0]?.key||'';
     $('ai-repo').value=aiDocsRepo;
@@ -45,6 +46,14 @@ async function loadAIDocsProject(){
     ].map(([k,name])=>`<button type="button" class="doc-item" data-ai-profile="${k}">${name}</button>`).join(''):'<div class="tiny-muted ai-no-profile">Profile not generated. Run RepoSurveyor explicitly.</div>';
     const first=result.documents.find(x=>x.path===aiActiveDoc)||result.documents[0];
     if(first)await showAIDocument(first.path);
+    else{
+      aiActiveDoc='';
+      $('ai-preview-name').textContent=result.label||key;
+      $('ai-preview-text').textContent=result.profile?.available?
+        'No bundled AI documents for this C0 project. Select a current profile to read it.':
+        'No bundled AI documents or validated current profile for this C0 project.';
+      $('ai-preview-meta').textContent='Profile-only project';
+    }
   }catch(e){$('ai-source-status').textContent='Error:  '+e.message;}
 }
 async function showAIDocument(path){

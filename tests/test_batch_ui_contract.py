@@ -7,12 +7,22 @@ class BatchUIContractTests(unittest.TestCase):
     def test_every_ui_control_is_in_page(self):
         html=(PROJECT/'web/index.html').read_text(encoding='utf8')
         for name in ('batch-filter','batch-limit','batch-projects','batch-run','batch-retry',
-                     'batch-select-visible','batch-select-all','batch-clear','batch-progress','batch-results',
+                     'batch-select-visible','batch-select-all','batch-select-missing','batch-clear','batch-progress','batch-results',
                      'batch-reader','batch-reader-title','batch-info','batch-count','batch-total',
                      'batch-engine','batch-refresh'):
             with self.subTest(name=name):
                 self.assertIn(f'id="{name}"',html)
         self.assertIn('<!-- RepoSurveyor Batch UI v1:',html)
+
+    def test_missing_selection_keeps_current_profiles_out(self):
+        frontend=(PROJECT/'web/surveyor-batch-ui.js').read_text(encoding='utf8')
+        self.assertIn('if(row.available&&!row.has_current)selected.add(row.key)',frontend)
+        self.assertIn('const displayName = row => row.label || row.key',frontend)
+
+    def test_profile_only_reader_clears_previous_document(self):
+        frontend=(PROJECT/'web/ai-docs-ui.js').read_text(encoding='utf8')
+        self.assertIn('No bundled AI documents for this C0 project',frontend)
+        self.assertIn('r.profile_only?"profile only"',frontend)
 
     def test_ui_and_server_have_static_assets_and_routes(self):
         server=(PROJECT/'koa_docserver/server.py').read_text(encoding='utf8')
