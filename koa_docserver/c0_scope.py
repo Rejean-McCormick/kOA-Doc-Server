@@ -2,7 +2,7 @@
 from __future__ import annotations
 import hashlib, json, os, re, stat
 from pathlib import Path, PureWindowsPath
-from .core import _valid_inventory_row, windows_rebase, within, normalize_slug, load_documentary_policy, INACTIVE_DOCUMENTARY_STATUSES
+from .core import _valid_inventory_row, windows_rebase, within, normalize_slug, load_documentary_policy, INACTIVE_DOCUMENTARY_STATUSES, valid_local_code_row, c0_row_identity
 
 C0 = Path('kOA_Digital_Ecosystem/kOA_Digital_Ecosystem/docs/inventory')
 REGISTERS = (('repositories.json', None),
@@ -43,12 +43,24 @@ def load_c0_declarations(portfolio):
         raw=p.read_bytes(); obj=json.loads(raw.decode('utf-8-sig'))
         if fmt:
             if not isinstance(obj,dict) or obj.get('format')!=fmt: raise ValueError('Invalid C0 registry: '+filename)
+            local_rows=obj.get('local_snapshot_repositories', []) if filename=='additional-repositories.v1.json' else []
+            if (not isinstance(local_rows,list) or len(local_rows)>500 or
+                any(not isinstance(r,dict) or ('code_capture_authority' in r and
+                    type(r['code_capture_authority']) is not bool) for r in local_rows)):
+                raise ValueError('Invalid local C0 code declarations')
+            authorized=[r for r in local_rows if r.get('code_capture_authority') is True]
+            if not all(valid_local_code_row(r) for r in authorized):
+                raise ValueError('Invalid authorized local C0 code row')
             obj=obj.get('repositories')
+        else:
+            authorized=[]
         if not isinstance(obj,list) or (not fmt and not obj) or len(obj)>500 or not all(_valid_inventory_row(r) or _identity_without_root(r, filename) for r in obj):
             raise ValueError('Invalid C0 registry rows: '+filename)
         hashes[filename]=hashlib.sha256(raw).hexdigest()
-        for row in obj:
-            name=row['github_repo']; k=name.casefold()
+        for row in obj+authorized:
+            name=c0_row_identity(row); k=name.casefold()
+            if k.startswith('localsnapshot/') and not valid_local_code_row(row):
+                raise ValueError('Local identity is not a GitHub repository: '+name)
             if k in seen: raise ValueError('Duplicate C0 repository identity: '+name)
             seen.add(k)
             if policy.get(k,{}).get('status') in INACTIVE_DOCUMENTARY_STATUSES: continue
@@ -68,19 +80,26 @@ def official_code_scope(portfolio):
     rows, authority=load_c0_declarations(root)
     ids=set(); found=[]; missing=[]
     for filename,row in rows:
-        name=row['github_repo']
+        name=c0_row_identity(row)
         id=normalize_slug(name.split('/')[-1])
         if id.casefold() in ids: id=normalize_slug(name.replace('/','-'))
         if id.casefold() in ids: raise ValueError('Duplicate C0 artifact ID: '+name)
         ids.add(id.casefold())
         item={'id':id,'repository':name,'register':filename}
+        local_code=valid_local_code_row(row)
+        if local_code: item['root_kind']='LOCAL_CODE'
         if _identity_without_root(row, filename):
             missing.append({**item, 'paths': [], 'reason': 'LOCAL_ROOT_UNKNOWN',
                             'declared_local_root': 'Unknown'})
             continue
         p=windows_rebase(row['local_root'],root)
-        if _safe_root(p,root): found.append({**item,'root':str(p.resolve())})
-        else: missing.append({**item,'paths':[str(p)]})
+        if not _safe_root(p,root):
+            missing.append({**item,'paths':[str(p)]})
+        elif local_code and any(os.path.lexists(x/'.git') for x in (p,*p.parents)
+                                if x != root and root in x.parents):
+            missing.append({**item,'paths':[str(p)],'reason':'LOCAL_CODE_GIT_SCOPE_CHANGED'})
+        else:
+            found.append({**item,'root':str(p.resolve())})
     return {'authority':authority,'code':found,'missing':missing}
 
 

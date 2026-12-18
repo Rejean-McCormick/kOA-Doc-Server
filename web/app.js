@@ -47,7 +47,7 @@ function renderSimpleSelection(){
     if(!app.state)return;
     const filter=$('simple-search').value.trim().toLowerCase();
     $('simple-selected-count').textContent=fmt(app.selected.size)+' application(s) sélectionnée(s)';
-    $('simple-repositories').innerHTML=uniqueRepos().filter(r=>r.full_name.toLowerCase().includes(filter)).map(r=>
+    $('simple-repositories').innerHTML=uniqueRepos().filter(r=>r.full_name.toLowerCase().includes(filter)||repoName(r).toLowerCase().includes(filter)).map(r=>
       `<label class="repo-chip ${app.selected.has(r.id)?'selected':''}" title="${escapeHtml(r.full_name)}"><input type="checkbox" data-simple-repo="${escapeHtml(r.id)}" ${app.selected.has(r.id)?'checked':''}><span class="chip-dot ${app.state.repositories[r.id]?.present?'present':''}"></span><span>${escapeHtml(repoName(r))}</span></label>`).join('')||'<p>Aucune application correspondante.</p>';
     $('simple-build').disabled=simpleRunning||!app.selected.size;
 }
@@ -75,6 +75,35 @@ async function pollSimpleJob(path, panel){
         await new Promise(resolve=>setTimeout(resolve,1500));
     }
 }
+function confirmSimpleCodeOmissions(missing){
+    if(!missing.length)return Promise.resolve(true);
+    const dialog=$('simple-code-omissions');
+    const groups=[
+        ['simple-code-outside', 'simple-code-outside-count', missing.filter(r=>r.reason==='NO_AUTHORIZED_C0_ROOT')],
+        ['simple-code-unavailable', 'simple-code-unavailable-count', missing.filter(r=>r.reason!=='NO_AUTHORIZED_C0_ROOT')]
+    ];
+    for(const [listId,countId,rows] of groups){
+        $(countId).textContent=rows.length;
+        const list=$(listId);
+        list.replaceChildren();
+        if(!rows.length){
+            const item=document.createElement('li');item.textContent='Aucun';list.append(item);
+        }else{
+            for(const row of [...rows].sort((a,b)=>a.repository.localeCompare(b.repository,'fr',{sensitivity:'base'}))){
+                const item=document.createElement('li');
+                item.textContent=row.repository+(row.reason==='LOCAL_ROOT_UNKNOWN'?' — racine locale non déclarée':
+                    row.reason==='LOCAL_CODE_GIT_SCOPE_CHANGED'?' — périmètre Git modifié, réconciliation C0 nécessaire':'');
+                list.append(item);
+            }
+        }
+    }
+    $('simple-code-omissions-lists').scrollTop=0;
+    dialog.returnValue='';
+    return new Promise(resolve=>{
+        dialog.addEventListener('close',()=>resolve(dialog.returnValue==='continue'),{once:true});
+        dialog.showModal();
+    });
+}
 $('simple-build').addEventListener('click',async()=>{
     if(simpleRunning||!app.selected.size)return;
     const repositories=[...app.selected].sort(),mode=document.querySelector('[name="simple-content"]:checked').value;
@@ -89,7 +118,7 @@ $('simple-build').addEventListener('click',async()=>{
         }else{
             const preview=await postJson('/api/smartdump/preview',{profile:'Profil_Reprise_kOA',repositories});
             const missing=preview.plan.missing||[];
-            if(missing.length&&!confirm(missing.filter(r=>r.reason==='NO_AUTHORIZED_C0_ROOT').length+' projet(s) hors périmètre de code C0; '+missing.filter(r=>r.reason!=='NO_AUTHORIZED_C0_ROOT').length+' racine(s) C0 non disponible(s). La documentation sélectionnée reste incluse si disponible. Continuer ?')){panel.textContent='Compilation annulée.';return;}
+            if(!await confirmSimpleCodeOmissions(missing)){panel.textContent='Compilation annulée.';return;}
             job=await postJson('/api/smartdump/delivery',{confirm:'BUILD SMARTDUMP DELIVERY',profile:preview.profile,repositories,fingerprints:preview.fingerprints,plan_sha256:preview.plan_sha256,mode:'code',documents:'profile',include_wikis:mode==='wikis',include_history:false,max_mb:2048});
             state=await pollSimpleJob('/api/smartdump/jobs/'+encodeURIComponent(job.id),panel);
         }

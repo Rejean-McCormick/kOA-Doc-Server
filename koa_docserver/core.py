@@ -192,6 +192,26 @@ class Catalog:
         for category in self.categories:
             for entry in category.get('repositories', []):
                 known.setdefault(entry['full_name'].casefold(), entry)
+        # Explicit, live documentary-only identities need not have a SmartDump
+        # snapshot or a GitHub repository (e.g. historical GF audit reports).
+        extra = []
+        if self.documentary_policy_source == 'C0-local':
+            for key, rule in self.documentary_policy.items():
+                if key in known or rule.get('catalog_visible') is not True:
+                    continue
+                if rule.get('status') not in {'active', 'local_archive_observed'}:
+                    continue
+                if not key.startswith('localsnapshot/') or not windows_root_key(rule.get('local_root')):
+                    continue
+                entry = {'id': 'koa:documentary:' + hashlib.sha256(key.encode('utf8')).hexdigest()[:20],
+                         'full_name': rule['catalog_identity'], 'url': None,
+                         'display_name': rule.get('display_name') or rule['catalog_identity'].split('/')[-1]}
+                known[key] = entry
+                extra.append(entry)
+        if extra:
+            self.categories.append({'id':'koa:docscope:local-documentary',
+                'label':'Local documentary sources', 'default_selected':False,
+                'repositories':extra, 'diagnostic_components':[]})
         for category in self.categories:
             entries = {}
             for entry in category.get('repositories', []):
@@ -217,13 +237,13 @@ class Catalog:
         for category in self.categories:
             for entry in category.get('repositories', []):
                 entries.setdefault(entry['full_name'].casefold(), entry)
-        registered = {row['github_repo'].casefold(): (filename, row)
+        registered = {c0_row_identity(row).casefold(): (filename, row)
                       for filename, row in self.c0_rows}
         paths = {windows_root_key(row['local_root']): key for key, (_, row) in registered.items()
                  if windows_root_key(row['local_root'])}
         aliases = {}
         for key, snapshot in self.snapshot_index.items():
-            if key.startswith('localsnapshot/') and key in entries:
+            if key.startswith('localsnapshot/') and key in entries and key not in registered:
                 target = paths.get(windows_root_key(snapshot.get('local_root')))
                 if target:
                     aliases[key] = target
@@ -240,10 +260,16 @@ class Catalog:
                     raise ValueError('Conflicting C0 catalogue ID: ' + rid)
                 used_ids.add(rid)
                 entry = {'id': rid}
-            entry.update(full_name=row['github_repo'],
-                         url=(row['github_url'] if 'github_url' in row else 'https://github.com/' + row['github_repo']),
+            local_code = valid_local_code_row(row)
+            entry.update(full_name=c0_row_identity(row),
+                         url=None if local_code else row.get('github_url', 'https://github.com/' + c0_row_identity(row)),
                          c0_register=filename,
-                         code_scope='C0_DECLARED' if windows_root_key(row['local_root']) else 'C0_ROOT_UNKNOWN')
+                         code_scope='C0_LOCAL_CODE_DECLARED' if local_code else
+                         ('C0_DECLARED' if windows_root_key(row['local_root']) else 'C0_ROOT_UNKNOWN'))
+            # Preserve the declared product name when a new local-only identity
+            # is not already present in a native/snapshot catalogue.
+            if local_code and isinstance(row.get('name'), str) and row['name'].strip():
+                entry['display_name'] = row['name']
             for alias in matching:
                 old = entries[alias]
                 if old['id'] != entry['id']:
@@ -270,8 +296,11 @@ class Catalog:
         for filename, cid, label in (
                 ('repositories.json', 'koa:docscope:portefeuille-c0', 'C0 · Canonical repositories'),
                 ('additional-repositories.v1.json', 'koa:docscope:c0-additional', 'C0 · Additional repositories'),
+                ('additional-repositories.v1.json', 'koa:docscope:c0-local-code', 'C0 · Authorized local code (no Git)'),
                 ('companion-tools.v1.json', 'koa:docscope:c0-companions', 'C0 · Companion tools')):
-            members = [entry for key, entry in canonical.items() if registered[key][0] == filename]
+            members = [entry for key, entry in canonical.items() if registered[key][0] == filename
+                       and (valid_local_code_row(registered[key][1]) ==
+                            (cid == 'koa:docscope:c0-local-code'))]
             if cid in known_categories:
                 next(c for c in self.categories if c.get('id') == cid)['repositories'] = members
             elif members:
@@ -351,7 +380,12 @@ def load_documentary_policy(root: Path) -> tuple[dict, str]:
                     or not isinstance(targets, list) or len(targets) > 30 or not all(identity(t) for t in targets)
                     or any(t.casefold() == key.casefold() for t in targets)
                     or (status in {'functional_view_consolidated', 'functional_domain_only'} and not targets)
-                    or (status in {'active', 'archived', 'local_archive_observed'} and targets)):
+                    or (status in {'active', 'archived', 'local_archive_observed'} and targets)
+                    or ('catalog_visible' in row and type(row['catalog_visible']) is not bool)
+                    or (row.get('catalog_visible') is True and
+                        (not key.casefold().startswith('localsnapshot/') or
+                         not windows_root_key(row.get('local_root')) or
+                         status not in {'active', 'local_archive_observed'}))):
                 valid = False; break
             rules[key.casefold()] = row
         if valid:
@@ -397,6 +431,21 @@ def _valid_inventory_row(row):
     return bool(path.parts) and all(part not in ('.', '..') and not any(c in part for c in '\x00:') for part in path.parts)
 
 
+def valid_local_code_row(row):
+    """Explicit local-only C0 capture; do not manufacture a GitHub identity."""
+    return (isinstance(row, dict) and row.get('code_capture_authority') is True
+            and isinstance(row.get('id'), str)
+            and re.fullmatch(r'LocalSnapshot/[A-Za-z0-9_.-]+', row['id']) is not None
+            and 'github_repo' in row and row['github_repo'] is None
+            and 'github_url' in row and row['github_url'] is None
+            and row.get('scope') == 'UNKNOWN'
+            and bool(windows_root_key(row.get('local_root'))))
+
+
+def c0_row_identity(row):
+    return row['id'] if valid_local_code_row(row) else row['github_repo']
+
+
 def gf_audit_archive(root: Path) -> bool:
     return root.name.casefold() == 'gf-audit' and root.parent.name.casefold() == 'grammatical-framework'
 
@@ -438,7 +487,8 @@ class Registry:
                 self.inventory_source = 'C0-local'
             else:
                 rows = load_json(DATA / "inventory-roots.v1.json", [])
-        self.inventory = {r["github_repo"].casefold(): r for r in rows if _valid_inventory_row(r) and windows_root_key(r["local_root"])}
+        self.inventory = {c0_row_identity(r).casefold(): r for r in rows
+                          if (_valid_inventory_row(r) or valid_local_code_row(r)) and windows_root_key(r["local_root"])}
 
 
     def candidates(self, full_name: str) -> list[Path]:
@@ -457,7 +507,7 @@ class Registry:
             # An explicit current documentary root supersedes historical paths.
             return out + [windows_rebase(rule['local_root'], self.root)]
         if key == 'rejean-mccormick/grammatical-framework-audit':
-            return [self.root / 'Grammatical-Framework' / 'gf-audit']
+            return out or [self.root / 'Grammatical-Framework' / 'gf-audit']
         snapshot = self.snapshot_index.get(key)
         if snapshot:
             out.append(windows_rebase(snapshot["local_root"], self.root))

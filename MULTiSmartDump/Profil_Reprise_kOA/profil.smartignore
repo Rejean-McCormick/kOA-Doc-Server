@@ -30,6 +30,7 @@ node_modules/
 *.pt
 *.pth
 *.bak
+*.bak_*
 *.tmp
 *.partial
 *.part
@@ -51,10 +52,14 @@ id_ed25519
 # Exclusions de sauvegarde et données de sortie
 backup/
 backups/
+backup_*/
+*_BACKUP_*/
 .smart_dumper/
 
 # Source scope exclusions
 _references/
 _overlay_backups/
+backup_*/
+*_BACKUP_*/
 *.gfo
 *.pgf

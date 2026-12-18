@@ -93,6 +93,22 @@
   <button class="btn btn-primary" type="button" id="simple-build" disabled>Compiler le ZIP</button>
   <div class="result-panel" id="simple-result" role="status" aria-live="polite">Aucune compilation lancée.</div>
 </div>
+<dialog id="simple-code-omissions" lang="fr" aria-labelledby="simple-code-omissions-title" aria-describedby="simple-code-omissions-description">
+  <form method="dialog">
+    <h3 id="simple-code-omissions-title">Code non inclus dans la compilation</h3>
+    <div id="simple-code-omissions-lists" tabindex="0" role="region" aria-label="Liste des projets dont le code est exclu">
+      <h4>Projets hors périmètre de code C0 (<span id="simple-code-outside-count"></span>)</h4>
+      <ul id="simple-code-outside"></ul>
+      <h4>Racines C0 non disponibles (<span id="simple-code-unavailable-count"></span>)</h4>
+      <ul id="simple-code-unavailable"></ul>
+    </div>
+    <p id="simple-code-omissions-description">La documentation sélectionnée reste incluse si disponible. Continuer la compilation sans le code de ces projets ?</p>
+    <div class="simple-code-omissions-actions">
+      <button class="btn btn-light" type="submit" value="cancel" autofocus>Annuler</button>
+      <button class="btn btn-primary" type="submit" value="continue">Continuer</button>
+    </div>
+  </form>
+</dialog>
 <details id="advanced-export-panel" class="advanced-export-panel">
 <summary>Mode avancé — tous les formats et paramètres existants</summary>
 <div class="export-layout"><div class="panel padded"><div class="form-section-title">Export type</div><div class="choice-grid"><label class="choice-card selected"><input checked="" name="export-type" type="radio" value="docs"/><strong>Documentation archive</strong><span>ZIP with full documents and manifests</span></label><label class="choice-card"><input name="export-type" type="radio" value="context"/><strong>Document-based AI context</strong><span>ZIP + size-limited CONTEXT.md for LLMs</span></label></div><div class="export-fields"><label><span>Document profile</span><select id="export-profile"><option value="essential">Essential — Markdown</option><option selected="" value="technical">Technical — docs, contracts, schemas</option><option value="full">Extended — documentation XML and HTML</option></select></label><label><span>ZIP compression</span><select id="export-compression"><option selected="" value="fast">Fast (level 1)</option><option value="store">No compression</option></select></label><label><span>Total budget</span><select id="export-budget"><option value="20">20 MiB</option><option selected="" value="50">50 MiB</option><option value="100">100 MiB</option><option value="200">200 MiB</option></select></label></div><label class="wiki-export-opt"><input id="export-wikis" type="checkbox"/> <span>Also include pages from detected local wikis</span></label><label class="wiki-export-opt"><input id="export-history" type="checkbox"/> <span>Include historical generated publications and admissible diagnostic details</span></label><div class="export-note"><span class="note-icon">ⓘ</span> Confidential files, backups, private diagnostics and external links are excluded. Partial exports are clearly flagged.</div><button class="btn btn-primary btn-wide" id="btn-export">Build ZIP <span>→</span></button><div class="result-panel hidden" id="export-result" role="status"></div></div><div class="panel export-right"><div class="form-section-title">Selection summary</div><div class="export-hero-num" id="export-repo-count">0</div><div class="tiny-muted">unique repositories</div><div class="divider"></div><div class="selected-repos-list" id="selected-repos-preview"></div><div class="divider"></div><div class="subtle-note"><strong>Two distinct formats</strong><p>Doc Server document context does not replace a Kompiler semantic Context Pack.</p></div></div></div>

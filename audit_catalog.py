@@ -68,7 +68,10 @@ def main():
         declared = sources.registry.inventory.get(key, {})
         verified_aliases = {a.casefold() for a in declared.get('verified_remote_aliases', [])
                             if isinstance(a, str)}
-        rows.append(dict(catalog_identity=name, code_scope=scope, documentary_present=status['present'],
+        root_kind = (code.get(key) or absent.get(key) or {}).get('root_kind')
+        if not root_kind:
+            root_kind = 'DOCUMENTARY_ONLY' if scope=='NO_AUTHORIZED_C0_ROOT' else 'GIT_IDENTITY'
+        rows.append(dict(catalog_identity=name, code_scope=scope, root_kind=root_kind, documentary_present=status['present'],
             declared_root=status['effective_declared_location'], resolved_root=status['location'],
             git_marker=marker, exact_checkout=exact, github_origin=origin or '',
             origin_matches_c0=(origin.casefold()==key if origin and scope!='NO_AUTHORIZED_C0_ROOT' else ''),
@@ -79,6 +82,7 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
     print(f'C0 catalogue entries: {len(entries)} | code roots available: {len(code)} | '
+          f'local code available: {sum(r["root_kind"]=="LOCAL_CODE" and r["code_scope"]=="C0_AVAILABLE" for r in rows)} | '
           f'outside C0: {sum(r["code_scope"]=="NO_AUTHORIZED_C0_ROOT" for r in rows)} | '
           f'document roots missing: {sum(not r["documentary_present"] for r in rows)}')
     print(f'Read-only audit: {output}')
