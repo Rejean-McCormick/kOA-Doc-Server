@@ -8,8 +8,10 @@ import hashlib
 import json
 import os
 import re
-from pathlib import Path, PurePosixPath, PureWindowsPath
-from .core import PROJECT, windows_rebase
+from pathlib import Path, PurePosixPath
+from .core import (PROJECT, windows_rebase, windows_root_key, documentary_c0,
+                   c0_row_identity, load_documentary_policy, valid_local_code_row)
+from .c0_scope import C0, _safe_root, _linklike
 
 CORPUS=PROJECT/'ai_corpus'
 WRAPPED={'Akor':'Akor','Arketype':'arketype','ekole-calendrier':'Kalendar',
@@ -35,7 +37,7 @@ def safe_text_file(path:Path,root:Path,limit:int=300_000)->bytes:
 
 class AIDocsLibrary:
     def __init__(self,workspace_root:Path, corpus_root:Path|None=None, current_root:Path|None=None):
-        self.workspace_root=Path(workspace_root)
+        self.workspace_root=Path(workspace_root).resolve()
         self.corpus_root=Path(corpus_root or CORPUS)
         m=json.loads((self.corpus_root/'manifest.json').read_text(encoding='utf8'))
         if m.get('format')!='koa.docs-ai.cumulative-overlay.v1':
@@ -45,6 +47,27 @@ class AIDocsLibrary:
         signatures=json.loads((self.corpus_root/'signatures.json').read_text(encoding='utf8'))['sources']
         self.rows={r['key']:r for r in rows}
         self.signatures=signatures
+        identity_map=json.loads((self.corpus_root/'repository-identities.v1.json').read_text(encoding='utf8'))
+        bindings=identity_map.get('sources')
+        if (identity_map.get('format')!='koa.docs-ai.repository-identities.v1'
+                or not isinstance(bindings,dict) or set(bindings)!=set(self.rows)
+                or any(v is not None and (not isinstance(v,str) or
+                    not re.fullmatch(r'[A-Za-z0-9_.()-]+/[A-Za-z0-9_.()-]+',v))
+                    for v in bindings.values())):
+            raise ValueError('Invalid AI repository identities')
+        bound=[v.casefold() for v in bindings.values() if v is not None]
+        if len(set(bound))!=len(bound):
+            raise ValueError('Duplicate AI repository identity')
+        self.identities=bindings
+        declarations,authority,warning=documentary_c0(self.workspace_root)
+        self.c0_mode=('live' if authority else 'invalid'
+                      if warning or (self.workspace_root/C0).exists() else 'offline')
+        self.c0_rows={c0_row_identity(row).casefold():row for _,row in declarations}
+        self.c0_documentary={}
+        if self.c0_mode=='live':
+            policy,source=load_documentary_policy(self.workspace_root)
+            if source=='C0-local':
+                self.c0_documentary=policy
         self.docs={k:{} for k in self.rows}
         for f in m['files']:
             key,rel=f['key'],f['relative_path']
@@ -63,32 +86,79 @@ class AIDocsLibrary:
                 current_root=Path.home()/'.local'/'state'/'kOA'/'DocServer-AI-Overlay'/'profiles-current'
         self.current_root=Path(current_root)
 
-    def root(self,key:str)->Path|None:
-        row=self.rows.get(key)
-        if not row:return None
-        raw=row['path'];win=PureWindowsPath(raw)
-        try:relative=win.relative_to(PureWindowsPath('C:/mycode'))
-        except ValueError:return None
-        if not relative.parts or any(x in ('.','..') for x in relative.parts):return None
-        p=self.workspace_root.joinpath(*relative.parts)
+    def _declared_root(self,key:str)->tuple[str|None,str]:
+        """Live C0 is authoritative; historical paths are offline preview only."""
+        if key not in self.rows:
+            return None,'unregistered'
+        if self.c0_mode=='invalid':
+            return None,'C0-invalid'
+        if self.c0_mode=='offline':
+            return self.rows[key]['path'],'historical-offline'
+        identity=self.identities[key]
+        if identity is None:
+            return None,'unregistered'
+        row=self.c0_rows.get(identity.casefold())
+        if row is not None:
+            raw=row.get('local_root')
+            return (raw,'C0') if windows_root_key(raw) else (None,'C0-root-unknown')
+        rule=self.c0_documentary.get(identity.casefold(),{})
+        raw=rule.get('local_root')
+        if rule.get('status')=='active' and windows_root_key(raw):
+            return raw,'C0-documentary'
+        return None,'unregistered'
+
+    def _resolve(self,key:str,raw:str|None,source:str)->Path|None:
+        if not windows_root_key(raw):
+            return None
+        p=windows_rebase(raw,self.workspace_root)
         candidates=[p]
-        if key in WRAPPED:candidates.append(p/WRAPPED[key])
+        if source=='historical-offline' and key in WRAPPED:
+            candidates.append(p/WRAPPED[key])
         markers=self.signatures.get(key,[])
         for candidate in candidates:
             try:
-                if (not candidate.is_dir() or candidate.is_symlink() or
-                    not candidate.resolve().is_relative_to(self.workspace_root.resolve())):
+                if not _safe_root(candidate,self.workspace_root):
                     continue
-                if markers and not all((candidate/marker).is_file() and not (candidate/marker).is_symlink() for marker in markers):
+                if not all(self._safe_marker(candidate,marker) for marker in markers):
                     continue
                 return candidate
-            except (OSError,ValueError):pass
+            except (OSError,ValueError,RuntimeError):
+                pass
         return None
+
+    @staticmethod
+    def _safe_marker(candidate:Path,marker:str)->bool:
+        path=candidate/marker
+        if not path.is_file() or not path.resolve().is_relative_to(candidate.resolve()):
+            return False
+        return not any(_linklike(p) for p in (path,*path.parents)
+                       if p!=candidate and candidate in p.parents)
+
+    def root(self,key:str)->Path|None:
+        raw,source=self._declared_root(key)
+        return self._resolve(key,raw,source)
+
+    def survey_root(self,key:str)->Path|None:
+        """Only a validated, exact live C0 code declaration permits surveying."""
+        raw,source=self._declared_root(key)
+        if source!='C0':
+            return None
+        root=self._resolve(key,raw,source)
+        if root is None:
+            return None
+        row=self.c0_rows[self.identities[key].casefold()]
+        # Same local-only Git-scope guard as official_code_scope.
+        if valid_local_code_row(row) and any(os.path.lexists(p/'.git')
+                    for p in (root,*root.parents)
+                    if p!=self.workspace_root and self.workspace_root in p.parents):
+            return None
+        return root
 
     def summary(self)->dict:
         rows=[]
         for key in sorted(self.rows,key=str.casefold):
-            root=self.root(key)
+            raw,source=self._declared_root(key)
+            root=self._resolve(key,raw,source)
             items=self.docs[key]
             identical=0;different=0;not_installed=0
             if root:
@@ -99,12 +169,14 @@ class AIDocsLibrary:
                         if sha(safe_text_file(target,root))==item['sha256']:identical+=1
                         else:different+=1
                     except (OSError,ValueError):different+=1
-            rows.append({'key':key,'present':bool(root),'declared_path':self.rows[key]['path'],
+            rows.append({'key':key,'present':bool(root),'declared_path':raw, 'root_source':source,
+                'repository_identity':self.identities[key], 'historical_path':self.rows[key]['path'],
                 'docs':len(items),'installed_identical':identical,'locally_different':different,
                 'not_installed':not_installed if root else len(items),
                 'profile_current':self.profile_status(key)['available']})
         return {'format':'koa.doc-server.ai-library.v1','overlay_version':self.manifest['overlay_version'],
             'components':len(rows),'documents':len(self.manifest['files']),
+            'root_authority':self.c0_mode,
             'qualification':'NOT_ESTABLISHED','installation_performed':False,
             'framework_v11_required':False,'rows':rows}
 

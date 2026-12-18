@@ -54,18 +54,7 @@ class BatchSurveyRunner:
             return None
         if key not in self.ai_docs.rows:
             return None
-        root = self.ai_docs.root(key)
-        # Some AI catalogues still refer to the retired kOA-Doc-Server-1.3.0
-        # directory. The verified current owner checkout is kOA-Doc-Server.
-        # This single explicit alias does not search or rewrite the registry.
-        if root is None and key == "kOA-Doc-Server":
-            alternative = self.sources.root / "DocServer" / "kOA-Doc-Server"
-            if (not alternative.is_symlink() and
-                    (alternative / "DOC_SERVER.pyw").is_file() and
-                    (alternative / "koa_docserver" / "server.py").is_file() and
-                    not (alternative / "DOC_SERVER.pyw").is_symlink() and
-                    not (alternative / "koa_docserver").is_symlink()):
-                root = alternative
+        root = self.ai_docs.survey_root(key)
         if root is None:
             return None
         try:

@@ -337,6 +337,13 @@
     ],
     "Univers-Cite-Catho": [
       "Univers-Cite_Catholique_Branding_v0.1.docx"
+    ],
+    "kOA-Doc-Server": [
+      "DOC_SERVER.pyw",
+      "koa_docserver/server.py"
+    ],
+    "RepoSurveyor": [
+      "reposurveyor/survey.py"
     ]
   }
 }

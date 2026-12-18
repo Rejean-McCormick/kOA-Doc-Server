@@ -20,6 +20,8 @@ class FakeDocs:
         value = self.roots.get(key)
         return value if value and value.is_dir() else None
 
+    survey_root = root
+
     def profile_status(self, key):
         folder = self.current_root / key
         marker = folder / "CURRENT_PROFILE.json"
@@ -189,7 +191,7 @@ class BatchTests(unittest.TestCase):
         self.assertGreater((self.docs.current_root/"Kompiler"/"survey.json").stat().st_size,10_000_000)
         self.assertTrue(self.docs.profile_status("Kompiler")["available"])
 
-    def test_doc_server_fallback_requires_verified_files(self):
+    def test_doc_server_cannot_bypass_authorized_root(self):
         key="kOA-Doc-Server"
         self.docs.rows[key]={}
         self.assertIsNone(self.runner._project(key))
@@ -197,6 +199,8 @@ class BatchTests(unittest.TestCase):
         (app/"koa_docserver").mkdir(parents=True)
         (app/"DOC_SERVER.pyw").write_text("# bootstrap")
         (app/"koa_docserver"/"server.py").write_text("# server")
+        self.assertIsNone(self.runner._project(key))
+        self.docs.roots[key]=app
         self.assertEqual(self.runner._project(key),app.resolve())
 
     def test_survey_json_size_is_64_megabytes(self):
