@@ -8,7 +8,8 @@
   },
   "warnings": [
     "A selection is not a runtime qualification",
-    "Diagnostic observations are not promoted evidence"
+    "Diagnostic observations are not promoted evidence",
+    "Local editorial projection: Klinik is the current application role; Pathos reference access remains separately governed. No C0 admission is inferred."
   ],
   "categories": [
     {
@@ -176,11 +177,6 @@
           "id": "koa:repo:levelupdiag-semantik-architect",
           "full_name": "Rejean-McCormick/LevelUpDiag_SemantiK-Architect",
           "url": "https://github.com/Rejean-McCormick/LevelUpDiag_SemantiK-Architect"
-        },
-        {
-          "id": "koa:repo:medikristal-levelupdiag",
-          "full_name": "Rejean-McCormick/MediKristal-LevelUpDiag-",
-          "url": "https://github.com/Rejean-McCormick/MediKristal-LevelUpDiag-"
         }
       ],
       "diagnostic_components": [
@@ -525,16 +521,6 @@
           "url": null
         },
         {
-          "id": "koa:repo:medikristal",
-          "full_name": "Rejean-McCormick/MediKristal",
-          "url": "https://github.com/Rejean-McCormick/MediKristal"
-        },
-        {
-          "id": "koa:repo:medikristal-levelupdiag",
-          "full_name": "Rejean-McCormick/MediKristal-LevelUpDiag-",
-          "url": "https://github.com/Rejean-McCormick/MediKristal-LevelUpDiag-"
-        },
-        {
           "id": "koa:repo:orgo",
           "full_name": "Rejean-McCormick/Orgo",
           "url": "https://github.com/Rejean-McCormick/Orgo"
@@ -578,6 +564,11 @@
           "id": "koa:repo:uckk-ops-console",
           "full_name": "Rejean-McCormick/UCKK-Ops-Console",
           "url": "https://github.com/Rejean-McCormick/UCKK-Ops-Console"
+        },
+        {
+          "id": "koa:repo:klinik",
+          "full_name": "Rejean-McCormick/Klinik",
+          "url": "https://github.com/Rejean-McCormick/Klinik"
         }
       ],
       "diagnostic_components": []

@@ -112,6 +112,6 @@ class LanguageDomainsTests(unittest.TestCase):
         self.assertEqual(changed.catalog.digest,hashlib.sha256(original).hexdigest())
         self.assertIn('native:custom',self.groups(changed))
         self.assertIn('native:custom:dik', {r['id'] for r in self.groups(changed)[PRODUCTION]['repositories']})
-        self.assertEqual(changed.catalog.public()['unique_repositories'],87)
+        self.assertEqual(changed.catalog.public()['unique_repositories'],86)
 
 if __name__=='__main__': unittest.main()

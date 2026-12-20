@@ -286,11 +286,6 @@
       "docs/ARCHITECTURE.md",
       "docs/AI_ADAPTATION_CONTRACT.json"
     ],
-    "MediKristal": [
-      "README.md",
-      "docs/README.md",
-      "contracts/README.md"
-    ],
     "Orgo_Worlds": [
       "docs/TANDEM_EDU_P6_P12_BRIDGE_CONTRACT.md",
       "docs/Technical-Reference/Worlds/03_ARCHITECTURE.md",
@@ -345,6 +340,11 @@
     ],
     "RepoSurveyor": [
       "reposurveyor/survey.py"
+    ],
+    "Klinik": [
+      "README.md",
+      "docs/README.md",
+      "backend/pyproject.toml"
     ]
   }
 }

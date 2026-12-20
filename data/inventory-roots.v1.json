@@ -308,20 +308,6 @@
     "status": "local_git_marker_seen"
   },
   {
-    "github_repo": "Rejean-McCormick/MediKristal",
-    "github_url": "https://github.com/Rejean-McCormick/MediKristal",
-    "local_root": "C:\\mycode\\Kristal\\MediKristal\\MediKristal",
-    "scope": "PUBLIC",
-    "status": "local_git_marker_seen"
-  },
-  {
-    "github_repo": "Rejean-McCormick/MediKristal-LevelUpDiag-",
-    "github_url": "https://github.com/Rejean-McCormick/MediKristal-LevelUpDiag-",
-    "local_root": "C:\\mycode\\Kristal\\MediKristal\\LevelUpDiag-MediKristal",
-    "scope": "PUBLIC",
-    "status": "local_git_marker_seen"
-  },
-  {
     "github_repo": "Rejean-McCormick/Orgo",
     "github_url": "https://github.com/Rejean-McCormick/Orgo",
     "local_root": "C:\\mycode\\Orgo\\Orgo",
@@ -383,5 +369,12 @@
     "local_root": "C:\\mycode\\UCKK\\UCKK_ops_console",
     "scope": "PUBLIC",
     "status": "local_git_marker_seen"
+  },
+  {
+    "github_repo": "Rejean-McCormick/Klinik",
+    "github_url": "https://github.com/Rejean-McCormick/Klinik",
+    "local_root": "C:\\mycode\\Klinik\\Klinik",
+    "scope": "PUBLIC",
+    "status": "snapshot_source_root_seen"
   }
 ]

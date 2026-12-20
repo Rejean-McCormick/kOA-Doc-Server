@@ -79,8 +79,8 @@
     },
     {
       "path": "README.md",
-      "size": 21515,
-      "sha256": "a8b753baccfef1ecd91b042687ad432a10119b747a027af9c293684ad2b229ea"
+      "size": 21608,
+      "sha256": "ba4d35015d5dbda51f720e99962bf6f12f404cae6f34a4e9e335614d10f5b5de"
     },
     {
       "path": "VERIFIER_DOC_SERVER.cmd",
@@ -94,8 +94,8 @@
     },
     {
       "path": "ai_corpus/manifest.json",
-      "size": 98495,
-      "sha256": "d65ca6f6607297715cd7186df6ea3c8314507db2034fb2b9b92a05e3897771eb"
+      "size": 98740,
+      "sha256": "68e3501daf900a733eb506b5a15e5001b33e62266ba5c1e7dcee023dd999c2d0"
     },
     {
       "path": "ai_corpus/payload/Akor/AGENTS.md",
@@ -301,6 +301,16 @@
       "path": "ai_corpus/payload/KinCityV36/docs/ai/INDEX.md",
       "size": 2984,
       "sha256": "82350cc1b0fa88214a4ce14707a9146b44b5939348433972c4f679122382af9e"
+    },
+    {
+      "path": "ai_corpus/payload/Klinik/docs/ai/AI_CONTEXT.md",
+      "size": 3313,
+      "sha256": "43225dc71845228e3c271836374dfdbf03b3b0585611cde9bb41a22d6bd6f3ec"
+    },
+    {
+      "path": "ai_corpus/payload/Klinik/docs/ai/INDEX.md",
+      "size": 3302,
+      "sha256": "e9dd015a4a8250c791bc73bc2f6f3891505fbc286e8abfa6a491b3959e2e1937"
     },
     {
       "path": "ai_corpus/payload/Koali-Control-Panel/AGENTS.md",
@@ -786,16 +796,6 @@
       "path": "ai_corpus/payload/LevelUpDiag_Skope/docs/ai/INDEX.md",
       "size": 2070,
       "sha256": "1c4b028f425e40be92993b94fa4b52c6091c46e7b7c7b5a59bdc8aac502f0b6e"
-    },
-    {
-      "path": "ai_corpus/payload/MediKristal/docs/ai/AI_CONTEXT.md",
-      "size": 3338,
-      "sha256": "dff784c59134d03b9ca99c81dfa256499b52d59b83432665d05cec1ebfb54fcc"
-    },
-    {
-      "path": "ai_corpus/payload/MediKristal/docs/ai/INDEX.md",
-      "size": 2889,
-      "sha256": "5c025dd04e0b1508f42fde802df972513e6d8324f5cbfad807d280fd276c53d1"
     },
     {
       "path": "ai_corpus/payload/Orgo/docs/ai/AI_CONTEXT.md",
@@ -1329,13 +1329,13 @@
     },
     {
       "path": "ai_corpus/repos.json",
-      "size": 21405,
-      "sha256": "5df17c462378fdee9a899eb1043dc71626db7942677c74bb48c38cbc520d2ef6"
+      "size": 21403,
+      "sha256": "71189f9c232e607227757f984c1cfb3acb9eb7aca42e4801a9b1bddb30d26bc1"
     },
     {
       "path": "ai_corpus/signatures.json",
-      "size": 7656,
-      "sha256": "eb660dfaa921da20654fae60e30bb8952a2b0ec904e2f832a2f83692bdba81d8"
+      "size": 7822,
+      "sha256": "5fda0ebfa15b356384ac67c7e655ccfdd24bd834d23e4f55bfa49f911687ed46"
     },
     {
       "path": "audit_catalog.py",
@@ -1344,8 +1344,8 @@
     },
     {
       "path": "data/catalog.fallback.v1.json",
-      "size": 19914,
-      "sha256": "81d47ad2087398e2f362d6972e73c4b6c9c117f436592896ea4ed3d403f4e549"
+      "size": 19614,
+      "sha256": "1a6ff05cdf9a42c54c4bd2a6f4ea77d432c289224be67af8ab26b45b1d1cc385"
     },
     {
       "path": "data/catalog.language-domains.v1.json",
@@ -1359,13 +1359,13 @@
     },
     {
       "path": "data/inventory-roots.v1.json",
-      "size": 14116,
-      "sha256": "4c0a946d3d124b610e32c8d7dff41793b245f49c88bc3ac0cc2a0c0d00c36cc3"
+      "size": 13796,
+      "sha256": "2fe64042825772f12414b20f314d38d3878acda32a9642a1a1f136538f9ae5ea"
     },
     {
       "path": "data/smartdump-roots.v1.json",
-      "size": 40170,
-      "sha256": "06e7eae39ac52a65ff9071abccf2edcef33ef2b8fbf4594a50acbc4b77a4cf46"
+      "size": 39817,
+      "sha256": "6f88ce10eb1dffe7536c78c0204be4be209ddeee032a28b9d932ed54783ef459"
     },
     {
       "path": "docs/01-ARCHITECTURE.md",
@@ -1404,13 +1404,13 @@
     },
     {
       "path": "docs/08-SMARTDUMP-INVENTAIRE.md",
-      "size": 9404,
-      "sha256": "718a51d98a54740fab5a8245512f00d83e205cef72d2ac18cec846d220e820f5"
+      "size": 9453,
+      "sha256": "752adff6c723f68cd648d7e9dd63e563a8443b303540c90c3398e5371cd9bc5e"
     },
     {
       "path": "docs/09-REPOSURVEYOR.md",
-      "size": 5966,
-      "sha256": "316e8ac44104a9ac4553bc735d2a3aa203dd41ce319cccd644f6fcfb35d94414"
+      "size": 7114,
+      "sha256": "005eb1c8f381e10f4bdcd976c1c58a4cf7ddd7e4c67cc6e25599f7af0841ceea"
     },
     {
       "path": "docs/10-PLAN-INTEGRATION-PORTFOLIO.md",
@@ -1444,13 +1444,13 @@
     },
     {
       "path": "koa_docserver/ai_docs.py",
-      "sha256": "bd4c8e9c5e7bf4f8f73e8eee9027b72511dd8784bbee4b24262b3d0646873299",
-      "size": 8997
+      "sha256": "fd2a420e8bfc5df92ca3180eab11456837429726a7eefbde0ee3f6d973d541b4",
+      "size": 14360
     },
     {
       "path": "koa_docserver/batch_survey.py",
-      "sha256": "8efdea7f36c4c2e65c0137b021b2b3744b09c90d0e493a0ec0fcaec7a90e633d",
-      "size": 13198
+      "sha256": "122fdd272e5417a5d3f35754aa7f6c137ac2928387f035e8217d747c0b116151",
+      "size": 12869
     },
     {
       "path": "koa_docserver/c0_scope.py",
@@ -1469,8 +1469,8 @@
     },
     {
       "path": "koa_docserver/core.py",
-      "size": 39954,
-      "sha256": "ea99e5092c35ffd546673a619605fb3ababb751ea6ca4aed735c2ed71316508e"
+      "size": 39949,
+      "sha256": "66d2fed93dd536defe6886d9d057db692ec89ba295b5c048fafaef9b1be43212"
     },
     {
       "path": "koa_docserver/explorer_groups.py",
@@ -1564,13 +1564,13 @@
     },
     {
       "path": "tests/test_batch_survey.py",
-      "sha256": "967d38854c4c64251de72abf43063681153f8c976e787a69b252a7781d1cf926",
-      "size": 12183
+      "sha256": "1be2eb63323134434e07da353912df6d95b44e3e37876669549f0e5937fd1393",
+      "size": 12290
     },
     {
       "path": "tests/test_batch_ui_contract.py",
-      "sha256": "62483888750be65e143505714f0b51bfcec8a45152beee04199f88032dc53827",
-      "size": 2260
+      "sha256": "1eb064fcb651b8fba2bab7969688bbadca8230aa22949da216b040b600baffe3",
+      "size": 2885
     },
     {
       "path": "tests/test_c0_scope.py",
@@ -1589,8 +1589,8 @@
     },
     {
       "path": "tests/test_doc_server.py",
-      "size": 10218,
-      "sha256": "9fa1c387989bbbb657ddaf203b8bad0c7eeab30b2d10c7ea15582c5b1d653464"
+      "size": 10405,
+      "sha256": "306ab9a3e1dbff41b655f2562f95f4ccb1c885007e3530360795cd042dc6ecb5"
     },
     {
       "path": "tests/test_embedded_smartdump.py",
@@ -1615,12 +1615,12 @@
     {
       "path": "tests/test_kamel_exclusion.py",
       "size": 1767,
-      "sha256": "f2d55567227bd7fca1f9bdd03bd90562188fb20eb86feb7ac7c0bb947e75bc06"
+      "sha256": "6a4d518d442de3fcf81d22cb91f44927edca4ebdd4550890a5e97696a878f290"
     },
     {
       "path": "tests/test_language_domains.py",
       "size": 6315,
-      "sha256": "1e038b499f9f972e8888426cb338865715c1a5128b3225862cf3ff1148cea4a5"
+      "sha256": "3be4e2d1f73cb253cd4dcad9f542b74a16def98a490c631b5a6f91b3cd6546ce"
     },
     {
       "path": "tests/test_live_c0_catalog.py",
@@ -1634,8 +1634,8 @@
     },
     {
       "path": "tests/test_path_reconciliation.py",
-      "size": 7354,
-      "sha256": "ded1dc0dcbe3929d4ff2c1f5ab205410311984f18623bf51eff250df7b93b45b"
+      "size": 7353,
+      "sha256": "d2f0d923c9c937ddcede9129b695024393deea1be1ec763e0e30103d8c079278"
     },
     {
       "path": "tests/test_quiet_processes.py",
@@ -1649,8 +1649,8 @@
     },
     {
       "path": "tests/test_registry_priority_fix9.py",
-      "size": 2448,
-      "sha256": "e30c53bc29608f0f9e4bedba3a279ed31f95a097617d0632feb80005be358bb7"
+      "size": 2412,
+      "sha256": "bf0a154e0331a8d06bf4ea78c371909a31fcb03875e8e6c0478964538f4053f1"
     },
     {
       "path": "tests/test_simple_export.py",
@@ -1665,7 +1665,7 @@
     {
       "path": "tests/test_smartdump_surveyor.py",
       "size": 8641,
-      "sha256": "663e2471346b16f5a3c4a51c7d388339d6b19af729bce41f63d419a6deaffc92"
+      "sha256": "745128eeade7b132a18199564eb5c50f3eb55d19fd32f713c6a3feabd214d08d"
     },
     {
       "path": "tests/test_structured_export.py",
@@ -1684,8 +1684,8 @@
     },
     {
       "path": "tests/test_wiki_library.py",
-      "sha256": "8f2093839223d4f47dda2698f3fca18e259334dacdf1ac89b4ad43f3453377c9",
-      "size": 7838
+      "sha256": "8d84bbeaf79702a0617f29eb436465b91efde81d1f56e043ba72c54cd4b0aaa6",
+      "size": 7820
     },
     {
       "path": "tests/test_wikis_profiles.py",
@@ -1699,8 +1699,8 @@
     },
     {
       "path": "web/ai-docs-ui.js",
-      "size": 5018,
-      "sha256": "2a56b0aec15dcc212475ea5a17516aa927279ed27934e6d55c45430d6a44dc6e"
+      "size": 5626,
+      "sha256": "826a059fb4f5d3c2622b09e2dbb65837d2325acf8cada92b11ad3c8ac5ec0fcf"
     },
     {
       "path": "web/app.css",
@@ -1714,8 +1714,8 @@
     },
     {
       "path": "web/index.html",
-      "size": 39888,
-      "sha256": "909d86d5e68a1b19e27e50edbc26bbaf180f9a14102d521a0cea1c17d297af96"
+      "size": 40297,
+      "sha256": "6952be78ea20414ec429bd774fc3888c5cb2832c508c0e07f551ea2638c2920a"
     },
     {
       "path": "web/logo.svg",
@@ -1739,8 +1739,8 @@
     },
     {
       "path": "web/surveyor-batch-ui.js",
-      "sha256": "ddc86b8edb03a61814f6bc7732bfd5ac900a9c37b5b90ed07a72f583ae5242b1",
-      "size": 8526
+      "sha256": "8e80dd8a02b8933bd81a9ee810b26a5d0dfb3ac9604d9a6b5e6c797b2f880391",
+      "size": 9269
     },
     {
       "path": "web/surveyor-batch.css",

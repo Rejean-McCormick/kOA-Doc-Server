@@ -15,7 +15,7 @@ from .c0_scope import C0, _safe_root, _linklike
 
 CORPUS=PROJECT/'ai_corpus'
 WRAPPED={'Akor':'Akor','Arketype':'arketype','ekole-calendrier':'Kalendar',
-         'GF_Wordbench':'GF_Wordbench','MediKristal':'MediKristal',
+         'GF_Wordbench':'GF_Wordbench',
          'RepoSurveyor':'RepoSurveyor_v1.0'}
 PROFILE_FILES={'profile':'ENGINEERING_PROFILE.md','brief':'AI_NAVIGATION_BRIEF.md',
                'fr':'PROFIL_INGENIERIE.md'}

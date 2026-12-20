@@ -23,10 +23,10 @@ class SmartDumpTests(unittest.TestCase):
         self.data=Path(self.temp.name)/'out'
         self.s=Sources(self.root,self.data)
 
-    def test_all_82_declarations_and_categories(self):
-        self.assertEqual(self.s.snapshot_meta['projects'],82)
+    def test_all_81_declarations_and_categories(self):
+        self.assertEqual(self.s.snapshot_meta['projects'],81)
         self.assertEqual(len(self.s.catalog.categories),12)
-        self.assertEqual(len(self.s.catalog.repo_by_id),87)
+        self.assertEqual(len(self.s.catalog.repo_by_id),86)
         self.assertEqual(len(self.s.catalog.categories[-1]['repositories']),23)
         seen={r['snapshot_key'] for r in self.s.snapshot_index.values()}
         self.assertIn('RepoSurveyor',seen)
@@ -51,18 +51,18 @@ class SmartDumpTests(unittest.TestCase):
             loc=windows_rebase(row['local_root'],self.root)
             loc.mkdir(parents=True,exist_ok=True)
             (loc/'README.md').write_text('# '+row['snapshot_key']+'\nLocal source',encoding='utf8')
-        # 82 captured projects are linked to a full_name and selectable id
+        # 81 retained projects are linked to a full_name and selectable id
         all_ids=[rid for rid,entry in self.s.catalog.repo_by_id.items()
                  if entry['full_name'].casefold() in snap]
-        self.assertEqual(len(all_ids),82)
+        self.assertEqual(len(all_ids),81)
         for rid in all_ids:
             self.assertTrue(self.s.registry.status(self.s.catalog.repo_by_id[rid]['full_name'])['present'])
         r=build_export({'repositories':all_ids,'max_mb':5},self.s,self.data)
         with zipfile.ZipFile(r['path']) as z:
             m=json.loads(z.read('MANIFEST.json'))
-            self.assertEqual(m['summary']['included_files'],82)
+            self.assertEqual(m['summary']['included_files'],81)
             self.assertEqual(m['summary']['status'],'COMPLETE')
-            self.assertEqual(len(m['repositories']),82)
+            self.assertEqual(len(m['repositories']),81)
             for item in m['files']:
                 self.assertEqual(item['sha256'],hashlib.sha256(z.read(item['archive_path'])).hexdigest())
 
@@ -75,13 +75,13 @@ class SmartDumpTests(unittest.TestCase):
         previous=json.loads((DATA/'smartdump-roots.v1.json').read_text())
         result=parse_smartdump(outer,previous)
         self.assertEqual(result['imported_count'],1)
-        self.assertEqual(len(result['projects']),83)
+        self.assertEqual(len(result['projects']),82)
         self.assertIn('Demo', [r['snapshot_key'] for r in result['projects']])
         self.assertFalse((self.root/'Demo').exists())
         out=self.data/'smartdump-roots.v1.json';out.parent.mkdir(parents=True)
         out.write_text(json.dumps(result),encoding='utf8')
         changed=Sources(self.root,self.data)
-        self.assertEqual(len(changed.snapshot_index),83)
+        self.assertEqual(len(changed.snapshot_index),82)
         self.assertEqual(len(changed.catalog.categories[-1]['repositories']),24)
 
     def test_import_rejects_traversal_root(self):

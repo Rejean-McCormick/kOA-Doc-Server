@@ -67,7 +67,6 @@
     "mediatheque-blank": "Rejean-McCormick/Mediatheque-blank",
     "mediatheque-references": "LocalSnapshot/mediatheque-references",
     "mediatheque": "Rejean-McCormick/Mediatheque",
-    "MediKristal": "Rejean-McCormick/MediKristal",
     "Orgo": "Rejean-McCormick/Orgo",
     "Orgo_Worlds": "Rejean-McCormick/Orgo-Worlds",
     "RepoSurveyor": "LocalSnapshot/RepoSurveyor",
@@ -85,6 +84,7 @@
     "Univers-Cite-Catho": "LocalSnapshot/Univers-Cite-Catho",
     "Kristal-kOA-Ecosystem": null,
     "initkoa-docs": "Rejean-McCormick/initkoa-docs",
-    "kOA-Doc-Server": "Rejean-McCormick/kOA-Doc-Server"
+    "kOA-Doc-Server": "Rejean-McCormick/kOA-Doc-Server",
+    "Klinik": "Rejean-McCormick/Klinik"
   }
 }

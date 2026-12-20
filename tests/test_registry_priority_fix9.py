@@ -25,7 +25,7 @@ class RegistryPriorityFix9Test(unittest.TestCase):
         for name, wrapper, checkout in (
             ('Akor','Ekole/Akor','Ekole/Akor/Akor'),
             ('Arketype','Kristal/Arketype','Kristal/Arketype/arketype'),
-            ('MediKristal','Kristal/MediKristal','Kristal/MediKristal/MediKristal'),
+            ('Klinik','Klinik','Klinik/Klinik'),
         ):
             with self.subTest(name=name):
                 repo = self.root / checkout

@@ -2,7 +2,7 @@
   "format": "koa.doc-server.smartdump-roots.v1",
   "source_archive": "SmartDump_20261120_221507.zip",
   "source_sha256": "41c314eb32866a807612bb93524345d03ec978ffa82b3461cf2678f0c06a3adc",
-  "method": "root declarations extracted from individual SMARTDUMP_INDEX files; no assertion of live Windows availability",
+  "method": "root declarations extracted from individual SMARTDUMP_INDEX files; no assertion of live Windows availability; filtered local documentary projection, retired rows removed; source_sha256 refers to original upstream archive only",
   "projects": [
     {
       "snapshot_key": "Akor",
@@ -791,18 +791,6 @@
       "snapshot_at": "2026-11-20T22:17:38.709752",
       "file_count": 419,
       "snapshot_zip": "mediatheque_Code_snapshot.zip",
-      "origin": "SMARTDUMP_INDEX.source_root",
-      "github_identity_verified": false,
-      "catalogue_name_matched": true,
-      "source_archive": "SmartDump_20261120_221507.zip"
-    },
-    {
-      "snapshot_key": "MediKristal",
-      "full_name": "Rejean-McCormick/MediKristal",
-      "local_root": "C:\\mycode\\Kristal\\MediKristal",
-      "snapshot_at": "2026-11-20T22:19:57.224049",
-      "file_count": 239,
-      "snapshot_zip": "MediKristal_Code_snapshot.zip",
       "origin": "SMARTDUMP_INDEX.source_root",
       "github_identity_verified": false,
       "catalogue_name_matched": true,

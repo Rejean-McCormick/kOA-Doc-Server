@@ -39,7 +39,7 @@ WIKIS = [
 'Konfid/Konfid.wiki','Konnaxion/Konnaxion.wiki','Konstellation/Konstellation.wiki',
 'Kristal/Arketype/Arketype.wiki','Kristal/Kontainer.wiki',
 'Kristal/kristal-framework.wiki','Kristal/Kristal-Integration-Pack.wiki',
-'Kristal/MediKristal/MediKristal.wiki','Orgo/Orgo.wiki',
+'Klinik/Klinik.wiki','Orgo/Orgo.wiki',
 'SemantiK_Architect/SemantiK_Architect.wiki','SenTient/SenTient.wiki',
 'Simdjson/VectorPath-RVV.wiki','Simdjson/VLA-MethodLab.wiki',
 'Skope/Skope.wiki','Spek_Semantic-publishing/Spek.wiki',

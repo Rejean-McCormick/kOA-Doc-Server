@@ -81,9 +81,9 @@ Explorer adds **Languages — Linguistic Engineering (GF)** (6 projects) and **L
 5. Use **RepoSurveyor** to survey an available repository and read the engineering profile or AI navigation brief in the browser. Reviews are on demand.
 6. Browse **Wikis** and **AI documentation** independently. The AI reader does not install documents.
 
-## 82 snapshots, 85 AI components
+## 81 retained snapshots, 85 AI components
 
-The dated November 20 SmartDump contains **82 source-root snapshots**. A separate documentation overlay provides **246 proposed documents across 85 components** (the 82 plus three supplemental components). The catalog separately contains **55 C0 target roles**, which should not be confused with 82 local snapshots or 85 AI-documentation components. A source folder's current availability is checked at runtime.
+The dated November 20 SmartDump contains 82 original source-root snapshots; the local inventory retains 81. The documentation overlay provides **246 documents across 85 components** (81 retained, three supplemental, and the current Klinik snapshot). The catalog separately uses a filtered editorial fallback for C0 target roles, which should not be confused with 81 retained local snapshots or 85 AI-documentation components. A source folder's current availability is checked at runtime.
 
 You can import a newer SmartDump **index only** with `IMPORTER_SMARTDUMP.cmd`; no nested code ZIP is extracted or executed. The optional overlay installer is a separate workflow and is **not needed** to view bundled proposals.
 
@@ -116,7 +116,7 @@ Read these English guides in order:
 5. [Diagnostics and historical evidence](docs/05-DIAGNOSTICS-ET-PREUVES.md)
 6. [Operations and security](docs/06-OPERATIONS-SECURITE.md)
 7. [Validation and tests](docs/07-VALIDATION.md)
-8. [SmartDump inventory and 82 source roots](docs/08-SMARTDUMP-INVENTAIRE.md)
+8. [Filtered SmartDump inventory](docs/08-SMARTDUMP-INVENTAIRE.md)
 9. [RepoSurveyor connector](docs/09-REPOSURVEYOR.md)
 10. [Portfolio integration plan](docs/10-PLAN-INTEGRATION-PORTFOLIO.md)
 11. [Wikis and derived mirrors](docs/11-WIKIS-ET-MIROIRS.md)
@@ -126,7 +126,7 @@ Read these English guides in order:
 
 ## Source ownership and localization scope
 
-The README and app-level technical guides primarily use English. The application also includes French controls for newer export workflows. The embedded `ai_corpus` remains the exact dated source of the 246 proposals and may contain French text: translating those would change the evidence-like snapshot corpus and no longer match the documents already deployed across owner repositories. The language edition does **not** replace those owner-controlled documents, including the two preexisting Konnaxion and Orgo indexes.
+The README and app-level technical guides primarily use English. The application also includes French controls for newer export workflows. The embedded `ai_corpus` contains the retained dated proposals and current Klinik documentation and may contain French text: translating those would change the evidence-like snapshot corpus and no longer match the documents already deployed across owner repositories. The language edition does **not** replace those owner-controlled documents, including the two preexisting Konnaxion and Orgo indexes.
 
 **License:** Use the terms supplied by the repository owner; this package does not infer or add a license not present in the source.
 

@@ -498,7 +498,7 @@ class Registry:
         out: list[Path] = []
         # The verified inventory is more precise than historical SmartDump roots.
         # Older snapshots may refer to an existing wrapper directory that contains
-        # the true Git checkout as a child (Akor, Arketype, MediKristal).
+        # the true Git checkout as a child (Akor, Arketype, Klinik).
         # Retain the snapshot as a fallback if the inventory checkout is absent.
         if key in self.inventory:
             out.append(windows_rebase(self.inventory[key]["local_root"], self.root))

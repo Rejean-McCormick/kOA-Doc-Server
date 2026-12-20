@@ -506,13 +506,6 @@
       "source": "SmartDump_20261120_221507.zip"
     },
     {
-      "key": "MediKristal",
-      "path": "C:\\mycode\\Kristal\\MediKristal",
-      "snapshot": "MediKristal_Code_snapshot.zip",
-      "snapshot_at": "2026-11-20",
-      "status": "REDIGE_LOT_03"
-    },
-    {
       "key": "Orgo",
       "path": "C:\\mycode\\Orgo\\Orgo",
       "snapshot": "Orgo_Code_snapshot.zip",
@@ -645,6 +638,13 @@
       "snapshot_at": "2026-11-20",
       "status": "REVISE_LOT_04",
       "source": "archive complémentaire"
+    },
+    {
+      "key": "Klinik",
+      "path": "C:\\mycode\\Klinik\\Klinik",
+      "snapshot": "Klinik_Code_snapshot.zip",
+      "snapshot_at": "2026-12-20",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR"
     }
   ]
 }

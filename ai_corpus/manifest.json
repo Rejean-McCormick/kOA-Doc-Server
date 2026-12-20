@@ -3,8 +3,8 @@
   "overlay_version": "0.4.0",
   "lot": "04",
   "generated_at": "2026-11-21",
-  "source": "SmartDump_20261120_221507.zip + archives complémentaires",
-  "smartdump_project_count": 82,
+  "source": "Filtered 20 November SmartDump + supplemental sources + owner-provided 20 December Klinik source snapshot",
+  "smartdump_project_count": 81,
   "out_of_portfolio_docs": 3,
   "repo_count_documented": 85,
   "manifest_count_files": 246,
@@ -1831,24 +1831,6 @@
       "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
     },
     {
-      "key": "MediKristal",
-      "relative_path": "docs/ai/INDEX.md",
-      "sha256": "5c025dd04e0b1508f42fde802df972513e6d8324f5cbfad807d280fd276c53d1",
-      "bytes": 2889,
-      "source_snapshot": "MediKristal_Code_snapshot.zip",
-      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
-      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
-    },
-    {
-      "key": "MediKristal",
-      "relative_path": "docs/ai/AI_CONTEXT.md",
-      "sha256": "dff784c59134d03b9ca99c81dfa256499b52d59b83432665d05cec1ebfb54fcc",
-      "bytes": 3338,
-      "source_snapshot": "MediKristal_Code_snapshot.zip",
-      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
-      "provenance": "sources_lot03.json; propriétaires cités dans docs/ai/INDEX.md"
-    },
-    {
       "key": "Orgo_Worlds",
       "relative_path": "docs/ai/INDEX.md",
       "sha256": "900540716d32bc5cc20c6b77efd52bffc3f5159e43f03b6f025e9cbc31828189",
@@ -2225,6 +2207,26 @@
       "provenance": "sources locales citées dans INDEX et OPERATIONS",
       "sha256": "9ca5afebbc940dc76c9e3a22a5ba5e34e638d6dd53ba646e348197c9eb2b361a",
       "bytes": 1653
+    },
+    {
+      "key": "Klinik",
+      "relative_path": "docs/ai/INDEX.md",
+      "sha256": "e9dd015a4a8250c791bc73bc2f6f3891505fbc286e8abfa6a491b3959e2e1937",
+      "bytes": 3302,
+      "source_snapshot": "Klinik_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "Owner supplied Klinik local source snapshot dated 2026-12-20; no independent qualification."
+    },
+    {
+      "key": "Klinik",
+      "relative_path": "docs/ai/AI_CONTEXT.md",
+      "sha256": "43225dc71845228e3c271836374dfdbf03b3b0585611cde9bb41a22d6bd6f3ec",
+      "bytes": 3313,
+      "source_snapshot": "Klinik_Code_snapshot.zip",
+      "status": "DOCUMENTATION_REDACTIONNELLE_A_REVOIR",
+      "provenance": "Owner supplied Klinik local source snapshot dated 2026-12-20; no independent qualification."
     }
-  ]
+  ],
+  "current_snapshot_count": 1,
+  "projection_note": "Current local documentary inventory; original source identities/hashes retained only for unchanged files."
 }
