@@ -165,12 +165,17 @@ def check_request(request: dict, sources: Sources) -> dict:
             raise ValueError('Select distinct known repositories')
         ids=sorted(ids,key=lambda rid:catalog[rid]['full_name'].casefold())
     include_history=historical_option(request)
+    include_documents=request.get('include_documents',True)
+    if not isinstance(include_documents,bool):raise ValueError('Invalid document option')
     include_wikis=request.get('include_wikis',True)
     if not isinstance(include_wikis,bool):raise ValueError('Invalid wiki option')
+    if not (include_documents or include_wikis):raise ValueError('Select documents or wikis')
+    wiki_scope=request.get('wiki_scope','all')
+    if wiki_scope not in ('all','selected'):raise ValueError('Invalid wiki scope')
     budget=request.get('max_mb',2048)
     if type(budget) is not int or budget not in ALLOWED_BUDGETS_MB:
         raise ValueError('Budget must be one of: '+', '.join(map(str,ALLOWED_BUDGETS_MB))+' MiB')
-    return {'scope':scope,'repositories':ids,'include_wikis':include_wikis,'include_history':include_history,'max_mb':budget}
+    return {'scope':scope,'repositories':ids,'include_documents':include_documents,'include_wikis':include_wikis,'wiki_scope':wiki_scope,'include_history':include_history,'max_mb':budget}
 
 
 def _navigation_pages(z:zipfile.ZipFile, prefix:str, entries:list[dict], label:str, kind:str):
@@ -209,6 +214,11 @@ def build_structured_export(request:dict,sources:Sources,local_wikis:LocalWikiLi
     project_map={}; wiki_map={}; total_bytes=0; seen_paths=set(); progress=lambda **kwargs:on_progress(**kwargs) if on_progress else None
     budget_bytes=opts['max_mb']*1024*1024
     catalog=sources.catalog.repo_by_id
+    if opts['include_wikis'] and opts['wiki_scope']=='selected':
+        selected_roots={Path(local).resolve() for rid in opts['repositories']
+                        if (local:=sources.registry.resolve(catalog[rid]['full_name'])) is not None}
+        allowed_wiki_repo_roots=(selected_roots if allowed_wiki_repo_roots is None
+                                 else selected_roots.intersection(allowed_wiki_repo_roots))
     categories={}
     for c in sources.catalog.categories:
         for r in c.get('repositories',[]):
@@ -259,8 +269,9 @@ def build_structured_export(request:dict,sources:Sources,local_wikis:LocalWikiLi
     try:
         with zipfile.ZipFile(tmp,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=1,allowZip64=True) as z:
             # This exporter does not depend on Sources.docs(): that method has a 1,200/repo cap.
-            progress(stage='projects', done=0, total=len(opts['repositories']))
-            for rid in opts['repositories']:
+            document_ids=opts['repositories'] if opts['include_documents'] else []
+            progress(stage='projects', done=0, total=len(document_ids))
+            for rid in document_ids:
                 entry=catalog[rid]; fullname=entry['full_name']
                 prefix='projets/'+slug(fullname.split('/')[-1])+'-'+sha(rid.encode())[:8]
                 repo=sources.registry.resolve(fullname)
@@ -284,7 +295,7 @@ def build_structured_export(request:dict,sources:Sources,local_wikis:LocalWikiLi
                 meta['files']=len(own)
                 project_map[rid]=own
                 _navigation_pages(z,prefix,own,fullname,'repository-documentation')
-                progress(stage='projects',done=len(project_index),total=len(opts['repositories']),included_files=len(included))
+                progress(stage='projects',done=len(project_index),total=len(document_ids),included_files=len(included))
 
             discovery={'truncated':False,'count':0}
             if opts['include_wikis']:
@@ -372,7 +383,7 @@ def build_structured_export(request:dict,sources:Sources,local_wikis:LocalWikiLi
                      'files_included':len(included),'bytes_included':total_bytes,
                      'documents_included':sum(x['kind']=='document' for x in included),
                      'wiki_pages_included':sum(x['kind']=='wiki' for x in included),
-                     'projects_selected':len(project_index),'wikis_detected':len(wiki_index),
+                     'projects_selected':len(opts['repositories']),'wikis_detected':len(wiki_index),
                      'skipped_files':len(excluded),'missing_sources':len(missing),
                      'scope_excluded_directories':sum(r['kind']=='directory' for r in scope_excluded),
                      'scope_excluded_files':sum(r['kind']=='file' for r in scope_excluded),
@@ -444,7 +455,7 @@ class StructuredExportManager:
             job_id=str(uuid.uuid4())
             job={'id':job_id,'status':'RUNNING','started_at':utc_now(),
                  'selection':{'scope':options['scope'],'projects':len(options['repositories']),
-                              'include_wikis':options['include_wikis'],'include_history':options['include_history'],'max_mb':options['max_mb']},
+                              'include_documents':options['include_documents'],'include_wikis':options['include_wikis'],'wiki_scope':options['wiki_scope'],'include_history':options['include_history'],'max_mb':options['max_mb']},
                  'included_files':0,'included_bytes':0,'excluded_files':0,'current':'',
                  'error':None,'result':None}
             self.jobs[job_id]=job

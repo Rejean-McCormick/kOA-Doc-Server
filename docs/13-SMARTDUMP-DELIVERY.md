@@ -25,6 +25,8 @@ The job runs in a local subprocess with the current Python executable and no she
 
 The standard standalone document exports keep their existing scope. No clone/pull/push, acquisition, compiler jobs or source repository modifications. This is a packaging bridge to the bundled snapshot engine, not a new implementation.
 
+In simple mode, the selected delivery request also passes `repositories`. `documents: "profile"` adds selected structured documentation; `documents: "none"` omits it. With selected repositories, `include_wikis: true` adds associated wiki pages even when `documents: "none"`. In that case the nested `documentation/*.zip` contains wiki pages but no structured repository documents. Native SmartDump filters are unchanged and may include repository documentation. Advanced deliveries without a repository selection keep their existing behavior.
+
 ## Background execution and progress (1.3.6)
 
 Windows subprocesses launched by DocServer and the embedded profile use CREATE_NO_WINDOW; pipes and exit statuses are retained. The normal CMD server launcher can remain open for server logs. External programs may launch their own windows independently. The export panel displays measured progress per phase, not an estimated global percent. A root is counted when processed, even if excluded or failed; final COMPLETE/PARTIAL/FAILED remains authoritative. Scans with unknown totals use an indeterminate bar.

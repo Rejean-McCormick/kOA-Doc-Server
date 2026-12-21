@@ -85,11 +85,11 @@
   <label class="stack-label"><span>Rechercher une application</span><input type="search" id="simple-search" placeholder="Nom de l’application"></label>
   <div id="simple-repositories" class="simple-repositories"></div>
   <fieldset class="simple-content"><legend>Contenu à compiler</legend>
-    <label><input type="radio" name="simple-content" value="docs" checked> Documentation seulement</label>
-    <label><input type="radio" name="simple-content" value="code"> Documentation + Code</label>
-    <label><input type="radio" name="simple-content" value="wikis"> Documentation + Code + Wikis</label>
+    <label><input type="checkbox" name="simple-content" value="docs" checked> Doc</label>
+    <label><input type="checkbox" name="simple-content" value="wikis"> Wiki</label>
+    <label><input type="checkbox" name="simple-content" value="code"> Code</label>
   </fieldset>
-  <p class="tiny-muted">Un ZIP avec index et manifeste. Les filtres existants restent actifs ; pas d’inventaires de données externes ni d’historique documentaire. Le mode Code utilise les filtres natifs SmartDump et peut contenir des données du dépôt. Seules les racines de code autorisées par C0 sont capturées. Les wikis sont ceux associés aux applications sélectionnées.</p>
+  <p class="tiny-muted">Un ZIP avec index et manifeste. Les filtres existants restent actifs ; pas d’inventaires de données externes ni d’historique documentaire. Doc ajoute l’export documentaire structuré. Code utilise les filtres natifs SmartDump et peut contenir des documents et des données du dépôt. Seules les racines de code autorisées par C0 sont capturées. Les wikis sont ceux associés aux applications sélectionnées.</p>
   <button class="btn btn-primary" type="button" id="simple-build" disabled>Compiler le ZIP</button>
   <div class="result-panel" id="simple-result" role="status" aria-live="polite">Aucune compilation lancée.</div>
 </div>
@@ -102,7 +102,7 @@
       <h4>Racines C0 non disponibles (<span id="simple-code-unavailable-count"></span>)</h4>
       <ul id="simple-code-unavailable"></ul>
     </div>
-    <p id="simple-code-omissions-description">La documentation sélectionnée reste incluse si disponible. Continuer la compilation sans le code de ces projets ?</p>
+    <p id="simple-code-omissions-description">Les autres contenus cochés restent inclus si disponibles. Continuer la compilation sans le code de ces projets ?</p>
     <div class="simple-code-omissions-actions">
       <button class="btn btn-light" type="submit" value="cancel" autofocus>Annuler</button>
       <button class="btn btn-primary" type="submit" value="continue">Continuer</button>

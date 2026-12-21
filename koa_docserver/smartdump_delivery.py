@@ -108,7 +108,7 @@ class SmartDumpDelivery:
         plan=self._plan(p,ids,mode)
         if self._fingerprints(p)!=hashes: raise RuntimeError('Profile changed during preview')
         docs = body.get('documents', 'profile')
-        if docs not in ('none','profile','all'): raise ValueError('Invalid document scope')
+        if docs not in ('none','profile','all') or (ids is not None and docs=='all'): raise ValueError('Invalid document scope')
         document_ids = [] if docs == 'none' else (ids if ids is not None else
                          sorted(self.sources.catalog.repo_by_id) if docs == 'all' else self._doc_ids(plan))
         return {'profile':p.name,'plan':plan,'fingerprints':hashes,'plan_sha256':plan_digest(plan),'document_repositories':document_ids}
@@ -125,8 +125,11 @@ class SmartDumpDelivery:
         if type(budget) is not int or budget not in (256,512,1024,2048,4096,8192): raise ValueError('Invalid document budget')
         p=self._profile(body.get('profile'))
         selected_ids=self._selected_ids(body)
-        if selected_ids is not None and (p.name!='Profil_Reprise_kOA' or mode!='code' or docs!='profile'):
-            raise ValueError('Selected export requires kOA code + documentation mode')
+        if selected_ids is not None and (p.name!='Profil_Reprise_kOA' or mode!='code' or docs not in ('profile','none')):
+            raise ValueError('Selected export requires kOA code mode with selected documentation or none')
+        # Legacy advanced mode still ignores wiki options when documents=none.
+        include_documents=docs!='none'
+        include_document_archive=include_documents or (selected_ids is not None and wikis)
         hashes=self._fingerprints(p)
         if body.get('fingerprints')!=hashes: raise ValueError('Preview required or profile changed; preview again')
         with self.lock:
@@ -193,7 +196,7 @@ class SmartDumpDelivery:
                         partial=True
                     doc_summary=None
                     ids=[]
-                    if docs!='none':
+                    if include_document_archive:
                         doc_progress={'stage':'Documentation','done':None,'total':None}
                         update(phase='DOCUMENTS',current='Building existing structured documentation export',progress=dict(doc_progress))
                         def document_progress(**kw):
@@ -205,7 +208,7 @@ class SmartDumpDelivery:
                         if not ids:
                             partial=True; doc_summary={'status':'PARTIAL','reason':'No catalog projects matched profile roots'}
                         else:
-                            req={'confirm':'EXPORT TOTAL STRUCTURE','scope':'selected','repositories':ids,'include_wikis':wikis,'include_history':history,'max_mb':budget}
+                            req={'confirm':'EXPORT TOTAL STRUCTURE','scope':'selected','repositories':ids,'include_documents':include_documents,'include_wikis':wikis,'include_history':history,'max_mb':budget}
                             wiki_roots={Path(r['root']).resolve() for r in plan['code']}
                             if selected_ids is not None or docs=='all':
                                 # Include wikis only for explicit resolved documentary owners or selected C0 roots.
@@ -217,12 +220,12 @@ class SmartDumpDelivery:
                     update(phase='PACKAGING',current='Hashing and packaging artifacts',progress={'stage':'Packaging artifacts','done':0,'total':len(files)})
                     manifest={'format':'koa.doc-server.smartdump-delivery.v1','profile':p.name,'profile_sha256':hashes,'c0_authority':plan['authority'],'mode':mode,'document_scope':docs,'document_summary':doc_summary,'smartdump_exit':rc,'status':'PARTIAL' if partial else 'COMPLETE','files':[],'created_at':utc_now()}
                     matched={self.sources.catalog.repo_by_id[rid]['full_name'].casefold() for rid in ids}
-                    manifest['document_options']={'include_wikis':wikis,'include_history':history,'max_mb':budget,'applied':docs!='none'}
+                    manifest['document_options']={'include_documents':include_documents,'include_wikis':wikis,'include_history':history,'max_mb':budget,'applied':include_document_archive}
                     if selected_ids is not None:
                         manifest['selected_catalog_ids']=selected_ids
                         manifest['code_unavailable']=plan['missing']
                         manifest['code_roots_without_artifact']=[r['repository'] for r in plan['code'] if Path(r['root']).resolve() not in {Path(a['root']).resolve() for a in artifacts}]
-                    manifest['document_coverage']={'matched_catalog_ids':ids,'unmatched_code_roots':[r['id'] for r in plan['code'] if r['repository'].casefold() not in matched] if docs!='none' else []}
+                    manifest['document_coverage']={'matched_catalog_ids':ids,'unmatched_code_roots':[r['id'] for r in plan['code'] if r['repository'].casefold() not in matched] if include_document_archive else []}
                     target=out/('kOA_SMARTDUMP_'+jid+'.zip'); tmp=out/('.'+jid+'.part')
                     with zipfile.ZipFile(tmp,'w',compression=zipfile.ZIP_STORED,allowZip64=True) as z:
                         for n,(arc,f) in enumerate(files,1):

@@ -25,8 +25,8 @@ class SimpleExportTests(unittest.TestCase):
         c0=self.root/C0;c0.mkdir(parents=True);(c0/'repositories.json').write_text(json.dumps(rows))
         self.exports={};self.manager=SmartDumpDelivery(self.sources,self.lib,self.out,self.exports)
     def preview(self,ids):return self.manager.preview({'profile':'Profil_Reprise_kOA','repositories':ids})
-    def run_selected(self,ids,wikis):
-        p=self.preview(ids);body={'confirm':CONFIRM,'profile':p['profile'],'repositories':ids,'fingerprints':p['fingerprints'],'plan_sha256':p['plan_sha256'],'mode':'code','documents':'profile','include_wikis':wikis,'max_mb':256}
+    def run_selected(self,ids,wikis,docs=True):
+        p=self.preview(ids);body={'confirm':CONFIRM,'profile':p['profile'],'repositories':ids,'fingerprints':p['fingerprints'],'plan_sha256':p['plan_sha256'],'mode':'code','documents':'profile' if docs else 'none','include_wikis':wikis,'max_mb':256}
         j=self.manager.start(body);deadline=time.monotonic()+30
         while j['status']=='RUNNING' and time.monotonic()<deadline:
             time.sleep(.05);j=self.manager.public(j['id'])
@@ -58,6 +58,42 @@ class SimpleExportTests(unittest.TestCase):
                 with zipfile.ZipFile(io.BytesIO(z.read(docs))) as d:
                     rows=json.loads(d.read('MANIFEST.json'))['files'];self.assertEqual({r['entity_id'] for r in rows if r['kind']=='document'},{self.ids[0]})
                     wiki=[r['source_relpath'] for r in rows if r['kind']=='wiki'];self.assertEqual(wiki,['Home0.md'] if include else [])
+    def test_simple_structured_combinations(self):
+        for docs,wikis in ((True,False),(False,True),(True,True)):
+            with self.subTest(docs=docs,wikis=wikis):
+                req={'confirm':'EXPORT TOTAL STRUCTURE','scope':'selected','repositories':[self.ids[0]],
+                     'include_documents':docs,'include_wikis':wikis,'wiki_scope':'selected','max_mb':256}
+                r=build_structured_export(req,self.sources,self.lib,self.out)
+                with zipfile.ZipFile(r['path']) as z:
+                    m=json.loads(z.read('MANIFEST.json')); rows=m['files']
+                    self.assertEqual(m['selection']['include_documents'],docs)
+                    self.assertEqual(m['selection']['include_wikis'],wikis)
+                    self.assertEqual([r['source_relpath'] for r in rows if r['kind']=='document'],['README.md'] if docs else [])
+                    self.assertEqual([r['source_relpath'] for r in rows if r['kind']=='wiki'],['Home0.md'] if wikis else [])
+                    self.assertFalse(any(n.startswith('projets/') for n in z.namelist()) and not docs)
+                    self.assertIn('navigation/FILE_INDEX.json',z.namelist())
+        with self.assertRaises(ValueError):
+            build_structured_export(dict(req,include_documents=False,include_wikis=False),self.sources,self.lib,self.out)
+    def test_code_without_structured_docs(self):
+        for wikis in (False,True):
+            with self.subTest(wikis=wikis),self.run_selected([self.ids[0]],wikis,docs=False) as z:
+                m=json.loads(z.read('DELIVERY_MANIFEST.json'))
+                self.assertEqual(m['selected_catalog_ids'],[self.ids[0]])
+                self.assertFalse(m['document_options']['include_documents'])
+                self.assertEqual(m['document_options']['applied'],wikis)
+                report=json.loads(z.read('smartdump/REPRISE_MANIFEST.json'))
+                with zipfile.ZipFile(io.BytesIO(z.read('smartdump/'+report['artifacts'][0]['zip']))) as code:
+                    self.assertIn('code0.py',code.namelist())
+                    self.assertNotIn('code1.py',code.namelist())
+                docs=[n for n in z.namelist() if n.startswith('documentation/')]
+                self.assertEqual(len(docs),int(wikis))
+                if wikis:
+                    with zipfile.ZipFile(io.BytesIO(z.read(docs[0]))) as d:
+                        rows=json.loads(d.read('MANIFEST.json'))['files']
+                        self.assertEqual([(r['kind'],r['source_relpath']) for r in rows],[('wiki','Home0.md')])
+                        self.assertEqual(m['document_summary']['documents_included'],0)
+                else:
+                    self.assertIsNone(m['document_summary'])
     def test_missing_code_does_not_lose_docs(self):
         # Keep an existing documentary root but remove its declaration from C0.
         reg=self.root/C0/'repositories.json';rows=json.loads(reg.read_text());reg.write_text(json.dumps(rows[1:]))
@@ -69,7 +105,11 @@ class SimpleExportTests(unittest.TestCase):
         for name in ('btn-export','unified-export-panel','structured-export-panel','smartdump-delivery-panel','btn-kompiler-run'):
             self.assertIn(f'id="{name}"',advanced)
         simple=html.split('id="simple-export-panel"',1)[1].split('<details',1)[0]
-        for value in ('docs','code','wikis'):self.assertIn(f'name="simple-content" value="{value}"',simple)
+        for value in ('docs','code','wikis'):
+            self.assertIn(f'type="checkbox" name="simple-content" value="{value}"',simple)
+        self.assertEqual(simple.count('name="simple-content"'),3)
+        self.assertIn('value="docs" checked',simple)
+        self.assertNotIn('type="radio" name="simple-content"',simple)
         self.assertIn('id="simple-build"',simple)
         self.assertNotIn('id="btn-export"',simple)
     def test_selected_http_csrf_and_download(self):

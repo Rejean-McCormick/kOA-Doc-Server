@@ -43,16 +43,19 @@ async function runKompiler(){const el=$('kompiler-result');let query;try{query=J
 function initEvents(){document.querySelectorAll('[data-tab]').forEach(el=>el.addEventListener('click',event=>{if(el.tagName==='A')return;setTab(el.dataset.tab);}));$('btn-go-export').addEventListener('click',()=>setTab('exports'));$('btn-pick-all').addEventListener('click',()=>{uniqueRepos().forEach(r=>app.selected.add(r.id));renderExplorer();renderSelection();});$('btn-clear-all').addEventListener('click',()=>{app.selected.clear();renderExplorer();renderSelection();});$('repo-search').addEventListener('input',renderExplorer);$('categories').addEventListener('click',event=>{const btn=event.target.closest('[data-category]');if(!btn)return;const cat=explorerCategories().find(c=>c.id===btn.dataset.category);if(!cat)return;const full=cat.repositories.every(r=>app.selected.has(r.id));cat.repositories.forEach(r=>full?app.selected.delete(r.id):app.selected.add(r.id));renderExplorer();renderSelection();});$('categories').addEventListener('change',event=>{const input=event.target.closest('[data-repo]');if(!input)return;if(input.checked)app.selected.add(input.dataset.repo);else app.selected.delete(input.dataset.repo);renderExplorer();renderSelection();});$('documents-repo').addEventListener('change',event=>{app.documentsRepo=event.target.value;app.activeDoc='';loadDocuments();});$('documents-profile').addEventListener('change',event=>{app.documentsProfile=event.target.value;app.activeDoc='';loadDocuments();});let queryTimer;$('documents-query').addEventListener('input',event=>{app.documentsFilter=event.target.value;clearTimeout(queryTimer);queryTimer=setTimeout(loadDocuments,220);});$('docs-items').addEventListener('click',event=>{const btn=event.target.closest('[data-doc]');if(btn)showDocument(btn.dataset.doc);});document.querySelectorAll('[name="export-type"]').forEach(el=>el.addEventListener('change',()=>{document.querySelectorAll('.choice-card').forEach(c=>c.classList.toggle('selected',c.querySelector('input').checked));}));$('btn-export').addEventListener('click',doExport);$('btn-refresh-diag').addEventListener('click',loadDiagnostics);$('btn-run-diag').addEventListener('click',startDiagnostic);$('btn-kompiler-capabilities').addEventListener('click',capabilities);$('btn-kompiler-run').addEventListener('click',runKompiler);$('btn-standard-doc').addEventListener('click',()=>{app.guide='framework';setTab('guide');});$('btn-refresh-sources').addEventListener('click',async()=>{try{await refreshState();toast('Local sources refreshed.');}catch(e){toast(e.message);}});$('source-search').addEventListener('input',renderSources);$('source-only-absent').addEventListener('change',renderSources);document.querySelectorAll('[data-guide]').forEach(btn=>btn.addEventListener('click',()=>{app.guide=btn.dataset.guide;loadGuide();}));}
 // Simple export: one selection shared with Explorer, existing export engines only.
 let simpleRunning = false;
+const simpleContent = () => new Set([...document.querySelectorAll('[name="simple-content"]:checked')].map(el=>el.value));
 function renderSimpleSelection(){
     if(!app.state)return;
     const filter=$('simple-search').value.trim().toLowerCase();
     $('simple-selected-count').textContent=fmt(app.selected.size)+' application(s) sélectionnée(s)';
     $('simple-repositories').innerHTML=uniqueRepos().filter(r=>r.full_name.toLowerCase().includes(filter)||repoName(r).toLowerCase().includes(filter)).map(r=>
       `<label class="repo-chip ${app.selected.has(r.id)?'selected':''}" title="${escapeHtml(r.full_name)}"><input type="checkbox" data-simple-repo="${escapeHtml(r.id)}" ${app.selected.has(r.id)?'checked':''}><span class="chip-dot ${app.state.repositories[r.id]?.present?'present':''}"></span><span>${escapeHtml(repoName(r))}</span></label>`).join('')||'<p>Aucune application correspondante.</p>';
-    $('simple-build').disabled=simpleRunning||!app.selected.size;
+    $('simple-build').disabled=simpleRunning||!app.selected.size||!simpleContent().size;
+    document.querySelectorAll('[name="simple-content"]').forEach(el=>el.disabled=simpleRunning);
 }
 function simpleSelectionChanged(){renderExplorer();renderSelection();}
 $('simple-search').addEventListener('input',renderSimpleSelection);
+document.querySelectorAll('[name="simple-content"]').forEach(el=>el.addEventListener('change',renderSimpleSelection));
 $('simple-all').addEventListener('click',()=>{uniqueRepos().forEach(r=>app.selected.add(r.id));simpleSelectionChanged();});
 $('simple-clear').addEventListener('click',()=>{app.selected.clear();simpleSelectionChanged();});
 $('simple-repositories').addEventListener('change',event=>{
@@ -106,20 +109,22 @@ function confirmSimpleCodeOmissions(missing){
 }
 $('simple-build').addEventListener('click',async()=>{
     if(simpleRunning||!app.selected.size)return;
-    const repositories=[...app.selected].sort(),mode=document.querySelector('[name="simple-content"]:checked').value;
+    const repositories=[...app.selected].sort(),content=simpleContent();
+    if(!content.size)return;
+    const docs=content.has('docs'),wikis=content.has('wikis'),code=content.has('code');
     const panel=$('simple-result');
     if(!confirm('Compiler '+repositories.length+' application(s) en lecture seule ?'))return;
     simpleRunning=true;renderSimpleSelection();panel.textContent='Préparation…';
     try{
         let job,state;
-        if(mode==='docs'){
-            job=await postJson('/api/export/structured',{confirm:'EXPORT TOTAL STRUCTURE',scope:'selected',repositories,include_wikis:false,include_history:false,max_mb:2048});
+        if(!code){
+            job=await postJson('/api/export/structured',{confirm:'EXPORT TOTAL STRUCTURE',scope:'selected',repositories,include_documents:docs,include_wikis:wikis,wiki_scope:'selected',include_history:false,max_mb:2048});
             state=await pollSimpleJob('/api/export/structured/'+encodeURIComponent(job.id),panel);
         }else{
-            const preview=await postJson('/api/smartdump/preview',{profile:'Profil_Reprise_kOA',repositories});
+            const preview=await postJson('/api/smartdump/preview',{profile:'Profil_Reprise_kOA',repositories,documents:docs?'profile':'none',include_wikis:wikis});
             const missing=preview.plan.missing||[];
             if(!await confirmSimpleCodeOmissions(missing)){panel.textContent='Compilation annulée.';return;}
-            job=await postJson('/api/smartdump/delivery',{confirm:'BUILD SMARTDUMP DELIVERY',profile:preview.profile,repositories,fingerprints:preview.fingerprints,plan_sha256:preview.plan_sha256,mode:'code',documents:'profile',include_wikis:mode==='wikis',include_history:false,max_mb:2048});
+            job=await postJson('/api/smartdump/delivery',{confirm:'BUILD SMARTDUMP DELIVERY',profile:preview.profile,repositories,fingerprints:preview.fingerprints,plan_sha256:preview.plan_sha256,mode:'code',documents:docs?'profile':'none',include_wikis:wikis,include_history:false,max_mb:2048});
             state=await pollSimpleJob('/api/smartdump/jobs/'+encodeURIComponent(job.id),panel);
         }
         const r=state.result, m=r.manifest||r.summary||{};
