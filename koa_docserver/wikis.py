@@ -79,6 +79,9 @@ class WikiManager:
         configured = self._mapped().get(entry['full_name'].casefold())
         if isinstance(configured, str):
             roots.append(windows_rebase(configured, self.sources.root))
+        explicit = self.sources.registry.text_based_wikis.get(entry["full_name"].casefold())
+        if explicit:
+            roots.append(windows_rebase(explicit, self.sources.root))
         if repo:
             name = repo.name
             names = [name + '.wiki', entry['full_name'].split('/')[-1] + '.wiki']

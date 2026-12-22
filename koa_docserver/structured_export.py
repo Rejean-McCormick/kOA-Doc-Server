@@ -58,7 +58,7 @@ def safe_file(path: Path, parent: Path) -> bool:
     return path.is_file() and not path.is_symlink() and within(path, parent)
 
 
-def repo_candidates(root: Path, *, include_history: bool = False, scope_exclusions: list | None = None, security_exclusions: list | None = None):
+def repo_candidates(root: Path, *, include_history: bool = False, scope_exclusions: list | None = None, security_exclusions: list | None = None, text_based: bool = False):
     """Yield documentary candidates in deterministic order without a per-repo cap.
 
     Enumerate the actual directory names to preserve README.md casing on Windows.
@@ -68,14 +68,21 @@ def repo_candidates(root: Path, *, include_history: bool = False, scope_exclusio
     except OSError:
         return
     for p in top:
-        if p.name.casefold() in ROOT_DOC_FILES and safe_file(p,root):
+        if (p.name.casefold() in ROOT_DOC_FILES or (text_based and p.suffix.casefold() in EXTS and not sensitive_name(p.name))) and safe_file(p,root):
             yield p.relative_to(root).as_posix(),p
     if gf_audit_archive(root):
         for p in gf_audit_candidates(root):
             yield p.relative_to(root).as_posix(),p
         return
     for child in top:
-        if child.name.casefold() not in REPO_DOC_DIRS or not child.is_dir() or child.is_symlink() or not within(child,root):
+        if not child.is_dir() or child.is_symlink() or not within(child,root):
+            continue
+        if text_based:
+            if sensitive_name(child.name) and security_exclusions is not None and not child.name.startswith('.'):
+                security_exclusions.append({'reason':'SENSITIVE_NAME_OR_PATH','path':'[redacted]','scope':'directory'})
+            if child.name.casefold() in EXCLUDE_DIRS or sensitive_name(child.name) or (child / '.git').exists():
+                continue
+        elif child.name.casefold() not in REPO_DOC_DIRS:
             continue
         for parent, dirs, files in os.walk(child, followlinks=False):
             current=Path(parent)
@@ -87,7 +94,8 @@ def repo_candidates(root: Path, *, include_history: bool = False, scope_exclusio
                     for d in dirs if d.casefold() not in EXCLUDE_DIRS and sensitive_name(d))
             dirs[:]=sorted((d for d in dirs if d.casefold() not in EXCLUDE_DIRS
                             and not sensitive_name(d)
-                            and not (current/d).is_symlink()), key=str.casefold)
+                            and not (current/d).is_symlink()
+                            and (not text_based or (within(current/d,root) and not (current/d/".git").exists()))), key=str.casefold)
             if not include_history:
                 for d in dirs[:]:
                     rel=(current/d).relative_to(root).as_posix()
@@ -278,7 +286,7 @@ def build_structured_export(request:dict,sources:Sources,local_wikis:LocalWikiLi
                 meta={'id':rid,'name':fullname,'prefix':prefix,'index':prefix+'/INDEX.md',
                       'categories':sorted(categories.get(rid,())),'source_root':str(repo) if repo else None,
                       'available':bool(repo),'files':0,
-                      'source_kind':'historical_audit_archive' if repo and gf_audit_archive(repo) else 'local_documentary_root'}
+                      'source_kind':'historical_audit_archive' if repo and gf_audit_archive(repo) else ('text_based_documentary_root' if entry.get('text_based') else 'local_documentary_root')}
                 project_index.append(meta)
                 own=[]
                 if repo is None or not repo.is_dir() or repo.is_symlink() or not within(repo,root):
@@ -286,7 +294,7 @@ def build_structured_export(request:dict,sources:Sources,local_wikis:LocalWikiLi
                 else:
                     progress(current=fullname)
                     scope_rows=[]; security_rows=[]
-                    for rel,path in repo_candidates(repo, include_history=opts['include_history'], scope_exclusions=scope_rows, security_exclusions=security_rows):
+                    for rel,path in repo_candidates(repo, include_history=opts['include_history'], scope_exclusions=scope_rows, security_exclusions=security_rows, text_based=entry.get("text_based", False)):
                         arc=prefix+'/documents/'+rel
                         row,_=add(z,path,repo,arc,'document',rid,rel)
                         if row:own.append(row)

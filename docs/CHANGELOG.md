@@ -1,3 +1,9 @@
+## 1.4.6 — Text-based Git documentary portfolio (2026-12-21)
+
+- Project the existing supplemental C0 checkout declarations into a dedicated Explorer group, with a bundled documentary fallback and exact local roots. Keep local-only dossiers explicit and attach associated Wiki checkouts to their owner, not independent code repositories.
+- Read and export textual root files and numbered documentary sections for this portfolio only; retain sensitive-path, binary, nested-repository and size safeguards. No code-capture or publication authority is added.
+- All Explorer groups expand to natural content height; the page scrolls rather than individual cards. Repository selectors in simple exports and batch survey likewise expand. Older customized group layouts gain the new default group without discarding custom memberships.
+
 ## 1.4.3 — Simple export interface
 
 - Application selection and three content choices by default in Exports & AI packs. All previous controls are retained in the collapsed advanced panel.

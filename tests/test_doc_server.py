@@ -33,9 +33,9 @@ class ProductTest(unittest.TestCase):
         self.s = Sources(self.root)
         self.portal_id = next(rid for rid,r in self.s.catalog.repo_by_id.items() if r["full_name"].endswith("/initkoa-docs"))
 
-    def test_catalog_has_12_categories_with_81_snapshots_and_54_inventory(self):
-        self.assertEqual(len(self.s.catalog.categories),12)
-        self.assertEqual(len(self.s.catalog.repo_by_id),86)
+    def test_catalog_has_13_categories_with_81_snapshots_and_54_inventory(self):
+        self.assertEqual(len(self.s.catalog.categories),13)
+        self.assertEqual(len(self.s.catalog.repo_by_id),108)
         self.assertEqual(len(self.s.registry.inventory),54)
         self.assertIn("Rejean-McCormick/Klinik", {r["full_name"] for r in self.s.catalog.repo_by_id.values()})
         self.assertIn("rejean-mccormick/klinik", self.s.registry.inventory)
@@ -161,7 +161,7 @@ class ProductTest(unittest.TestCase):
         base=f"http://127.0.0.1:{server.server_port}"
         with urllib.request.urlopen(base+"/api/state",timeout=8) as r:
             result=json.loads(r.read())
-            self.assertEqual(result["catalog"]["unique_repositories"],86)
+            self.assertEqual(result["catalog"]["unique_repositories"],108)
         data=json.dumps({"repositories":[self.portal_id],"max_mb":5}).encode()
         req=urllib.request.Request(base+"/api/export",data=data,headers={"Content-Type":"application/json"},method="POST")
         with self.assertRaises(urllib.error.HTTPError) as ctx:

@@ -113,7 +113,7 @@ def build_export(request: dict, sources: Sources, export_dir: Path, framework: d
                 snapshot = sources.snapshot_index.get(entry["full_name"].casefold())
                 manifest["repositories"][entry["full_name"]] = {
                     "present": True, "git_commit": git_head(root),
-                    "source_root": str(root), "source_kind": "historical_audit_archive" if gf_audit_archive(root) else "local_documentary_root",
+                    "source_root": str(root), "source_kind": "historical_audit_archive" if gf_audit_archive(root) else ("text_based_documentary_root" if entry.get("text_based") else "local_documentary_root"),
                     "snapshot_observed_at": snapshot.get("snapshot_at") if snapshot else None,
                     "snapshot_key": snapshot.get("snapshot_key") if snapshot else None,
                     "snapshot_source": snapshot.get("source_archive") if snapshot else None,
@@ -121,7 +121,7 @@ def build_export(request: dict, sources: Sources, export_dir: Path, framework: d
                 }
                 scope_rows = []
                 docs, issues = enumerate_documents(root, profile, with_issues=True,
-                                                  include_history=include_history, scope_exclusions=scope_rows, export_security=True)
+                                                  include_history=include_history, scope_exclusions=scope_rows, export_security=True, text_based=entry.get("text_based", False))
                 scope_excluded.extend({"repo_id": entry["id"], **r} for r in scope_rows)
                 for issue in issues:
                     skipped.append({"repo_id": entry["id"], **issue})

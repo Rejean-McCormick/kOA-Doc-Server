@@ -42,7 +42,7 @@ class KlinikSnapshotTests(unittest.TestCase):
         ids=ensure_group(self.sources,self.scope)
         view=store.public()
         self.assertIsNone(view['warning'])
-        self.assertEqual([g['label'] for g in view['groups']],['Existing user group','Klinik'])
+        self.assertEqual([g['label'] for g in view['groups']],['Existing user group','Text-based Git','Klinik'])
         self.assertEqual(view['groups'][0]['repository_ids'],[rid])
         self.assertEqual(current_group(self.sources,self.scope),ids)
         backups=list((self.data/'Klinik-group-reconciliation-backups').glob('*.json'))

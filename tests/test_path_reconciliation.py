@@ -41,7 +41,7 @@ class PathReconciliationTest(unittest.TestCase):
         before = native.read_bytes()
         changed = Sources(self.root)
         self.assertEqual(native.read_bytes(), before)
-        self.assertEqual(changed.catalog.public()['unique_repositories'],86)
+        self.assertEqual(changed.catalog.public()['unique_repositories'],108)
         self.assertEqual(changed.catalog.documentary_policy_source, 'bundled')
         groups = {c['label']: {r['full_name'] for r in c['repositories']} for c in changed.catalog.categories}
         for label in ['Kristal', 'Analyse et diagnostics']:

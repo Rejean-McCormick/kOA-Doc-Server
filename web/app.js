@@ -15,7 +15,7 @@ const tabInfo={
 };
 function displayCategory(label){return ({'Encyclopédie':'Encyclopedia','Analyse et diagnostics':'Analysis & diagnostics','École':'Education','École — Pastorale':'Education — Pastoral','Coordination et documentation kOA':'kOA coordination & documentation','Portefeuille officiel kOA':'Official kOA portfolio','Projets supplémentaires · SmartDump':'Additional projects · SmartDump'})[label]||label;}
 const catIcon=['◈','⬡','◴','✦','✧','▣','▦','◫'];
-const wideCategoryIds=new Set(['koa:docscope:portefeuille-c0','koa:docscope:konnaxion-orgo']);
+const wideCategoryIds=new Set(['koa:docscope:portefeuille-c0','koa:docscope:konnaxion-orgo','koa:docscope:text-based-git']);
 function escapeHtml(text){return String(text??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
 function fmt(n){return Intl.NumberFormat('en-CA').format(Number(n)||0);}
 function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),5100);}

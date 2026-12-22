@@ -120,6 +120,9 @@ class Catalog:
         self.snapshot_aliases = {}
         if self.c0_authority:
             self._project_c0_inventory()
+        from .text_based import load_text_based
+        self.text_based_rows, self.text_based_wikis, self.text_based_source = load_text_based(self.root)
+        self._add_text_based()
         self.repo_by_id: dict[str, dict] = {}
         for cat in self.categories:
             for entry in cat.get("repositories", []):
@@ -318,6 +321,40 @@ class Catalog:
                 self.categories.append(category)
             category['repositories'].extend(orphans)
 
+    def _add_text_based(self) -> None:
+        """Reuse exact catalogue identities; keep documentary scope separate from code."""
+        from .text_based import CATEGORY, text_id
+        known = {}
+        for category in self.categories:
+            for entry in category.get('repositories', []):
+                known.setdefault(entry['full_name'].casefold(), entry)
+        members = []
+        for key, row in sorted(self.text_based_rows.items()):
+            if self.documentary_policy.get(key, {}).get('status') in INACTIVE_DOCUMENTARY_STATUSES:
+                continue
+            if key in known:
+                entry = known[key]
+            else:
+                entry = {'id': text_id(key), 'full_name': row['identity'],
+                         'url': None if row['local_only'] else 'https://github.com/' + row['identity'],
+                         'code_scope': 'NOT_REGISTERED_C0'}
+                if row['local_only']:
+                    entry['display_name'] = row['name']
+            entry = {**entry, 'text_based': True,
+                     'text_based_status': 'LOCAL_ONLY_GIT_UNVERIFIED' if row['local_only'] else row['status']}
+            # One ID and metadata record in all existing memberships.
+            for category in self.categories:
+                category['repositories'] = [entry if r['full_name'].casefold() == key else r
+                                             for r in category.get('repositories', [])]
+            members.append(entry)
+        existing = next((c for c in self.categories if c.get('id') == CATEGORY), None)
+        if existing is not None:
+            existing['repositories'] = members
+        elif members:
+            self.categories.append({'id': CATEGORY, 'label': 'Text-based Git',
+                'default_selected': False, 'repositories': members,
+                'diagnostic_components': [], 'note': 'Documentary checkouts and explicitly local dossiers; no code-capture authority.'})
+
     def selection(self, requested: list[str]) -> list[dict]:
         if not isinstance(requested, list) or len(requested) > 200:
             raise ValueError("Invalid selection")
@@ -344,6 +381,7 @@ class Catalog:
             "c0_registered_repositories": len(self.c0_rows),
             "unique_repositories": sum(not hidden_project(r['full_name']) for r in self.repo_by_id.values()),
             "documentary_policy_source": self.documentary_policy_source,
+            "text_based_source": self.text_based_source,
             "smartdump_projects": len(self.snapshot_index),
             "unclassified_projects": sum(len(c.get("repositories", [])) for c in visible_categories if c.get("id") == "koa:docscope:smartdump-supplementary"),
         }
@@ -470,7 +508,9 @@ def gf_audit_candidates(root: Path):
 
 class Registry:
     EXTRAS = {
-        "rejean-mccormick/koa-digital-ecosystem-github-audit": ["kOA-Digital-Ecosystem-GitHub-Audit/kOA-D-E-GitHub-Audit", "kOA-Digital-Ecosystem-GitHub-Audit"],
+        "rejean-mccormick/koa-audit": ["kOA_Digital_Ecosystem/kOA-Audit/kOA-Audit", "kOA-Audit/kOA-Audit"],
+        "rejean-mccormick/koa-graph": ["kOA_Digital_Ecosystem/kOA-Graph", "kOA-Graph"],
+        "rejean-mccormick/koa-digital-ecosystem-github-audit": ["kOA_Digital_Ecosystem/kOA-Audit/kOA-Audit", "kOA-Audit/kOA-Audit", "kOA-Digital-Ecosystem-GitHub-Audit/kOA-D-E-GitHub-Audit", "kOA-Digital-Ecosystem-GitHub-Audit"],
         "rejean-mccormick/grammatical-framework-audit": ["Grammatical-Framework/gf-audit"],
     }
 
@@ -487,6 +527,8 @@ class Registry:
                 self.inventory_source = 'C0-local'
             else:
                 rows = load_json(DATA / "inventory-roots.v1.json", [])
+        from .text_based import load_text_based
+        self.text_based_rows, self.text_based_wikis, _ = load_text_based(self.root)
         self.inventory = {c0_row_identity(r).casefold(): r for r in rows
                           if (_valid_inventory_row(r) or valid_local_code_row(r)) and windows_root_key(r["local_root"])}
 
@@ -502,6 +544,9 @@ class Registry:
         # Retain the snapshot as a fallback if the inventory checkout is absent.
         if key in self.inventory:
             out.append(windows_rebase(self.inventory[key]["local_root"], self.root))
+        if key in self.text_based_rows and key not in self.inventory:
+            out.append(windows_rebase(self.text_based_rows[key]['local_root'], self.root))
+            return out  # An exact documentary root, never a wrapper or stale snapshot.
         rule = self.documentary_policy.get(key, {})
         if rule.get('status') in {'active', 'local_archive_observed'} and windows_root_key(rule.get('local_root')):
             # An explicit current documentary root supersedes historical paths.
@@ -516,6 +561,13 @@ class Registry:
 
     def resolve(self, full_name: str) -> Path | None:
         for path in self.candidates(full_name):
+            if full_name.casefold() in self.text_based_rows:
+                from .c0_scope import _safe_root
+                try:
+                    if not _safe_root(path, self.root.resolve()):
+                        continue
+                except OSError:
+                    continue
             if path.is_dir() and within(path, self.root):
                 return path
         return None
@@ -525,7 +577,7 @@ class Registry:
         key = full_name.casefold()
         snapshot = self.snapshot_index.get(key)
         rule_root = self.documentary_policy.get(key, {}).get('local_root')
-        declared = self.inventory.get(key, {}).get('local_root') or (
+        declared = self.inventory.get(key, {}).get('local_root') or self.text_based_rows.get(key, {}).get('local_root') or (
             rule_root if windows_root_key(rule_root) else None) or (snapshot["local_root"] if snapshot else None)
         return {"present": bool(p), "location": str(p) if p else None,
                 "declared_location": snapshot["local_root"] if snapshot else declared,
@@ -541,7 +593,7 @@ def _allowed_name(path: Path) -> bool:
     return not (name.startswith(".") or any(tag in name for tag in BLOCK_NAME_PARTS) or name.endswith((".log", ".bak", ".tmp", ".old")))
 
 
-def _allowed_document(path: Path, repo_root: Path, profile: str) -> bool:
+def _allowed_document(path: Path, repo_root: Path, profile: str, *, text_based: bool = False) -> bool:
     if profile not in PROFILE_EXTS or not path.is_file() or path.is_symlink():
         return False
     if not within(path, repo_root):
@@ -554,14 +606,16 @@ def _allowed_document(path: Path, repo_root: Path, profile: str) -> bool:
         return False
     if not _allowed_name(path) or path.suffix.casefold() not in PROFILE_EXTS[profile]:
         return False
-    if len(rel.parts) == 1 and path.name.casefold() not in ROOT_DOC_FILES:
+    if text_based and sensitive_path(rel.as_posix()):
+        return False
+    if len(rel.parts) == 1 and not text_based and path.name.casefold() not in ROOT_DOC_FILES:
         return False
     if path.stat().st_size > PER_FILE_CAP:
         return False
     return True
 
 
-def enumerate_documents(repo_root: Path, profile: str = "technical", max_docs: int = DOC_PER_REPO_CAP, with_issues: bool = False, *, include_history: bool = False, scope_exclusions: list | None = None, export_security: bool = False):
+def enumerate_documents(repo_root: Path, profile: str = "technical", max_docs: int = DOC_PER_REPO_CAP, with_issues: bool = False, *, include_history: bool = False, scope_exclusions: list | None = None, export_security: bool = False, text_based: bool = False):
     """Only root metadata and known documentary trees; do not traverse the whole repo.
 
     ``with_issues`` returns (admitted, omissions) so an export cannot silently
@@ -580,11 +634,11 @@ def enumerate_documents(repo_root: Path, profile: str = "technical", max_docs: i
             if path.is_symlink() or not path.is_file() or not within(path, root):
                 return
             rel = path.relative_to(root)
-            if (len(rel.parts) == 1 and path.name.casefold() not in ROOT_DOC_FILES) or any(part.casefold() in EXCLUDE_DIRS or part.startswith(".") for part in rel.parts[:-1]):
+            if (len(rel.parts) == 1 and not text_based and path.name.casefold() not in ROOT_DOC_FILES) or any(part.casefold() in EXCLUDE_DIRS or part.startswith(".") for part in rel.parts[:-1]):
                 return
             if path.suffix.casefold() not in PROFILE_EXTS[profile]:
                 return
-            if export_security and sensitive_path(rel.as_posix()):
+            if (export_security or text_based) and sensitive_path(rel.as_posix()):
                 omitted.append({"path": "[redacted]", "reason": "SENSITIVE_NAME_OR_PATH"})
                 return
             if not _allowed_name(path):
@@ -613,17 +667,28 @@ def enumerate_documents(repo_root: Path, profile: str = "technical", max_docs: i
     # lookup with iterdir() duplicated each README in the ZIP export.
     try:
         for p in root.iterdir():
-            if p.is_file() and p.name.casefold() in ROOT_DOC_FILES:
+            if p.is_file() and (text_based or p.name.casefold() in ROOT_DOC_FILES):
                 add(p)
     except OSError:
         pass
-    for dirname in (() if gf_audit_archive(root) else REPO_DOC_DIRS):
+    # Text portfolios have numbered sections, manuscripts, and root Markdown, not just docs/.
+    directories = REPO_DOC_DIRS
+    if text_based:
+        try:
+            directories = tuple(p.name for p in sorted(root.iterdir(), key=lambda p:p.name.casefold())
+                if p.is_dir() and p.name.casefold() not in EXCLUDE_DIRS and not sensitive_path(p.name)
+                and not p.is_symlink() and within(p, root) and not (p / '.git').exists())
+        except OSError:
+            directories = ()
+    for dirname in (() if gf_audit_archive(root) else directories):
         folder = root / dirname
         if not folder.is_dir() or folder.is_symlink():
             continue
         for current, dirs, files in os.walk(folder, followlinks=False):
             dirs[:] = [d for d in dirs if d.casefold() not in EXCLUDE_DIRS and not d.startswith(".") and not (Path(current) / d).is_symlink()]
-            if export_security:
+            if text_based:
+                dirs[:] = [d for d in dirs if not (Path(current) / d / ".git").exists() and within(Path(current) / d, root)]
+            if export_security or text_based:
                 for d in dirs[:]:
                     if sensitive_path(d):
                         dirs.remove(d)
@@ -651,14 +716,14 @@ def enumerate_documents(repo_root: Path, profile: str = "technical", max_docs: i
     return (docs, omitted) if with_issues else docs
 
 
-def read_document(repo_root: Path, relative: str, profile: str = "technical", preview_limit: int = 150_000) -> dict:
+def read_document(repo_root: Path, relative: str, profile: str = "technical", preview_limit: int = 150_000, *, text_based: bool = False) -> dict:
     if not isinstance(relative, str) or len(relative) > 600 or "\\" in relative or "\x00" in relative:
         raise ValueError("Chemin non admissible")
     rel = Path(relative)
     if rel.is_absolute() or ".." in rel.parts or not rel.parts:
         raise ValueError("Chemin non admissible")
     path = Path(repo_root) / rel
-    if not _allowed_document(path, Path(repo_root), profile):
+    if not _allowed_document(path, Path(repo_root), profile, text_based=text_based):
         raise FileNotFoundError("Document absent ou non admissible")
     raw = path.read_bytes()
     if b"\x00" in raw[:4096]:
@@ -732,7 +797,7 @@ class Sources:
         saved = self._cache.get(key)
         if saved and time.monotonic() - saved[0] < 20:
             return saved[1]
-        docs, omitted = enumerate_documents(loc, profile, with_issues=True, include_history=True)
+        docs, omitted = enumerate_documents(loc, profile, with_issues=True, include_history=True, text_based=entry.get("text_based", False))
         self._cache[key] = (time.monotonic(), docs, omitted)
         return docs
 
@@ -750,4 +815,4 @@ class Sources:
         # Membership in same enumeration enforces the approved selection surface.
         if rel not in {x["path"] for x in self.docs(rid, profile)}:
             raise FileNotFoundError("Document not in the allowed inventory")
-        return read_document(loc, rel, profile)
+        return read_document(loc, rel, profile, text_based=entry.get("text_based", False))

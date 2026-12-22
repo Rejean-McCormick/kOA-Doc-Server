@@ -1,6 +1,6 @@
 {
   "format": "koa.doc-server.release.v1",
-  "version": "1.4.5",
+  "version": "1.4.6",
   "files": [
     {
       "path": "DOC_SERVER.pyw",
@@ -19,8 +19,8 @@
     },
     {
       "path": "LIRE_EN_PREMIER.txt",
-      "size": 1478,
-      "sha256": "3231732d6d324336fa1177f55a2875c61d39de84ba26db3ff559e1a897503bc8"
+      "size": 1487,
+      "sha256": "1a88305d4a47c06656860923b1126df07b8dd1f10fc419b9a92f74fd5175fce5"
     },
     {
       "path": "MULTiSmartDump/Profil_Reprise_kOA/profil.json",
@@ -79,8 +79,8 @@
     },
     {
       "path": "README.md",
-      "size": 21749,
-      "sha256": "7147fa474ac4b7f2d95602de73b0f34c1879ed6a07c9a159c1d92cbf801587f4"
+      "size": 22481,
+      "sha256": "260d43e19c9e283af3285aab33bd392c1cc24a4ee88d0c8c47b2c1f2829fc197"
     },
     {
       "path": "VERIFIER_DOC_SERVER.cmd",
@@ -90,7 +90,7 @@
     {
       "path": "VERSION",
       "size": 6,
-      "sha256": "f43a0292c674542a2d676a0f4f588a7ffbe1cbac25090df344b12ff1279f7820"
+      "sha256": "563d5c80c54e77e2f8454ecd5c14388f9ab3af77edc73b6f4736ada64527952c"
     },
     {
       "path": "ai_corpus/manifest.json",
@@ -1368,6 +1368,11 @@
       "sha256": "6f88ce10eb1dffe7536c78c0204be4be209ddeee032a28b9d932ed54783ef459"
     },
     {
+      "path": "data/text-based-checkouts.fallback.v1.json",
+      "size": 19365,
+      "sha256": "8683b03520448ef7acb133c2a4de51b06a4b23f314793a88f52e36b4ffa1b9a7"
+    },
+    {
       "path": "docs/01-ARCHITECTURE.md",
       "size": 3849,
       "sha256": "c47fc46a8f3ebd0f5470ed0d2d6416a634c935db05760546b6d36d6156654609"
@@ -1434,23 +1439,23 @@
     },
     {
       "path": "docs/CHANGELOG.md",
-      "size": 8989,
-      "sha256": "da2b71811dc363d0a4c27f77acd83a212c43fdf710300d4ac808985008830e43"
+      "size": 9819,
+      "sha256": "44022e2648d7aa369a02df0365e99a0a3e240c53dc62f9e69fc055c8e6ce6044"
     },
     {
       "path": "koa_docserver/__init__.py",
       "size": 76,
-      "sha256": "3386ecf6cbeec0d467655a8451821c61020b3d850534cd5142904cdeb6424261"
+      "sha256": "1707f28ec8a80b3eee5ec84f9f3475581b55c2e9e6a0cf45f8815f99cc84b6e2"
     },
     {
       "path": "koa_docserver/ai_docs.py",
-      "sha256": "fd2a420e8bfc5df92ca3180eab11456837429726a7eefbde0ee3f6d973d541b4",
-      "size": 14360
+      "size": 14360,
+      "sha256": "fd2a420e8bfc5df92ca3180eab11456837429726a7eefbde0ee3f6d973d541b4"
     },
     {
       "path": "koa_docserver/batch_survey.py",
-      "sha256": "122fdd272e5417a5d3f35754aa7f6c137ac2928387f035e8217d747c0b116151",
-      "size": 12869
+      "size": 12869,
+      "sha256": "122fdd272e5417a5d3f35754aa7f6c137ac2928387f035e8217d747c0b116151"
     },
     {
       "path": "koa_docserver/c0_scope.py",
@@ -1469,13 +1474,13 @@
     },
     {
       "path": "koa_docserver/core.py",
-      "size": 39949,
-      "sha256": "66d2fed93dd536defe6886d9d057db692ec89ba295b5c048fafaef9b1be43212"
+      "size": 43884,
+      "sha256": "922527ae8139cdc0f3b2e2b1f07656cb1d2bb08ac7919cc5f41ef9bb72425c9d"
     },
     {
       "path": "koa_docserver/explorer_groups.py",
-      "size": 6257,
-      "sha256": "28833a45d5a4e1fd2757da70425c718b45acbb4cd09b36941abbcc1161c16712"
+      "size": 6791,
+      "sha256": "6c1f2a91ba0db7aab91ad51d9374b3090979ee9e4328748f72caeceeb897f5e2"
     },
     {
       "path": "koa_docserver/export_policy.py",
@@ -1484,8 +1489,8 @@
     },
     {
       "path": "koa_docserver/exporter.py",
-      "size": 17057,
-      "sha256": "4e2df2c73ac1f2b76f6fb5983f65cd8e2ab06d7dc9fc4080386ae1eb15d474ae"
+      "size": 17164,
+      "sha256": "9af96dc7741392f06b9fe04263d139f67457c3765af03a84248f31e5b40f45ee"
     },
     {
       "path": "koa_docserver/file_index.py",
@@ -1524,13 +1529,18 @@
     },
     {
       "path": "koa_docserver/structured_export.py",
-      "size": 29666,
-      "sha256": "ee6580e891db044b6edbc885382b9f27efc9a4df996c9995a430e0cade0689fc"
+      "size": 30420,
+      "sha256": "268573996e6434c2e4219a3934a74572107359c2f3d7a018ff86ead6ad0709cd"
     },
     {
       "path": "koa_docserver/surveyor.py",
       "size": 7942,
       "sha256": "ee23764216b3d9e0e6f7ff5749775db137623f93754e3a43e4cd124adaae5407"
+    },
+    {
+      "path": "koa_docserver/text_based.py",
+      "size": 3714,
+      "sha256": "250b6ff46dc19e78c16c882d1932b10f87ba3ad68c7b71289ebcf1413bd915b4"
     },
     {
       "path": "koa_docserver/unified_context.py",
@@ -1544,33 +1554,33 @@
     },
     {
       "path": "koa_docserver/wiki_library.py",
-      "size": 13620,
-      "sha256": "142ee8a5f6a9789bd5c96335cafd4770abece7b06605dd077c81cdc8face0689"
+      "size": 14278,
+      "sha256": "b05741af3187ae27016657f6b46de9d2b4194469f03e77aa69908d84ece389b8"
     },
     {
       "path": "koa_docserver/wikis.py",
-      "size": 11811,
-      "sha256": "05c51f4af4b2e60910ab09fcefa4894405ea58e328874ee05781534b9a4acd8c"
+      "size": 11995,
+      "sha256": "d6a2bf30632271d7ae56ca98a5ff3ae99a0ba74b313409f4a51fa8908a10db96"
     },
     {
       "path": "run.py",
       "size": 1772,
-      "sha256": "b925caf6753e33628283d002eccee0fbc0442d580d6de3ee6e1680e5f6884488"
+      "sha256": "592d844d23bb5d53a267912831e746883098e71f2149b2c1e40ffc574e873782"
     },
     {
       "path": "tests/test_ai_docs.py",
-      "sha256": "3aa0f63e13dfcdbff1136a4e9915d8c39443c39db3c181ec3b7f2d0d4c7e7edb",
-      "size": 4842
+      "size": 4842,
+      "sha256": "3aa0f63e13dfcdbff1136a4e9915d8c39443c39db3c181ec3b7f2d0d4c7e7edb"
     },
     {
       "path": "tests/test_batch_survey.py",
-      "sha256": "1be2eb63323134434e07da353912df6d95b44e3e37876669549f0e5937fd1393",
-      "size": 12290
+      "size": 12290,
+      "sha256": "1be2eb63323134434e07da353912df6d95b44e3e37876669549f0e5937fd1393"
     },
     {
       "path": "tests/test_batch_ui_contract.py",
-      "sha256": "1eb064fcb651b8fba2bab7969688bbadca8230aa22949da216b040b600baffe3",
-      "size": 2885
+      "size": 2885,
+      "sha256": "1eb064fcb651b8fba2bab7969688bbadca8230aa22949da216b040b600baffe3"
     },
     {
       "path": "tests/test_c0_scope.py",
@@ -1589,8 +1599,8 @@
     },
     {
       "path": "tests/test_doc_server.py",
-      "size": 10405,
-      "sha256": "306ab9a3e1dbff41b655f2562f95f4ccb1c885007e3530360795cd042dc6ecb5"
+      "size": 10407,
+      "sha256": "3b41c217b9c2329d94b93aace59b2ecd76eed822b40b5d1fb0cf27aeb7ed8ee9"
     },
     {
       "path": "tests/test_embedded_smartdump.py",
@@ -1614,13 +1624,13 @@
     },
     {
       "path": "tests/test_kamel_exclusion.py",
-      "size": 1767,
-      "sha256": "6a4d518d442de3fcf81d22cb91f44927edca4ebdd4550890a5e97696a878f290"
+      "size": 1768,
+      "sha256": "fd55e24b1fd5d137b3bfc72e871fa3ebe36ee97070278dc3fe88599265ee2009"
     },
     {
       "path": "tests/test_language_domains.py",
-      "size": 6315,
-      "sha256": "3be4e2d1f73cb253cd4dcad9f542b74a16def98a490c631b5a6f91b3cd6546ce"
+      "size": 6316,
+      "sha256": "55c323b54d79b2264af97f6295e67bf65a61041bcebd7f580dd9dfb3b683c596"
     },
     {
       "path": "tests/test_live_c0_catalog.py",
@@ -1634,8 +1644,8 @@
     },
     {
       "path": "tests/test_path_reconciliation.py",
-      "size": 7353,
-      "sha256": "d2f0d923c9c937ddcede9129b695024393deea1be1ec763e0e30103d8c079278"
+      "size": 7354,
+      "sha256": "71c9437a70b18780556b40bb4aa1ee7cf28a0748ee31cff2d7d8e20eddc30e2e"
     },
     {
       "path": "tests/test_quiet_processes.py",
@@ -1664,13 +1674,18 @@
     },
     {
       "path": "tests/test_smartdump_surveyor.py",
-      "size": 8641,
-      "sha256": "745128eeade7b132a18199564eb5c50f3eb55d19fd32f713c6a3feabd214d08d"
+      "size": 8770,
+      "sha256": "d1d3ada7bf5c285c56ed8915eded9e47b3bddc675f15ffcd202b94c5e58d7b37"
     },
     {
       "path": "tests/test_structured_export.py",
       "size": 9490,
       "sha256": "f2abe4fe7b7c77396189c903df1d06c8bcb6cf4de84e11275bce3122010ec631"
+    },
+    {
+      "path": "tests/test_text_based_portfolio.py",
+      "size": 4820,
+      "sha256": "027029d8257b0872b356c3ecbafb3e74a45b9076e1196ba259f342be8302979c"
     },
     {
       "path": "tests/test_unified_context.py",
@@ -1684,8 +1699,8 @@
     },
     {
       "path": "tests/test_wiki_library.py",
-      "sha256": "8d84bbeaf79702a0617f29eb436465b91efde81d1f56e043ba72c54cd4b0aaa6",
-      "size": 7820
+      "size": 8546,
+      "sha256": "c99b861aff5da76c6e31a3b21c5f2c0acb4fa44297e994313699e01522cfe9a0"
     },
     {
       "path": "tests/test_wikis_profiles.py",
@@ -1695,7 +1710,7 @@
     {
       "path": "verify_release.py",
       "size": 1091,
-      "sha256": "09c816510b5ab3fc9165ec49ef3af4f3438ef7070259f6127245cec82f481e9f"
+      "sha256": "7ff400db2e16bbf6809650aa5d1df82d89e04e22f6cdd6cf0b16b789d5d28e8d"
     },
     {
       "path": "web/ai-docs-ui.js",
@@ -1704,18 +1719,18 @@
     },
     {
       "path": "web/app.css",
-      "size": 28236,
-      "sha256": "d7db9667dd55e1ced32b4a8cbcfb651cb387e01c78cbfc8ea30824bdb06cd06f"
+      "size": 28252,
+      "sha256": "0995b111c7cc2d4defcd691363aa22f330912fc43214dfdbd471e2b0a54f83e6"
     },
     {
       "path": "web/app.js",
-      "size": 37542,
-      "sha256": "388f8db839bb75b76897c4fbddb7ea32fcbf39b1baa082e6dc021b8c6ce917ba"
+      "size": 37572,
+      "sha256": "2317b928c8f8b3f9d343eb36f06f4a2338a3da5facbff88b9a12c0ead5a974b9"
     },
     {
       "path": "web/index.html",
-      "size": 40300,
-      "sha256": "b2c2675b624b5be6825c5c85000b476847bc93c7947d5602323c0bd46e60c7f1"
+      "size": 40451,
+      "sha256": "11913aa9de139786094ecf80e5ccf678f9a87715cb3f8c50f8cb4a9caf5ee358"
     },
     {
       "path": "web/logo.svg",
@@ -1739,13 +1754,13 @@
     },
     {
       "path": "web/surveyor-batch-ui.js",
-      "sha256": "8e80dd8a02b8933bd81a9ee810b26a5d0dfb3ac9604d9a6b5e6c797b2f880391",
-      "size": 9269
+      "size": 9269,
+      "sha256": "8e80dd8a02b8933bd81a9ee810b26a5d0dfb3ac9604d9a6b5e6c797b2f880391"
     },
     {
       "path": "web/surveyor-batch.css",
-      "sha256": "b5ca176517c8e55a7f556847645712971dc96718da4f8af48b4ebef5f321b440",
-      "size": 3026
+      "size": 3026,
+      "sha256": "12527497b712c6acb932c11755f03d452955c4eedb3bd558ec4afb36ee51f611"
     },
     {
       "path": "web/surveyor-ui.js",
@@ -1759,13 +1774,13 @@
     },
     {
       "path": "web/wiki-library-ui.js",
-      "sha256": "e9a45b1464ac94c3f8fd7dfc6b267e0a5b8d4fd27715a1d4e348b01c4218e881",
-      "size": 6214
+      "size": 6214,
+      "sha256": "e9a45b1464ac94c3f8fd7dfc6b267e0a5b8d4fd27715a1d4e348b01c4218e881"
     },
     {
       "path": "web/wiki-library.css",
-      "sha256": "205087333119a197ddb13df9976dcbde94463e228795cd94b47049b88568bd5d",
-      "size": 1667
+      "size": 1667,
+      "sha256": "205087333119a197ddb13df9976dcbde94463e228795cd94b47049b88568bd5d"
     },
     {
       "path": "web/wiki-ui.js",

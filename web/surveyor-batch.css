@@ -7,7 +7,7 @@
 .batch-toolbar input,.batch-toolbar select{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px;color:var(--ink);min-height:40px}
 .batch-toolbar input{width:min(390px,75vw)}
 .batch-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:13px}
-.batch-projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:7px;max-height:285px;overflow-y:auto;background:#fcfdfc;border:1px solid var(--line);border-radius:10px;padding:12px}
+.batch-projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:7px;max-height:none;overflow:visible;background:#fcfdfc;border:1px solid var(--line);border-radius:10px;padding:12px}
 .batch-project{min-width:0;display:flex;gap:9px;align-items:center;font-size:11px;padding:8px;border:1px solid #e4ece8;border-radius:7px;cursor:pointer;background:white}
 .batch-project span:nth-child(2){min-width:0;flex:1;overflow-wrap:anywhere}
 .batch-project input{accent-color:var(--brand);width:16px;height:16px;flex-shrink:0}

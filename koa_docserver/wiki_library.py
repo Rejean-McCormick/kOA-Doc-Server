@@ -120,6 +120,9 @@ class LocalWikiLibrary:
                 raise FileNotFoundError('Portfolio root is unavailable')
             projects=self.sources.catalog.repo_by_id
             names={x['full_name'].split('/')[-1].casefold() for x in projects.values()}
+            from .core import windows_rebase
+            declared = {str(windows_rebase(path, self.root).resolve()).casefold(): key
+                        for key, path in self.sources.registry.text_based_wikis.items()}
             queue=[(self.root,0)]
             found=[]
             visited=0
@@ -138,6 +141,12 @@ class LocalWikiLibrary:
                         names_here=_pages(child)
                         if not names_here:continue
                         owner,kind,note=_repo_candidate(child,self.root,names)
+                        registered = declared.get(str(child.resolve()).casefold())
+                        if registered:
+                            exact = self.sources.registry.resolve(registered)
+                            owner = str(exact) if exact else None
+                            kind = 'DECLARED_TEXT_BASED_WIKI'
+                            note = 'Explicit supplemental C0 documentary checkout; local availability only' 
                         rel=child.relative_to(self.root).as_posix()
                         wid=hashlib.sha256(rel.casefold().encode()).hexdigest()[:20]
                         found.append({'id':wid,'name':child.name,'path':str(child),

@@ -14,7 +14,7 @@ class KamelIntegrationTests(unittest.TestCase):
                            if row['full_name']=='LocalSnapshot/Kamel')
 
     def test_kamel_is_in_explorer_and_ai_docs(self):
-        self.assertEqual(self.catalog.public()['unique_repositories'],86)
+        self.assertEqual(self.catalog.public()['unique_repositories'],108)
         self.assertIn(self.kamel_id,{r['id'] for group in self.catalog.public()['categories']
                                       for r in group['repositories']})
         self.assertIn(self.kamel_id,self.app.state()['repositories'])

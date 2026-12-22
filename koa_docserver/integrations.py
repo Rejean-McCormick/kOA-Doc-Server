@@ -71,7 +71,7 @@ def diagnostic_status(sources: Sources) -> dict:
     root = sources.root
     diag_root = root / "kOA_Digital_Ecosystem" / "kOADiag"
     summary = _safe_summary(diag_root / "reports" / "Diagnostic-kOA-Digital-Ecosystem" / "latest" / "summary.json")
-    audit_root = sources.registry.resolve("Rejean-McCormick/kOA-Digital-Ecosystem-GitHub-Audit")
+    audit_root = (sources.registry.resolve("Rejean-McCormick/kOA-Audit") or sources.registry.resolve("Rejean-McCormick/kOA-Digital-Ecosystem-GitHub-Audit"))
     audit = load_json(audit_root / "docs" / "data" / "dashboard.json", {}) if audit_root else {}
     pub = load_json(audit_root / "docs" / "data" / "publication-current.json", {}) if audit_root else {}
     snapshots = audit.get("snapshots", []) if isinstance(audit, dict) else []

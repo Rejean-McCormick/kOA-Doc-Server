@@ -65,6 +65,13 @@ class LocalWikiLibraryTests(unittest.TestCase):
             repo=ALIASES.get(path, str(Path(path).parent/base))
             (self.root/repo).mkdir(parents=True,exist_ok=True)
         (self.root/'Kin_City'/'KinCityV36').mkdir(parents=True,exist_ok=True)
+        # Add exact documented checkout roots as well as legacy name variants.
+        from koa_docserver.text_based import load_text_based
+        from koa_docserver.core import windows_rebase
+        projects, wikis, _ = load_text_based(self.root)
+        for key, path in wikis.items():
+            if windows_rebase(path, self.root).is_dir():
+                windows_rebase(projects[key]['local_root'], self.root).mkdir(parents=True, exist_ok=True)
         self.sources=Sources(self.root,self.data)
         self.lib=LocalWikiLibrary(self.sources,self.data/'exports')
 
@@ -77,12 +84,14 @@ class LocalWikiLibraryTests(unittest.TestCase):
         self.assertEqual(len(references),4)
         self.assertTrue(all(x['repository_path'].endswith('KinCityV36') for x in references))
         self.assertFalse(any(x['kind']=='KIN_CITY_REFERENCE' for x in data['wikis'] if '/Wikis_de_reference/' not in x['relative_path']))
-        self.assertEqual(sum(x['kind']=='SNAPSHOT_ALIAS' for x in data['wikis']),4)
+        self.assertEqual(sum(x['kind']=='SNAPSHOT_ALIAS' for x in data['wikis']),2)
+        self.assertEqual(sum(x['kind']=='DECLARED_TEXT_BASED_WIKI' for x in data['wikis']),6)
+        self.assertTrue(all(x['repository_path'] for x in data['wikis'] if x['kind']=='DECLARED_TEXT_BASED_WIKI'))
         self.assertEqual(sum(x['name']=='Ekole.wiki' for x in data['wikis']),2)
 
     def test_kamel_catalog_integrated(self):
         self.assertIn('Kamel',{r['key'] for r in __import__('koa_docserver.ai_docs',fromlist=['AIDocsLibrary']).AIDocsLibrary(self.root).summary()['rows']})
-        self.assertIn('localsnapshot/kamel',{x['full_name'].casefold() for x in self.sources.catalog.public()['categories'][-1]['repositories']})
+        self.assertIn('localsnapshot/kamel',{x['full_name'].casefold() for x in next(c for c in self.sources.catalog.public()['categories'] if c['id']=='koa:docscope:smartdump-supplementary')['repositories']})
 
     def test_reads_exact_source_and_rejects_traversal(self):
         data=self.lib.catalog()

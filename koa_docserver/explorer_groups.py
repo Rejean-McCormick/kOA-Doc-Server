@@ -73,6 +73,13 @@ class ExplorerGroups:
                     if not isinstance(doc,dict) or doc.get('format')!=FORMAT:
                         raise ValueError('Invalid group file format.')
                     groups = self._normalize(doc.get('groups'),defaults,known,loading=True)
+                    # Migrate existing user layouts once. A deliberate deletion or
+                    # customization saved after this upgrade is respected.
+                    from .text_based import CATEGORY
+                    if not doc.get('text_based_group_initialized') and not any(g['id'] == CATEGORY for g in groups):
+                        group = next((g for g in defaults if g['id'] == CATEGORY), None)
+                        if group:
+                            groups.append(group)
                     customized = True
                     if groups != doc['groups']:
                         warning = 'Saved groups were reconciled with the current catalogue. Unavailable repositories are omitted; former reference groups are retained as custom groups.'
@@ -101,7 +108,7 @@ class ExplorerGroups:
                     self.path.unlink(missing_ok=True)
                 else:
                     self.path.parent.mkdir(parents=True,exist_ok=True)
-                    raw = json.dumps(dict(format=FORMAT,groups=groups),ensure_ascii=False,indent=2).encode('utf-8')+b'\n'
+                    raw = json.dumps(dict(format=FORMAT,groups=groups,text_based_group_initialized=True),ensure_ascii=False,indent=2).encode('utf-8')+b'\n'
                     fd, name = tempfile.mkstemp(prefix='.explorer-groups-',suffix='.tmp',dir=self.path.parent)
                     try:
                         with os.fdopen(fd,'wb') as f:
