@@ -191,3 +191,7 @@ Dans l’Explorer, ouvrir **Edit groups** pour créer, renommer ou supprimer des
 Les groupes sont des vues locales de sélection, y compris le portefeuille officiel et Konnaxion & Orgo. Le fichier `explorer-groups.v1.json` se trouve dans le répertoire de travail `--data` (par défaut `~/Downloads/kOA_DocServer`). Il est indépendant des fichiers distribués et du catalogue Kristal. Les dépôts sans groupe restent visibles dans **Ungrouped repositories** ; aucun dépôt n’est effacé. Les groupes peuvent se chevaucher sans doubler les dépôts à l’export. Une personnalisation enregistrée remplace l’organisation de référence dans l’Explorer ; les nouveaux dépôts restent accessibles dans la section sans groupe jusqu’à leur classement ou à la restauration des valeurs par défaut.
 
 `GET /api/explorer/groups` fournit les groupes, les valeurs par défaut et une révision. `POST /api/explorer/groups` accepte `{revision, groups}` ou `{revision, reset: true}` avec le jeton CSRF habituel ; une révision obsolète est refusée. L’export documentaire classique conserve la révision et les groupes sélectionnés dans `SELECTION.json` / `MANIFEST.json`. Les autres compilations continuent à utiliser les identifiants uniques de dépôts et les métadonnées du catalogue de référence.
+
+<!-- koa-public-audit-links:begin -->
+**Public audit / Audit public** — [Validations / Validation dashboard](https://rejean-mccormick.github.io/kOA-Graph/index.html#validations) · [Dernier audit / Latest audit](https://rejean-mccormick.github.io/kOA-Graph/audits/latest/)
+<!-- koa-public-audit-links:end -->
