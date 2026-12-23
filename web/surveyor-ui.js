@@ -46,7 +46,7 @@ async function startSurveyor(){
         const c=r.summary?.counts||{};
         out.textContent=`Profile and brief available for ${r.repo}.\nActive files: ${fmt(c.active_files)} · observed files: ${fmt(c.observed_files)}\nNo repository changes or qualification.`;
         surveyorCurrentJob=r;
-        $('surveyor-download').href=r.download_url;
+        $('surveyor-download').href=localDownloadUrl(r.download_url);
         $('surveyor-reports').classList.remove('hidden');
         await showSurveyorReport('profile');
       }else out.textContent='Error:  '+(r.error||r.status);

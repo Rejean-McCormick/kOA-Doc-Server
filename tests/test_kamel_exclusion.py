@@ -9,6 +9,8 @@ class KamelIntegrationTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.root=Path(self.tmp.name)/'mycode';self.root.mkdir()
         self.app=Application(self.root,Path(self.tmp.name)/'data')
+        # Never read the operator's actual generated profile in this fixture.
+        self.app.ai_docs.current_root=Path(self.tmp.name)/'profiles-current'
         self.catalog=self.app.sources.catalog
         self.kamel_id=next(rid for rid,row in self.catalog.repo_by_id.items()
                            if row['full_name']=='LocalSnapshot/Kamel')

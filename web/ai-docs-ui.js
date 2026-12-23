@@ -15,7 +15,7 @@ async function renderAIDocs(){
     const rows=aiDocsState.rows.filter(r=>[r.label||r.key,r.key,r.repository_identity||'']
       .some(value=>value.toLocaleLowerCase().includes(term)));
     const previous=aiDocsRepo;
-    $('ai-repo').innerHTML=rows.map(r=>`<option value="${escapeHtml(r.key)}">${escapeHtml(r.label||r.key)} · ${r.profile_only?"profile only":r.docs+" documents"}</option>`).join('');
+    $('ai-repo').innerHTML=rows.map(r=>`<option value="${escapeHtml(r.key)}">${escapeHtml(r.label||r.key)} · ${r.profile_only?"profile only":escapeHtml(r.docs)+" documents"}</option>`).join('');
     if(rows.some(r=>r.key===previous))$('ai-repo').value=previous;
     else aiDocsRepo=rows[0]?.key||'';
     $('ai-repo').value=aiDocsRepo;

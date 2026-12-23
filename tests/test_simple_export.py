@@ -38,6 +38,23 @@ class SimpleExportTests(unittest.TestCase):
         self.assertEqual(p['inventory'],[]);self.assertEqual(p['missing'],[])
         self.assertEqual(p['authority'],full['authority'])
         self.assertEqual(self.manager.preview({'profile':'Profil_Reprise_kOA'})['plan']['code'],full['code'])
+    def test_unavailable_optional_volume_is_reported_as_missing(self):
+        from unittest.mock import patch
+        from MULTiSmartDump.Profil_Reprise_kOA import reprise
+        unavailable = OSError('simulated disconnected Windows volume')
+        unavailable.winerror = 433
+        entries = [{'id':'offline','paths':['offline']},
+                   {'id':'fallback','paths':['offline',str(self.root)]}]
+        def resolve(raw):
+            if raw == 'offline': raise unavailable
+            return Path(raw)
+        with patch.object(reprise,'expand',side_effect=resolve):
+            found, missing = reprise.resolve_roots(entries)
+        self.assertEqual(found,[('fallback',self.root)])
+        self.assertEqual(missing,[entries[0]])
+        with patch.object(reprise,'expand',side_effect=PermissionError('denied')):
+            with self.assertRaises(PermissionError): reprise.resolve_roots(entries)
+
     def test_invalid_selection_and_unregistered_identity(self):
         for ids in ([],['unknown'],[self.ids[0]]*2):
             with self.assertRaises(ValueError):self.preview(ids)

@@ -18,6 +18,20 @@ def expand(s):
     return Path(os.path.expandvars(os.path.expanduser(s))).resolve()
 
 
+def available_directory(raw):
+    # Unavailable optional volumes are missing, not a failed whole plan.
+    try:
+        path = expand(raw)
+        return path if path.is_dir() else None
+    except (FileNotFoundError, NotADirectoryError):
+        return None
+    except OSError as exc:
+        # Windows ERROR_NO_SUCH_DEVICE (disconnected mapped/removable volume).
+        if getattr(exc, 'winerror', None) == 433:
+            return None
+        raise
+
+
 def key(p):
     return str(p).casefold() if os.name == 'nt' else str(p)
 
@@ -40,8 +54,7 @@ def load_config(path):
 def resolve_roots(entries):
     found, missing = [], []
     for e in entries:
-        paths = [expand(p) for p in e['paths']]
-        existing = next((p for p in paths if p.is_dir()), None)
+        existing = next((p for raw in e['paths'] if (p := available_directory(raw)) is not None), None)
         if existing is None: missing.append(e); continue
         if any(is_under(existing, p) for _,p in found): continue
         found = [(i,p) for i,p in found if not is_under(p,existing)]
@@ -254,7 +267,7 @@ def main(argv=None):
     tasks = ([] if args.mode == 'donnees' else [(i,p,'code') for i,p in code])
     if args.mode != 'code':
         tasks += [(i,p,'inventory') for i,p in data]
-        tasks += [(f'RAPPORTS_{n+1}',expand(d),'reports') for n,d in enumerate(c['report_dirs']) if expand(d).is_dir()]
+        tasks += [(f'RAPPORTS_{n+1}', p, 'reports') for n,d in enumerate(c['report_dirs']) if (p := available_directory(d)) is not None]
     done = 0
     def emit(**values):
         print('SMARTDUMP_PROGRESS '+json.dumps({'done':done,'total':len(tasks),**values},ensure_ascii=False),flush=True)
@@ -279,7 +292,7 @@ def main(argv=None):
     try:
         for i,p,mode in tasks:
             emit(root=i,step='Scanning',files_done=None,files_total=None,entries_seen=0)
-            w.on_progress = lambda **kw: emit(root=i,**kw)
+            w.on_progress = lambda _root=i, **kw: emit(root=_root,**kw)
             try:
                 if mode=='reports':
                     files=report_files(p,c)
