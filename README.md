@@ -195,3 +195,15 @@ Les groupes sont des vues locales de sélection, y compris le portefeuille offic
 <!-- koa-public-audit-links:begin -->
 **Public audit / Audit public** — [Validations / Validation dashboard](https://rejean-mccormick.github.io/kOA-Graph/index.html#validations) · [Dernier audit / Latest audit](https://rejean-mccormick.github.io/kOA-Graph/audits/latest/)
 <!-- koa-public-audit-links:end -->
+
+## SmartDump scope and replay checks · 2026-12-23
+
+The integrated profile writes one `c0_coverage` row per canonical live inventory entry in REPRISE_MANIFEST.json. It distinguishes unselected, unavailable, incomplete and captured projects without expanding the selected roots. The code-only plan and the data-inventory scope stay separate. Each completed code snapshot carries a `replay` report based on actual ZIP members. NAMES_PRESENT only reports non-empty named prerequisites. NOT_ASSESSED and MISSING do not claim that tests can run. The distribution status and replay scope are distinct.
+
+By default the profile preserves local exclusions. The optional CLI flag `--reviewed-v9` of `MULTiSmartDump/Profil_Reprise_kOA/reprise.py` permits only three Arketype model receipts and three Pastorale fixture states in their exact v9 directories after local review. It does not expand the repository selection, override local ignore rules or enable general build capture. Verify their contents before choosing this option. Keep personal content outside shared exports. The profile reports missing Workflow PDF/handouts and the Klinik lockfile without automatically adding them.
+
+The inventory owner's script `scripts/validate_reprise_scope.py` checks an extracted archive separately. The new fields do not repair older ZIPs. Never infer a complete portfolio from a total count.
+
+## Explorer working groups - 2026-12-23
+
+The dated SmartDump group contains exactly the 55 captured repository identities from the supplied delivery. The Medical (Médical) group contains Klinik, Pathos and Klinik-Pathos-Diag. Existing saved layouts receive these working groups on first reconciliation, preserving unrelated custom groups and extra medical dependencies; subsequent explicit edits are respected. Both obsolete MediKristal identities and historical snapshot aliases are excluded by the C0 documentary lifecycle policy (also in the bundled offline fallback). Live C0 is still the sole source of code-capture authority. Restart after applying both source overlays. No GitHub repository is archived or deleted.

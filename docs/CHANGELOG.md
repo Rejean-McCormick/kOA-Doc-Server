@@ -1,3 +1,8 @@
+## Working-tree update — Medical retirement and SmartDump group (2026-12-23)
+
+- Exclude both obsolete medical identities via the C0 lifecycle policy and bundled fallback. Add the exact dated 55-app SmartDump selection and current medical group, preserving other saved groups.
+- Align the offline UCKK identity with the exact current checkout captured by the SmartDump; historical Moodle documentation remains separately navigable. No release or Git operation.
+
 ## 1.4.6 — Text-based Git documentary portfolio (2026-12-21)
 
 - Project the existing supplemental C0 checkout declarations into a dedicated Explorer group, with a bundled documentary fallback and exact local roots. Keep local-only dossiers explicit and attach associated Wiki checkouts to their owner, not independent code repositories.

@@ -29,8 +29,9 @@ class PathReconciliationTest(unittest.TestCase):
         self.assertIn('rejean-mccormick/konnaxiondiag',names)
         self.assertNotIn('rejean-mccormick/konnaxion-levelupdiag',names)
         self.assertNotIn('rejean-mccormick/konnaxion-securitydiag',names)
-        for name in ['Kristal-Reference','LevelUpDiag-Kristal','UCKK']:
+        for name in ['Kristal-Reference','LevelUpDiag-Kristal']:
             self.assertNotIn('rejean-mccormick/'+name.casefold(),names)
+        self.assertIn('rejean-mccormick/uckk', names)
 
     def test_lifecycle_native_and_snapshot_entries(self):
         s = Sources(self.root)
@@ -41,13 +42,13 @@ class PathReconciliationTest(unittest.TestCase):
         before = native.read_bytes()
         changed = Sources(self.root)
         self.assertEqual(native.read_bytes(), before)
-        self.assertEqual(changed.catalog.public()['unique_repositories'],108)
+        self.assertEqual(changed.catalog.public()['unique_repositories'],125)
         self.assertEqual(changed.catalog.documentary_policy_source, 'bundled')
         groups = {c['label']: {r['full_name'] for r in c['repositories']} for c in changed.catalog.categories}
         for label in ['Kristal', 'Analyse et diagnostics']:
             self.assertIn('LocalSnapshot/LevelUpDiag-Kristal-Navigation', groups[label])
         self.assertTrue({'Rejean-McCormick/UCKK-Assets', 'Rejean-McCormick/UCKK-Ops-Console', 'LocalSnapshot/uckk-moodle'} <= groups['Univers-Cité King Klown'])
-        for old in ['Kristal-Reference', 'LevelUpDiag-Kristal', 'UCKK', 'Konnaxion-LevelUpDiag', 'Konnaxion-SecurityDiag']:
+        for old in ['Kristal-Reference', 'LevelUpDiag-Kristal', 'Konnaxion-LevelUpDiag', 'Konnaxion-SecurityDiag']:
             full = 'Rejean-McCormick/' + old
             self.assertFalse(changed.registry.candidates(full))
             self.assertFalse(any(r['full_name'] == full for r in changed.catalog.repo_by_id.values()))

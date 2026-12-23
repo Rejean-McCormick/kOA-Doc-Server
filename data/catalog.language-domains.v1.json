@@ -165,6 +165,316 @@
       ],
       "diagnostic_components": [],
       "note": "Doc Server working context only; no C0 role or maturity inferred."
+    },
+    {
+      "id": "koa:docscope:medical",
+      "label": "Médical",
+      "default_selected": false,
+      "repositories": [
+        {
+          "id": "koa:repo:klinik",
+          "full_name": "Rejean-McCormick/Klinik",
+          "url": "https://github.com/Rejean-McCormick/Klinik"
+        },
+        {
+          "id": "koa:c0:769ae0a04941ff5fa18c",
+          "full_name": "Rejean-McCormick/Pathos",
+          "url": "https://github.com/Rejean-McCormick/Pathos"
+        },
+        {
+          "id": "koa:c0:549615e984562264b5c5",
+          "full_name": "Rejean-McCormick/Klinik-Pathos-Diag",
+          "url": "https://github.com/Rejean-McCormick/Klinik-Pathos-Diag"
+        }
+      ],
+      "diagnostic_components": [],
+      "note": "Current medical working context; independent engineering references, not clinical certification."
+    },
+    {
+      "id": "koa:docscope:smartdump-20261223",
+      "label": "Applications SmartDump — 2026-12-23",
+      "default_selected": false,
+      "repositories": [
+        {
+          "id": "koa:repo:akor",
+          "full_name": "Rejean-McCormick/Akor",
+          "url": null
+        },
+        {
+          "id": "koa:repo:daat",
+          "full_name": "Rejean-McCormick/Daat",
+          "url": null
+        },
+        {
+          "id": "koa:repo:dik",
+          "full_name": "Rejean-McCormick/diK",
+          "url": "https://github.com/Rejean-McCormick/diK"
+        },
+        {
+          "id": "koa:repo:ekole",
+          "full_name": "Rejean-McCormick/Ekole",
+          "url": null
+        },
+        {
+          "id": "koa:repo:ekole-pastorale",
+          "full_name": "Rejean-McCormick/Ekole-Pastorale",
+          "url": null
+        },
+        {
+          "id": "koa:repo:ekole-quebec",
+          "full_name": "Rejean-McCormick/Ekole-Quebec",
+          "url": "https://github.com/Rejean-McCormick/Ekole-Quebec"
+        },
+        {
+          "id": "koa:repo:encyklopedia",
+          "full_name": "Rejean-McCormick/EncyKlopedia",
+          "url": "https://github.com/Rejean-McCormick/EncyKlopedia"
+        },
+        {
+          "id": "koa:c0:d5eb5d08e40589b18393",
+          "full_name": "Rejean-McCormick/Iconik",
+          "url": "https://github.com/Rejean-McCormick/Iconik"
+        },
+        {
+          "id": "koa:repo:interaction-kernel",
+          "full_name": "Rejean-McCormick/Interaction-Kernel",
+          "url": "https://github.com/Rejean-McCormick/Interaction-Kernel"
+        },
+        {
+          "id": "koa:repo:karacter",
+          "full_name": "Rejean-McCormick/Karacter",
+          "url": "https://github.com/Rejean-McCormick/Karacter"
+        },
+        {
+          "id": "koa:repo:klinik",
+          "full_name": "Rejean-McCormick/Klinik",
+          "url": "https://github.com/Rejean-McCormick/Klinik"
+        },
+        {
+          "id": "koa:repo:koa-digital-ecosystem",
+          "full_name": "Rejean-McCormick/kOA-Digital-Ecosystem",
+          "url": "https://github.com/Rejean-McCormick/kOA-Digital-Ecosystem"
+        },
+        {
+          "id": "koa:repo:koa-linux-koali",
+          "full_name": "Rejean-McCormick/kOA-Linux-Koali",
+          "url": "https://github.com/Rejean-McCormick/kOA-Linux-Koali"
+        },
+        {
+          "id": "koa:repo:koali-spaces",
+          "full_name": "Rejean-McCormick/Koali-Spaces",
+          "url": "https://github.com/Rejean-McCormick/Koali-Spaces"
+        },
+        {
+          "id": "koa:repo:kolor",
+          "full_name": "Rejean-McCormick/Kolor",
+          "url": "https://github.com/Rejean-McCormick/Kolor"
+        },
+        {
+          "id": "koa:repo:kompose",
+          "full_name": "Rejean-McCormick/Kompose",
+          "url": null
+        },
+        {
+          "id": "koa:repo:konductor",
+          "full_name": "Rejean-McCormick/Konductor",
+          "url": "https://github.com/Rejean-McCormick/Konductor"
+        },
+        {
+          "id": "koa:repo:konfid",
+          "full_name": "Rejean-McCormick/Konfid",
+          "url": "https://github.com/Rejean-McCormick/Konfid"
+        },
+        {
+          "id": "koa:repo:konnaxion",
+          "full_name": "Rejean-McCormick/Konnaxion",
+          "url": "https://github.com/Rejean-McCormick/Konnaxion"
+        },
+        {
+          "id": "koa:repo:konnaxion-capsule-manager",
+          "full_name": "Rejean-McCormick/Konnaxion-Capsule-Manager",
+          "url": "https://github.com/Rejean-McCormick/Konnaxion-Capsule-Manager"
+        },
+        {
+          "id": "koa:repo:konnaxion-worlds",
+          "full_name": "Rejean-McCormick/Konnaxion-Worlds",
+          "url": "https://github.com/Rejean-McCormick/Konnaxion-Worlds"
+        },
+        {
+          "id": "koa:repo:konnaxiondiag",
+          "full_name": "Rejean-McCormick/KonnaxionDiag",
+          "url": null
+        },
+        {
+          "id": "koa:repo:konstellation",
+          "full_name": "Rejean-McCormick/Konstellation",
+          "url": "https://github.com/Rejean-McCormick/Konstellation"
+        },
+        {
+          "id": "koa:repo:kontexte",
+          "full_name": "Rejean-McCormick/Kontexte",
+          "url": null
+        },
+        {
+          "id": "koa:repo:kristal-authoring-kit",
+          "full_name": "Rejean-McCormick/Kristal-Authoring-Kit",
+          "url": null
+        },
+        {
+          "id": "koa:repo:kristal-framework",
+          "full_name": "Rejean-McCormick/Kristal-Framework",
+          "url": "https://github.com/Rejean-McCormick/Kristal-Framework"
+        },
+        {
+          "id": "koa:repo:kristal-integration-pack",
+          "full_name": "Rejean-McCormick/Kristal-Integration-Pack",
+          "url": null
+        },
+        {
+          "id": "koa:repo:kristal-manager",
+          "full_name": "Rejean-McCormick/Kristal-Manager",
+          "url": null
+        },
+        {
+          "id": "koa:repo:kristalizer",
+          "full_name": "Rejean-McCormick/Kristalizer",
+          "url": "https://github.com/Rejean-McCormick/Kristalizer"
+        },
+        {
+          "id": "koa:repo:levelupdiag-orgo",
+          "full_name": "Rejean-McCormick/LevelUpDiag-Orgo",
+          "url": "https://github.com/Rejean-McCormick/LevelUpDiag-Orgo"
+        },
+        {
+          "id": "koa:repo:mediatheque-52103a8",
+          "full_name": "Rejean-McCormick/Mediatheque",
+          "url": null
+        },
+        {
+          "id": "koa:repo:orgo",
+          "full_name": "Rejean-McCormick/Orgo",
+          "url": "https://github.com/Rejean-McCormick/Orgo"
+        },
+        {
+          "id": "koa:repo:orgo-worlds",
+          "full_name": "Rejean-McCormick/Orgo-Worlds",
+          "url": "https://github.com/Rejean-McCormick/Orgo-Worlds"
+        },
+        {
+          "id": "koa:repo:semantik-architect",
+          "full_name": "Rejean-McCormick/SemantiK-Architect",
+          "url": "https://github.com/Rejean-McCormick/SemantiK-Architect"
+        },
+        {
+          "id": "koa:repo:semantik-runtime-orchestrator",
+          "full_name": "Rejean-McCormick/SemantiK_Runtime_Orchestrator",
+          "url": "https://github.com/Rejean-McCormick/SemantiK_Runtime_Orchestrator"
+        },
+        {
+          "id": "koa:repo:sentient",
+          "full_name": "Rejean-McCormick/SenTient",
+          "url": "https://github.com/Rejean-McCormick/SenTient"
+        },
+        {
+          "id": "koa:repo:skope",
+          "full_name": "Rejean-McCormick/Skope",
+          "url": null
+        },
+        {
+          "id": "koa:repo:spek",
+          "full_name": "Rejean-McCormick/Spek",
+          "url": null
+        },
+        {
+          "id": "koa:repo:uckk-assets",
+          "full_name": "Rejean-McCormick/UCKK-Assets",
+          "url": "https://github.com/Rejean-McCormick/UCKK-Assets"
+        },
+        {
+          "id": "koa:c0:735a668a5f4bf903f200",
+          "full_name": "Rejean-McCormick/Kin-City",
+          "url": "https://github.com/Rejean-McCormick/Kin-City"
+        },
+        {
+          "id": "koa:c0:c5cf47a6e0808d87a9c8",
+          "full_name": "Rejean-McCormick/Katalyse",
+          "url": "https://github.com/Rejean-McCormick/Katalyse"
+        },
+        {
+          "id": "koa:c0:eba8356d3665970e7500",
+          "full_name": "Rejean-McCormick/LattiK",
+          "url": "https://github.com/Rejean-McCormick/LattiK"
+        },
+        {
+          "id": "koa:c0:db5745863a1b72055a84",
+          "full_name": "Rejean-McCormick/Khorus",
+          "url": "https://github.com/Rejean-McCormick/Khorus"
+        },
+        {
+          "id": "koa:c0:9d8aabedfa830ce62f34",
+          "full_name": "Rejean-McCormick/Kamel",
+          "url": "https://github.com/Rejean-McCormick/Kamel"
+        },
+        {
+          "id": "koa:c0:1c4ab5d35b1099d258ae",
+          "full_name": "Rejean-McCormick/Inkuisite",
+          "url": "https://github.com/Rejean-McCormick/Inkuisite"
+        },
+        {
+          "id": "koa:c0:59f4ae9c8907a8b025f6",
+          "full_name": "Rejean-McCormick/Kor",
+          "url": "https://github.com/Rejean-McCormick/Kor"
+        },
+        {
+          "id": "koa:c0:f523828b943854cf056c",
+          "full_name": "Rejean-McCormick/KorDiag",
+          "url": "https://github.com/Rejean-McCormick/KorDiag"
+        },
+        {
+          "id": "koa:repo:uckk",
+          "full_name": "Rejean-McCormick/UCKK",
+          "url": "https://github.com/Rejean-McCormick/UCKK"
+        },
+        {
+          "id": "koa:c0:92f745d0555109e9ece7",
+          "full_name": "Rejean-McCormick/KeyFlow",
+          "url": "https://github.com/Rejean-McCormick/KeyFlow"
+        },
+        {
+          "id": "koa:c0:769ae0a04941ff5fa18c",
+          "full_name": "Rejean-McCormick/Pathos",
+          "url": "https://github.com/Rejean-McCormick/Pathos"
+        },
+        {
+          "id": "koa:c0:776950b306b9dc5cba11",
+          "full_name": "Rejean-McCormick/kOA-Workflow",
+          "url": "https://github.com/Rejean-McCormick/kOA-Workflow"
+        },
+        {
+          "id": "koa:c0:7040dff8e0e0af627101",
+          "full_name": "Rejean-McCormick/kOA-Wormhole",
+          "url": "https://github.com/Rejean-McCormick/kOA-Wormhole"
+        },
+        {
+          "id": "koa:snapshot:1b023941c087",
+          "full_name": "LocalSnapshot/Konnaxion-Universe-Worlds-Manager",
+          "snapshot_project": true,
+          "snapshot_key": "Konnaxion-Universe-Worlds-Manager",
+          "url": null
+        },
+        {
+          "id": "koa:c0:4b14f06044861104d6ae",
+          "full_name": "Rejean-McCormick/kOA-Audit",
+          "url": "https://github.com/Rejean-McCormick/kOA-Audit"
+        },
+        {
+          "id": "koa:c0:63c19aebf4e7f0af2af5",
+          "full_name": "Rejean-McCormick/kOA-Graph",
+          "url": "https://github.com/Rejean-McCormick/kOA-Graph"
+        }
+      ],
+      "diagnostic_components": [],
+      "note": "Exact 55 repository identities from the supplied 2026-12-23 SmartDump REPRISE_MANIFEST and captured ZIP artifacts. Working selection only; live C0 remains sole code authority."
     }
   ]
 }

@@ -6,7 +6,7 @@ from zipfile import ZipFile, ZIP_STORED
 HERE = Path(__file__).resolve().parent
 APP = HERE.parent
 sys.path.insert(0, str(APP.parent))
-from MULTiSmartDump.worker.snapshot_worker import MultiPathSnapshotWorker
+from MULTiSmartDump.worker.snapshot_worker import MultiPathSnapshotWorker, EMBEDDED_INDEX_FILENAME
 from MULTiSmartDump.worker.smartignore import SmartIgnore
 from MULTiSmartDump.gitignore_engine import GitIgnoreEngine
 from koa_docserver.c0_scope import official_code_scope, selected_code_scope
@@ -87,6 +87,8 @@ class ProfileWorker(MultiPathSnapshotWorker):
         self.large_omitted = []
         self.mode = 'code'
         self.code_roots = set()
+        self.c0_document_root = None
+        self.approved_receipts = {}
         self.selected_only = False
         self.on_progress = lambda **kw: None
 
@@ -129,6 +131,10 @@ class ProfileWorker(MultiPathSnapshotWorker):
                 self.check_stop()
                 visited += 1
                 if visited % 1000 == 0: self.on_progress(step="Scanning", entries_seen=visited)
+                # Refuser les métadonnées avant toute consultation du système de fichiers.
+                if ent.name.casefold() == '.git':
+                    note('systeme_git')
+                    continue
                 p = Path(ent.path)
                 try:
                     if linklike(p): note('lien_ou_jonction'); continue
@@ -142,7 +148,21 @@ class ProfileWorker(MultiPathSnapshotWorker):
                             note('systeme_git'); continue
                     if mode == 'code':
                         engine.rules = rules
-                        if ((isdir and p.name.casefold() in ALWAYS_IGNORE_DIRS) or
+                        # Only this C0 documentation tree uses the build directory name.
+                        # Keep local ignore rules, nested roots and sensitive exclusions in force.
+                        c0_specs = root == self.c0_document_root and rel == 'docs/target'
+                        receipts = self.approved_receipts.get(root, ())
+                        through_build = False
+                        if receipts and 'build' in rel.split('/'):
+                            through_build = isdir and any(name.startswith(rel+'/') for name in receipts)
+                            if not through_build and rel not in receipts:
+                                note('outside_reviewed_receipts'); continue
+                        if not isdir and rel.casefold() == EMBEDDED_INDEX_FILENAME.casefold():
+                            note('index_interne_reserve'); continue
+                        if (not isdir and root == self.c0_document_root and rel.startswith('docs/target/')
+                                and p.suffix.lower() not in {'.json', '.md'}):
+                            note('format_hors_documentation_c0'); continue
+                        if ((isdir and p.name.casefold() in ALWAYS_IGNORE_DIRS and not c0_specs and not through_build) or
                             (not isdir and (p.suffix.lower() in ALWAYS_IGNORE_EXT or p.name in ALWAYS_IGNORE_FILES))):
                             note('exclusion_native'); continue
                         if smart.match(rel,is_dir=isdir) or local.match(rel,is_dir=isdir) or engine.match_ignore(p,is_dir=isdir):
@@ -227,6 +247,70 @@ def alpha7_status(root):
     except (sqlite3.Error,ValueError,OSError) as e: return {'status':'indisponible','error':str(e)}
 
 
+# Exact source prerequisites for the offline regression profiles. No extra root.
+REPLAY = {
+    'rejean-mccormick/koa-digital-ecosystem': (
+        'docs/target/README.md','docs/target/portfolio.v1.json',
+        'docs/target/public-architecture.v1.json','docs/target/boundaries.v1.json'),
+    'rejean-mccormick/arketype': tuple(
+        f'modeles/{slug}/build/v9/build-receipt.json'
+        for slug in ('taxonomie-classification','etat-systemes','dossier-suivi')),
+    'rejean-mccormick/ekole-pastorale': (
+        'kristals-temoins/francois-assise/build/v9/state-snapshot.json',
+        'extension-arketype/overlay/modeles/unite-formation-federee/build/v9/state-snapshot.json',
+        'extension-arketype/overlay/modeles/temoin-vertus-sources/build/v9/state-snapshot.json'),
+    'rejean-mccormick/koa-workflow': ('Workflow-Codex.pdf','handouts/'),
+    'rejean-mccormick/klinik': ('backend/requirements.lock',),
+}
+
+
+def code_coverage(scope, plan, summary):
+    """Explain exclusions without expanding the chosen set or reading excluded roots."""
+    selected = {r['repository'].casefold() for r in plan['code']}
+    requested = {name.casefold() for name in plan.get('selected_repositories', [])}
+    artifacts = {a['root']:a for a in summary['artifacts'] if a.get('zip')}
+    rows = []
+    for row in scope['code'] + scope['missing']:
+        if row.get('register') != 'repositories.json':
+            continue
+        name = row['repository']
+        key = name.casefold()
+        artifact = artifacts.get(row.get('root'))
+        if summary['mode'] == 'donnees':
+            state = 'CODE_NOT_REQUESTED'
+        elif 'selected_repositories' in plan and key not in requested:
+            state = 'NOT_SELECTED'
+        elif key not in selected:
+            state = row.get('reason') or 'NO_ACCESSIBLE_ROOT'
+        elif not artifact:
+            state = 'NOT_CAPTURED'
+        elif not artifact.get('files') or any(artifact.get(reason) for reason in
+                ('scan_errors','changed_during_export','large_files_omitted')):
+            state = 'INCOMPLETE'
+        else:
+            state = 'CAPTURED'
+        item = {'repository':name,'state':state}
+        if artifact and key in selected:
+            item['archive'] = artifact['zip']
+        rows.append(item)
+    return sorted(rows, key=lambda item:item['repository'].casefold())
+
+
+def replay_coverage(row, artifact, folder):
+    """Check names from the finished ZIP, not the in-memory scan."""
+    required = REPLAY.get(row['repository'].casefold(), ())
+    with ZipFile(folder / artifact['zip']) as z:
+        names = [item.filename for item in z.infolist() if not item.is_dir()]
+        folded = {name.casefold() for name in names}
+        if (len(folded) != len(names) or EMBEDDED_INDEX_FILENAME not in names
+                or len(names) != artifact['files']+1):
+            raise ValueError('Snapshot member list is ambiguous or incomplete')
+        usable = {item.filename for item in z.infolist() if item.file_size > 0 and not item.is_dir()}
+    missing = [p for p in required if not (any(k.startswith(p) for k in usable) if p.endswith('/') else p in usable)]
+    return {'required':list(required), 'missing':missing,
+            'state':('NOT_ASSESSED' if not required else 'MISSING' if missing else 'NAMES_PRESENT')}
+
+
 def main(argv=None):
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--profil',type=Path,default=HERE/'profil.json')
@@ -234,6 +318,8 @@ def main(argv=None):
     ap.add_argument('--portfolio-root',type=Path,default=Path('C:/mycode'))
     ap.add_argument('--mode',choices=['tout','code','donnees'],default='tout')
     ap.add_argument('--repository', action='append', help='Exact C0 repository identity; selected code only')
+    ap.add_argument('--reviewed-v9', action='store_true',
+                    help='Include the six named Arketype/Pastorale JSON test receipts if local rules allow')
     ap.add_argument('--plan',action='store_true')
     ap.add_argument('--zip-global',action='store_true')
     args=ap.parse_args(argv)
@@ -258,11 +344,21 @@ def main(argv=None):
     w=ProfileWorker(out,threading.Event(),c,HERE/'profil.smartignore')
     # Keep *all* authorized boundaries, not just selected roots.
     w.code_roots={Path(r['root']) for r in scope['code']}
+    w.c0_document_root = next((Path(r['root']) for r in plan['code']
+        if r.get('repository','').casefold() == 'rejean-mccormick/koa-digital-ecosystem'), None)
+    by_code = {r['id']:r for r in plan['code']}
+    if args.reviewed_v9:
+        for row in plan['code']:
+            receipts = [p for p in REPLAY.get(row['repository'].casefold(), ()) if '/build/v9/' in p]
+            if receipts:
+                w.approved_receipts[Path(row['root'])] = receipts
     w.selected_only=args.repository is not None
     out.mkdir(parents=True,exist_ok=True)
     w.output_dir=w._make_run_folder()
     summary={'profile_version':1,'mode':args.mode,'started':datetime.datetime.now().isoformat(),'plan':plan,'artifacts':[],'errors':[],'interrupted':False}
+    summary['reviewed_v9'] = args.reviewed_v9
     def save():
+        summary['c0_coverage'] = code_coverage(scope, plan, summary)
         (w.output_dir/'REPRISE_MANIFEST.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
     tasks = ([] if args.mode == 'donnees' else [(i,p,'code') for i,p in code])
     if args.mode != 'code':
@@ -278,6 +374,8 @@ def main(argv=None):
         files=w.scan(p,mode)
         artifact=w.capture(p,stem,files,index=mode=='inventory')
         artifact.update({'excluded':w.exclusions,'scan_errors':w.scan_errors,'git_commits':w.commits,'large_files_omitted':w.large_omitted})
+        if mode == 'code':
+            artifact['replay'] = replay_coverage(by_code[i], artifact, w.output_dir)
         summary['artifacts'].append(artifact)
         if i=='C_alpha7_atelier':
             summary['alpha7']=alpha7_status(p)

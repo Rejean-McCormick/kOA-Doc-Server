@@ -80,6 +80,27 @@ class ExplorerGroups:
                         group = next((g for g in defaults if g['id'] == CATEGORY), None)
                         if group:
                             groups.append(group)
+                    # Install the requested 2026-12-23 working selections once.
+                    # Preserve other groups and user-added medical dependencies.
+                    if not doc.get('medical_smartdump_groups_initialized'):
+                        for gid, labels in (
+                            ('koa:docscope:medical', {'medical', 'médical', 'klinik'}),
+                            ('koa:docscope:smartdump-20261223', {'applications smartdump — 2026-12-23'}),
+                        ):
+                            group = next((g for g in defaults if g['id'] == gid), None)
+                            if not group:
+                                continue
+                            match = next((g for g in groups if g['id'] == gid), None)
+                            if not match:
+                                match = next((g for g in groups if g['label'].casefold() in labels), None)
+                            if match:
+                                if gid == 'koa:docscope:medical':
+                                    match['repository_ids'] = list(dict.fromkeys(
+                                        match['repository_ids'] + group['repository_ids']))
+                                else:
+                                    match['repository_ids'] = list(group['repository_ids'])
+                            else:
+                                groups.append(group)
                     customized = True
                     if groups != doc['groups']:
                         warning = 'Saved groups were reconciled with the current catalogue. Unavailable repositories are omitted; former reference groups are retained as custom groups.'
@@ -108,7 +129,7 @@ class ExplorerGroups:
                     self.path.unlink(missing_ok=True)
                 else:
                     self.path.parent.mkdir(parents=True,exist_ok=True)
-                    raw = json.dumps(dict(format=FORMAT,groups=groups,text_based_group_initialized=True),ensure_ascii=False,indent=2).encode('utf-8')+b'\n'
+                    raw = json.dumps(dict(format=FORMAT,groups=groups,text_based_group_initialized=True,medical_smartdump_groups_initialized=True),ensure_ascii=False,indent=2).encode('utf-8')+b'\n'
                     fd, name = tempfile.mkstemp(prefix='.explorer-groups-',suffix='.tmp',dir=self.path.parent)
                     try:
                         with os.fdopen(fd,'wb') as f:

@@ -1,6 +1,6 @@
 {
   "format": "koa.ecosystem.documentary-sources.v1",
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-23",
   "scope": "Supplementary documentary source lifecycle and selection policy; not canonical Git identities, GitSink permissions, or qualification.",
   "observations": [
     {
@@ -55,19 +55,53 @@
     },
     {
       "catalog_identity": "Rejean-McCormick/UCKK",
-      "status": "functional_domain_only",
-      "local_root": null,
-      "related_observation": {
-        "local_root": "C:\\mycode\\UCKK",
-        "git_marker": false,
-        "readme": false
-      },
-      "source": "Owner snapshots and SmartDump declarations identify the three documentary roots. UCKK workspace parent is not a documentary root; no Git retirement inferred.",
-      "documentary_targets": [
-        "Rejean-McCormick/UCKK-Assets",
-        "LocalSnapshot/uckk-moodle",
-        "Rejean-McCormick/UCKK-Ops-Console"
-      ]
+      "status": "active",
+      "local_root": "C:\\mycode\\UCKK\\uckk-moodle",
+      "source": "2026-12-16 operator audit observed exact local Git checkout with origin Rejean-McCormick/UCKK-Moodle; live GitHub metadata resolved that identity to Rejean-McCormick/UCKK. The workspace parent remains outside documentary/code scope.",
+      "github_identity": "Rejean-McCormick/UCKK",
+      "observed_origin": "Rejean-McCormick/UCKK-Moodle",
+      "github_identity_verified_on": "2026-12-16",
+      "git_origin_observed_by_operator": true,
+      "exact_revision_verified": false,
+      "qualification_authority": false,
+      "publication_authority": false,
+      "historical_functional_domain_observation": {
+        "catalog_identity": "Rejean-McCormick/UCKK",
+        "status": "functional_domain_only",
+        "local_root": null,
+        "related_observation": {
+          "local_root": "C:\\mycode\\UCKK",
+          "git_marker": false,
+          "readme": false
+        },
+        "source": "Owner snapshots and SmartDump declarations identify the three documentary roots. UCKK workspace parent is not a documentary root; no Git retirement inferred.",
+        "documentary_targets": [
+          "Rejean-McCormick/UCKK-Assets",
+          "LocalSnapshot/uckk-moodle",
+          "Rejean-McCormick/UCKK-Ops-Console"
+        ],
+        "documentary_target_observations": [
+          {
+            "target": "LocalSnapshot/uckk-moodle",
+            "local_root": "C:\\mycode\\UCKK\\uckk-moodle",
+            "local_git_marker": "C:\\mycode\\UCKK\\uckk-moodle\\.git",
+            "observed_on": "2026-11-30",
+            "status": "USER_REPORTED_GIT_MARKER",
+            "git_origin_verified": false,
+            "exact_revision_verified": false,
+            "github_identity": null
+          },
+          {
+            "target": "Rejean-McCormick/UCKK-Assets",
+            "local_root": "C:\\mycode\\UCKK\\UCKK_Assets",
+            "local_git_marker": "C:\\mycode\\UCKK\\UCKK_Assets\\.git",
+            "observed_on": "2026-11-30",
+            "status": "USER_REPORTED_GIT_MARKER",
+            "git_origin_verified": false,
+            "exact_revision_verified": false
+          }
+        ]
+      }
     },
     {
       "catalog_identity": "LocalSnapshot/KeyFlow(formulaires)",
@@ -106,6 +140,43 @@
       "qualification_authority": false,
       "publication_authority": false,
       "display_name": "LevelUpDiag-EncyK"
+    },
+    {
+      "catalog_identity": "Rejean-McCormick/MediKristal",
+      "status": "archived",
+      "source": "USER_DECIDED 2026-12-23: obsolete; excluded from current catalogue and code capture. Historical Git identity and snapshot evidence retained; no GitHub archive or deletion inferred.",
+      "publication_authority": false,
+      "qualification_authority": false,
+      "lifecycle_decided_on": "2026-12-23"
+    },
+    {
+      "catalog_identity": "Rejean-McCormick/MediKristal-LevelUpDiag-",
+      "status": "archived",
+      "source": "USER_DECIDED 2026-12-23: obsolete; excluded from current catalogue and code capture. Historical Git identity and snapshot evidence retained; no GitHub archive or deletion inferred.",
+      "publication_authority": false,
+      "qualification_authority": false,
+      "lifecycle_decided_on": "2026-12-23"
+    },
+    {
+      "catalog_identity": "LocalSnapshot/MediKristal",
+      "status": "archived",
+      "source": "Historical SmartDump alias of retired medical software; USER_DECIDED 2026-12-23. No current capture or selection.",
+      "publication_authority": false,
+      "qualification_authority": false
+    },
+    {
+      "catalog_identity": "LocalSnapshot/LevelUpDiag-MediKristal",
+      "status": "archived",
+      "source": "Historical SmartDump alias of retired medical software; USER_DECIDED 2026-12-23. No current capture or selection.",
+      "publication_authority": false,
+      "qualification_authority": false
+    },
+    {
+      "catalog_identity": "LocalSnapshot/MediKristal-LevelUpDiag-",
+      "status": "archived",
+      "source": "Historical SmartDump alias of retired medical software; USER_DECIDED 2026-12-23. No current capture or selection.",
+      "publication_authority": false,
+      "qualification_authority": false
     }
   ],
   "selection_policy": {

@@ -263,6 +263,13 @@
           "id": "koa:repo:uckk-ops-console",
           "full_name": "Rejean-McCormick/UCKK-Ops-Console",
           "url": "https://github.com/Rejean-McCormick/UCKK-Ops-Console"
+        },
+        {
+          "id": "koa:snapshot:2c0bdc26417e",
+          "full_name": "LocalSnapshot/uckk-moodle",
+          "snapshot_project": true,
+          "snapshot_key": "uckk-moodle",
+          "url": null
         }
       ],
       "diagnostic_components": []

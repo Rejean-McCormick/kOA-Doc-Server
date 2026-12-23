@@ -72,7 +72,7 @@ class TextBasedPortfolioTests(unittest.TestCase):
         custom={'id':'koa:explorer:custom:'+'a'*32,'label':'My existing group','repository_ids':[self.entries['rejean-mccormick/guild']['id']]}
         store.path.write_text(json.dumps({'format':'koa.doc-server.explorer-groups.v1','groups':[custom]}))
         view=store.public()
-        self.assertEqual([g['id'] for g in view['groups']],[custom['id'], CATEGORY])
+        self.assertEqual([g['id'] for g in view['groups']],[custom['id'], CATEGORY, 'koa:docscope:medical', 'koa:docscope:smartdump-20261223'])
         saved=store.save({'revision':view['revision'],'groups':[custom]})
         self.assertEqual(saved['groups'],[custom])
         self.assertEqual(Sources(self.root,self.state).explorer_groups.public()['groups'],[custom])

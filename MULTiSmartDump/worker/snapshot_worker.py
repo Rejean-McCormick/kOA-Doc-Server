@@ -209,7 +209,19 @@ class MultiPathSnapshotWorker:
 
     def _write_snapshot(self, root: Path, repo_stem: str) -> SnapshotResult:
         self.log(f"\n[{root.name}] Scanning: {root}")
-        files = self._collect_files(root)
+        files = []
+        seen = {EMBEDDED_INDEX_FILENAME.casefold()}
+        for source in self._collect_files(root):
+            self.check_stop()
+            relative = source.relative_to(root).as_posix()
+            identity = relative.casefold()
+            if identity == EMBEDDED_INDEX_FILENAME.casefold():
+                self.log(f"Reserved embedded index omitted from source list: {relative}")
+                continue
+            if identity in seen:
+                raise ValueError(f"Duplicate snapshot path: {relative}")
+            seen.add(identity)
+            files.append(source)
         self.check_stop()
 
         zip_name = f"{repo_stem}_Code_snapshot.zip"

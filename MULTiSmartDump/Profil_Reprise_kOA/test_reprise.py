@@ -17,6 +17,40 @@ class TestProfile(unittest.TestCase):
     def file(self,name,content=b'x'):
         p=self.root/name; p.parent.mkdir(parents=True,exist_ok=True); p.write_bytes(content); return p
     def scan(self,mode): return {p.relative_to(self.root).as_posix() for p in self.w.scan(self.root,mode)}
+    def test_c0_target_is_scoped_and_local_exclusions_still_apply(self):
+        for name in ('docs/target/README.md','docs/target/portfolio.v1.json',
+                     'docs/target/chains/a.md','docs/target/ignored.md',
+                     'docs/target/foo.py','docs/target/.env','docs/target/build/s.json',
+                     'src/target/file.md','docs/target/credentials.json'):
+            self.file(name)
+        self.file('.smartignore',b'docs/target/ignored.md\n')
+        self.assertEqual(self.scan('code'),{'.smartignore'})
+        self.w.c0_document_root=self.root
+        self.assertEqual(self.scan('code'),{'.smartignore','docs/target/README.md',
+                         'docs/target/portfolio.v1.json','docs/target/chains/a.md'})
+
+    def test_existing_index_is_not_the_generated_index(self):
+        old=self.file('SMARTDUMP_INDEX.txt',b'old')
+        self.file('data/SMARTDUMP_INDEX.txt',b'keep')
+        self.file('src/app.py')
+        selected=self.w.scan(self.root,'code')
+        self.assertNotIn(old,selected)
+        self.assertEqual(self.w.exclusions.get('index_interne_reserve'),1)
+        art=self.w.capture(self.root,'reserved',selected)
+        with ZipFile(self.w.output_dir/art['zip']) as z:
+            self.assertEqual(z.namelist().count('SMARTDUMP_INDEX.txt'),1)
+            self.assertNotEqual(z.read('SMARTDUMP_INDEX.txt'),b'old')
+            self.assertEqual(z.read('data/SMARTDUMP_INDEX.txt'),b'keep')
+            self.assertEqual(art['files'],2)
+        self.assertEqual(old.read_bytes(),b'old')
+        self.assertIn('SMARTDUMP_INDEX.txt',self.scan('inventory'))
+
+    def test_writer_requires_unique_paths_even_for_custom_collections(self):
+        p=self.file('a.md')
+        with self.assertRaisesRegex(ValueError, 'Duplicate snapshot path'):
+            self.w.capture(self.root,'duplicate',[p,p])
+        self.assertFalse((self.w.output_dir/'duplicate_Code_snapshot.zip').exists())
+
     def test_snapshot_filters(self):
         for n in ['src/a.py','docs/guide.md','source.db.gz','x.sqlite3','x.parquet','private.pem','big.txt','source.toml']:
             self.file(n,b'x'*129 if n=='big.txt' else b'x')
@@ -27,8 +61,22 @@ class TestProfile(unittest.TestCase):
     def test_inventory_ignores_no_extensions(self):
         for n in ['db.sqlite3','file.gz','source.zip','some.bin','data/x.parquet','hidden/a.log']:
             self.file(n)
-        self.file('.smartignore',b'data/\n'); self.file('.git/objects/thing')
-        self.assertEqual(self.scan('inventory'),{'db.sqlite3','file.gz','source.zip','some.bin','data/x.parquet','hidden/a.log','.smartignore'})
+        self.file('.smartignore',b'data/\n') 
+        # L'entrée simulée échoue au premier accès au chemin. Aucun dossier de dépôt.
+        from unittest.mock import patch
+        original = r.os.scandir
+        class Metadata:
+            name = '.git'
+            @property
+            def path(self):
+                raise AssertionError('Une entrée exclue a été ouverte')
+        @contextlib.contextmanager
+        def listing(directory):
+            with original(directory) as it:
+                yield [*it, Metadata()] if Path(directory)==self.root else list(it)
+        with patch.object(r.os, 'scandir', listing):
+            selection = self.scan('inventory')
+        self.assertEqual(selection,{'db.sqlite3','file.gz','source.zip','some.bin','data/x.parquet','hidden/a.log','.smartignore'})
     def test_native_writers(self):
         self.file('src/a.py');self.file('x.db')
         a=self.w.capture(self.root,'code',self.w.scan(self.root,'code'))
@@ -69,6 +117,43 @@ class TestProfile(unittest.TestCase):
         self.assertEqual(len(plan['code']),1)
         self.assertEqual(plan['inventory'],[])
         self.assertEqual(plan['missing'],[])
+    def test_scope_distinguishes_absence_selection_and_capture(self):
+        a = dict(register='repositories.json',repository='owner/a',root='a')
+        b = dict(a,repository='owner/b',root='b')
+        c = dict(register='repositories.json',repository='owner/c')
+        scope = dict(code=[a,b],missing=[c])
+        summary = dict(mode='code',artifacts=[dict(root='a',zip='a.zip',files=1)])
+        plan = dict(code=[a],selected_repositories=['owner/a','owner/c'])
+        self.assertEqual([x['state'] for x in r.code_coverage(scope,plan,summary)],
+                         ['CAPTURED','NOT_SELECTED','NO_ACCESSIBLE_ROOT'])
+        summary['artifacts'][0]['scan_errors'] = ['missing']
+        self.assertEqual(r.code_coverage(scope,plan,summary)[0]['state'],'INCOMPLETE')
+
+    def test_v9_receipts_are_narrow_and_opt_in(self):
+        key='rejean-mccormick/arketype'
+        names=r.REPLAY[key]
+        for name in (*names,'modeles/dossier-suivi/build/v9/other.json',
+                     'modeles/dossier-suivi/build/v9/.env','other/build/v9/build-receipt.json'):
+            self.file(name, b'{}')
+        self.assertFalse(self.scan('code'))
+        self.w.approved_receipts[self.root]=names
+        self.assertEqual(self.scan('code'),set(names))
+        self.file('.smartignore', (names[0]+'\n').encode())
+        self.assertNotIn(names[0],self.scan('code'))
+
+    def test_member_proof_uses_the_finished_archive(self):
+        key='rejean-mccormick/koa-digital-ecosystem'
+        path=self.base/'fixture.zip'
+        with ZipFile(path,'w') as z:
+            z.writestr(r.EMBEDDED_INDEX_FILENAME,'ok')
+            z.writestr(r.REPLAY[key][0],'doc')
+            z.writestr(r.REPLAY[key][1],b'')
+        row=dict(repository=key)
+        receipt=r.replay_coverage(row,dict(zip=path.name,files=2),self.base)
+        self.assertEqual(receipt['missing'],list(r.REPLAY[key][1:]))
+        with self.assertRaises(ValueError):
+            r.replay_coverage(row,dict(zip=path.name,files=1),self.base)
+
     def test_end_to_end(self):
         self.file('file.py');self.file('x.db');self.file('manifest.json',b'{}')
         data=self.base/'data';data.mkdir();(data/'source.db').write_bytes(b'db');(data/'manifest.json').write_text('{}')
