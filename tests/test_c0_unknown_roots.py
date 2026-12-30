@@ -10,7 +10,7 @@ class UnknownC0RootsTests(unittest.TestCase):
     def setUp(self):
         t = tempfile.TemporaryDirectory()
         self.addCleanup(t.cleanup)
-        self.root = Path(t.name)
+        self.root = Path(t.name).resolve()
         self.base = self.root / C0
         self.base.mkdir(parents=True)
         (self.root / 'known').mkdir()

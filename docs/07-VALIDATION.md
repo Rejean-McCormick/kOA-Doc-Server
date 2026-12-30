@@ -14,6 +14,10 @@ The suite runs in temporary directories and does not scan the user's `C:\mycode`
 
 The original Windows 1.3.1 hotfix resolved case-insensitive document deduplication and newline-sensitive test fixture hashes. The English distribution includes those corrections and should be tested on Windows before replacing any running instance.
 
+## Local checkout and original distribution · 2026-12-30
+
+On Windows the current checkout ran 207 tests, with 205 passes and two skips. The 357 manifest entries from the historical distribution were verified against the original archive and reference blobs. The working checkout already differed from that manifest on 22 files after subsequent changes. For a clean release, verify the distribution with its own manifest. For an active checkout, run the Python suite above and identify the revision and changes that were tested.
+
 
 ## 1.4.2 stable reference — December 8, 2026
 
