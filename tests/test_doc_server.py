@@ -140,7 +140,7 @@ class ProductTest(unittest.TestCase):
         self.assertEqual(framework_status(self.s)["status"],"DISPONIBLE")
 
     def test_diagnostic_summary_read_only(self):
-        loc=self.root/"kOA_Digital_Ecosystem"/"kOADiag"/"reports"/"Diagnostic-kOA-Digital-Ecosystem"/"latest"
+        loc=self.root/"kOA_Digital_Ecosystem"/"kOA-Diag"/"reports"/"Diagnostic-kOA-Digital-Ecosystem"/"latest"
         loc.mkdir(parents=True)
         (loc/"summary.json").write_text(json.dumps({"verdict":"PARTIAL","coverage":{"inventory":{"present":55,"declared":55,"oversized_files":10},"boundary_evidence":{"required_proven":0,"required":4}}}),encoding="utf-8")
         result=diagnostic_status(self.s)

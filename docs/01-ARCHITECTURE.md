@@ -11,7 +11,7 @@ Kristal-kOA-Ecosystem 0.7.1      kOA Digital Ecosystem C0
                   kOA Doc Server
           /          |            \
   Local documents  ZIP / AI       Observations
-  & wiki readers   context        kOADiag / Audit
+  & wiki readers   context        kOA-Diag / Audit
           \          |            /
        Optional: Kompiler / RepoSurveyor / Kristal Framework v11
 ```
@@ -23,7 +23,7 @@ Kristal-kOA-Ecosystem 0.7.1      kOA Digital Ecosystem C0
 3. **Kristal Framework** owns KQ/KP/KA/KS semantics. Kristal-kOA-Ecosystem 0.7.1 provides the documentary category catalog, not a universal semantic certification.
 4. **initkoa-docs** remains an independent MkDocs portal. Doc Server can read its local files and link to its public site without copying its publishing implementation.
 5. **Kompiler** owns the semantic `kompiler.context-pack/1.1` format; Doc Server's `koa.doc-server.document-context.v1` is a distinct, documentary format.
-6. **kOADiag, GitHub Audit and KristalDiag** own their observations and historical evidence. Doc Server never promotes those observations.
+6. **kOA-Diag, GitHub Audit and KristalDiag** own their observations and historical evidence. Doc Server never promotes those observations.
 7. **RepoSurveyor** owns engineering measurements and AI navigation briefs. It is invoked only on explicit request.
 
 ## Implementation

@@ -12,8 +12,8 @@ from koa_docserver.batch_survey import BatchSurveyRunner
 
 class FakeDocs:
     def __init__(self, root, current):
-        self.rows = {"Kompiler": {}, "kOADiag": {}, "Missing": {}}
-        self.roots = {"Kompiler": root / "Kompiler", "kOADiag": root / "kOADiag"}
+        self.rows = {"Kompiler": {}, "kOA-Diag": {}, "Missing": {}}
+        self.roots = {"Kompiler": root / "Kompiler", "kOA-Diag": root / "kOA-Diag"}
         self.current_root = current
 
     def root(self, key):
@@ -46,7 +46,7 @@ class BatchTests(unittest.TestCase):
         self.base = Path(self.temp.name)
         self.workspace = self.base / "mycode"
         self.workspace.mkdir()
-        for key in ("Kompiler", "kOADiag"):
+        for key in ("Kompiler", "kOA-Diag"):
             (self.workspace / key).mkdir()
         self.engine = self.workspace / "RepoSurveyor" / "RepoSurveyor_v1.0"
         (self.engine / "reposurveyor").mkdir(parents=True)
@@ -82,14 +82,14 @@ class BatchTests(unittest.TestCase):
         cat=self.runner.catalog()
         self.assertEqual(len(cat["projects"]),3)
         self.assertTrue(next(x for x in cat["projects"] if x["key"]=="Kompiler")["available"])
-        self.runner.start(["Kompiler", "kOADiag"],5)
+        self.runner.start(["Kompiler", "kOA-Diag"],5)
         result=self.wait()
         self.assertEqual(result["status"],"COMPLETED")
         self.assertEqual(result["generated"],2)
         self.assertEqual(result["failed"],0)
         self.assertFalse(result["promoted"])
         self.assertFalse(result["history"])
-        for name in ("Kompiler", "kOADiag"):
+        for name in ("Kompiler", "kOA-Diag"):
             self.assertTrue(self.docs.profile_status(name)["available"])
             self.assertEqual((self.docs.current_root/name/"PROFIL_INGENIERIE.md").read_bytes(),
                              (self.docs.current_root/name/"ENGINEERING_PROFILE.md").read_bytes())
@@ -131,7 +131,7 @@ class BatchTests(unittest.TestCase):
         repo=next(x for x in catalog["projects"] if x["key"]=="Kompiler")
         self.assertTrue(repo["available"])
         self.assertFalse(repo["has_current"])
-        self.assertIn("kOADiag",[x["key"] for x in catalog["projects"]])
+        self.assertIn("kOA-Diag",[x["key"] for x in catalog["projects"]])
 
     def test_catalog_survives_invalid_current_profile_metadata(self):
         with patch.object(self.docs,"profile_status",side_effect=ValueError("Invalid profile marker")):

@@ -4,7 +4,7 @@
 
 - Resolves projects from declared SmartDump paths, falling back to historical C0 mappings where needed. Actual local existence is checked at runtime.
 - Supports unique selection and eligible-document exports for catalog and additional projects under the same exclusion rules.
-- Calls independent tools (kOADiag, Kompiler and RepoSurveyor) only when recognized and explicitly requested.
+- Calls independent tools (kOA-Diag, Kompiler and RepoSurveyor) only when recognized and explicitly requested.
 - Reads the `initkoa-docs` checkout and links to its external portal; it does not merge or deploy that project.
 - Treats Framework v11 as observational and optional: its absence does not block document browsing or ZIP creation.
 - Displays bundled AI-documentation proposals separately from the local documents already installed in source projects.

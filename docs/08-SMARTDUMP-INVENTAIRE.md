@@ -81,7 +81,7 @@
 | `kOA-D-E-GitHub-Audit` | `C:\mycode\kOA-Digital-Ecosystem-GitHub-Audit\kOA-D-E-GitHub-Audit` | 29568 | Catalog |
 | `koa-linux` | `C:\mycode\kOA-Linux\koa-linux` | 1652 | Catalog |
 | `kOA_Digital_Ecosystem` | `C:\mycode\kOA_Digital_Ecosystem\kOA_Digital_Ecosystem` | 260 | Catalog |
-| `kOADiag` | `C:\mycode\kOA_Digital_Ecosystem\kOADiag` | 679 | Additional |
+| `kOA-Diag` | `C:\mycode\kOA_Digital_Ecosystem\kOA-Diag` | 679 | Additional |
 | `Koali-Control-Panel` | `C:\mycode\kOA-Linux\Koali-Control-Panel` | 62 | Catalog |
 | `koali-spaces` | `C:\mycode\kOA-Linux\koali-spaces` | 367 | Catalog |
 | `Koali_Scenario_Mosaic` | `C:\mycode\kOA-Linux\Koali_Scenario_Mosaic` | 288 | Catalog |

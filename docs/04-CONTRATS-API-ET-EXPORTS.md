@@ -17,7 +17,7 @@ Base URL: `http://127.0.0.1:<port>`. Read-only `GET` requests and static resourc
 | `GET /api/kompiler` | Local Kompiler discovery |
 | `POST /api/export` | `{repositories:[id],categories:[id],profile:"essential|technical|full",context:boolean,compression:"store|fast",max_mb:int,include_wikis?:boolean}` |
 | `GET /api/download/<uuid>` | Download session-created ZIP from the export workspace |
-| `POST /api/diagnostics/run` | `{confirm:"EXECUTER DIAGNOSTIC"}`; bounded local kOADiag task |
+| `POST /api/diagnostics/run` | `{confirm:"EXECUTER DIAGNOSTIC"}`; bounded local kOA-Diag task |
 | `GET /api/jobs/<id>` | Diagnostic job status |
 | `POST /api/kompiler/capabilities` | `{confirm:"CAPACITES KOMPILER"}`; read capabilities |
 | `POST /api/kompiler/run` | `{confirm:"EXECUTER LECTURE KOMPILER",query:{...}}`; validated read-only execution |

@@ -67,9 +67,15 @@ def _safe_summary(path: Path) -> dict | None:
     }
 
 
+def _diagnostic_root(root: Path) -> Path:
+    parent = root / "kOA_Digital_Ecosystem"
+    current = parent / "kOA-Diag"
+    return current if current.is_dir() else parent / "kOADiag"
+
+
 def diagnostic_status(sources: Sources) -> dict:
     root = sources.root
-    diag_root = root / "kOA_Digital_Ecosystem" / "kOADiag"
+    diag_root = _diagnostic_root(root)
     summary = _safe_summary(diag_root / "reports" / "Diagnostic-kOA-Digital-Ecosystem" / "latest" / "summary.json")
     audit_root = (sources.registry.resolve("Rejean-McCormick/kOA-Audit") or sources.registry.resolve("Rejean-McCormick/kOA-Digital-Ecosystem-GitHub-Audit"))
     audit = load_json(audit_root / "docs" / "data" / "dashboard.json", {}) if audit_root else {}
@@ -95,14 +101,14 @@ class DiagnosticsRunner:
         self._lock = threading.Lock()
 
     def start(self) -> dict:
-        script = self.sources.root / "kOA_Digital_Ecosystem" / "kOADiag" / "Diagnostic-kOA-Digital-Ecosystem-CLI.py"
+        script = _diagnostic_root(self.sources.root) / "Diagnostic-kOA-Digital-Ecosystem-CLI.py"
         if not script.is_file():
-            raise FileNotFoundError("Lanceur natif kOADiag absent")
+            raise FileNotFoundError("Lanceur natif kOA-Diag absent")
         with self._lock:
             if any(job["status"] == "RUNNING" for job in self.jobs.values()):
-                raise RuntimeError("A kOADiag run is already in progress")
+                raise RuntimeError("A kOA-Diag run is already in progress")
             ticket = str(uuid.uuid4())
-            job = {"id": ticket, "status": "RUNNING", "started_at": datetime.now(timezone.utc).isoformat(), "command_description": "kOADiag validation-integrale, local with networking disabled", "return_code": None, "log_tail": "", "error": None}
+            job = {"id": ticket, "status": "RUNNING", "started_at": datetime.now(timezone.utc).isoformat(), "command_description": "kOA-Diag validation-integrale, local with networking disabled", "return_code": None, "log_tail": "", "error": None}
             self.jobs[ticket] = job
         thread = threading.Thread(target=self._execute, args=(ticket, script), daemon=True)
         thread.start()

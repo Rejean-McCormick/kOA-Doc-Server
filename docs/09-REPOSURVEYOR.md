@@ -2,7 +2,7 @@
 
 ## Ownership and scope
 
-RepoSurveyor is an **independent local tool** that measures engineering scale and creates an AI navigation brief. It is not a secret scanner, Git history analyzer, release certifier, maturity assessor, or replacement for kOADiag/GitHub Audit.
+RepoSurveyor is an **independent local tool** that measures engineering scale and creates an AI navigation brief. It is not a secret scanner, Git history analyzer, release certifier, maturity assessor, or replacement for kOA-Diag/GitHub Audit.
 
 Doc Server locates the existing `reposurveyor/survey.py` installation under a recognized local root (commonly `C:\mycode\RepoSurveyor`, possibly with a versioned subfolder). No RepoSurveyor engine is copied into Doc Server.
 
@@ -44,7 +44,7 @@ This is a new **native UI and localhost API** integration; the old `GENERER_PROF
 
 - `GET /api/survey/batch/catalog` — the known AI project keys, local availability, existing current-profile status, and supported limits.
 - `GET /api/survey/batch` and `GET /api/survey/batch/<uuid>` — current in-memory job and per-project status. No historical index.
-- `POST /api/survey/batch` with `{"keys":["Kompiler","kOADiag"],"limit":5,"confirm":"GENERATE REPOSURVEYOR BATCH"}` — explicit bounded batch request.
+- `POST /api/survey/batch` with `{"keys":["Kompiler","kOA-Diag"],"limit":5,"confirm":"GENERATE REPOSURVEYOR BATCH"}` — explicit bounded batch request.
 - `GET /api/ai-docs/profile?key=<key>&kind=profile|brief` — existing current-profile reader, already checksum validated.
 
 The UI sends its confirmation token only after browser confirmation. Remote clients, arbitrary paths, unrecognized AI keys, duplicate selections, and concurrent single/batch RepoSurveyor runs are refused.

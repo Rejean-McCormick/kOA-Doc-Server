@@ -27,7 +27,7 @@ kOA Doc Server provides a single **browser-based workspace** for exploring the k
 | **Explorer** | Browse eight Kristal 0.7.1 domains, two language working contexts, and an additional SmartDump domain; select by domain or repository | Duplicate selections export only once; categories are not maturity levels |
 | **Documents** | Search and preview allowed local Markdown, text, contracts and schemas | No arbitrary source-code browsing; sensitive paths excluded |
 | **Exports & AI packs** | Documentary ZIPs, structured IA, SmartDump delivery, and five optional Unified Corpus profiles with specialized `AI_CONTEXT.md` | Documentary context is **not** a `kompiler.context-pack/1.1` |
-| **Diagnostics** | Read native kOADiag and GitHub Audit summaries; optionally run local kOADiag | Observations do not qualify or promote evidence |
+| **Diagnostics** | Read native kOA-Diag and GitHub Audit summaries; optionally run local kOA-Diag | Observations do not qualify or promote evidence |
 | **Kristal Standard** | Inspect local 11.0.0-draft.4 Framework and Integration Pack signals | **Optional, nonblocking, never a forced migration** |
 | **Local sources** | Review declared and observed repository paths and availability | Missing paths are not invented or cloned |
 | **RepoSurveyor** | Explicit local survey; read `ENGINEERING_PROFILE.md` and `AI_NAVIGATION_BRIEF.md`; download ZIP | No maturity/security score, automatic history or source-repo writes |
@@ -40,7 +40,7 @@ kOA Doc Server provides a single **browser-based workspace** for exploring the k
 - **Windows:** Python 3.10 or later and an up-to-date browser; native `.cmd` launchers are included. No PowerShell scripts required.
 - **Other OS:** Python 3.10+ with `python run.py` (source-root mappings may need `--root`).
 - **Core runtime:** Python standard library only; no Node.js, CDN, Docker or database needed.
-- **Optional tools:** local RepoSurveyor, Kompiler, kOADiag, Kristal Framework and owner wiki render script, each under its own contract.
+- **Optional tools:** local RepoSurveyor, Kompiler, kOA-Diag, Kristal Framework and owner wiki render script, each under its own contract.
 
 ## Quick start (Windows)
 
